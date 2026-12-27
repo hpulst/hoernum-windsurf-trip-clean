@@ -5,146 +5,343 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Windsurf trip to Hörnum</title>
   <style>
-:root { color-scheme: light; --ink:#1c1c1e; --muted:#6e6e73; --line:#e5e5ea; --bg:#fff; --soft:#f4f6f8; }
+@font-face { font-family: "XVF"; font-weight: 200 800; font-display: block; src: url("assets/canvas-font.woff2") format("woff2"); }
+:root { color-scheme: light; --ink: #141414; --ink2: rgba(20, 20, 20, 0.6); --ink3: rgba(20, 20, 20, 0.4); --line: rgba(20, 20, 20, 0.05); --bg: #fcfcfc; }
 * { box-sizing: border-box; }
-html, body { overflow-x: hidden; }
-body { margin:0; background:var(--bg); color:var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
-main { max-width: 680px; margin: 0 auto; padding: 0 20px 48px; }
-a { color: #0b57d0; text-decoration: none; }
-a:hover { text-decoration: underline; }
-.eyebrow { margin: 18px 0 4px; color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
-h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.15; letter-spacing: -0.03em; }
-.meta { color: var(--muted); margin: 0 0 22px; }
-h2 { margin: 28px 0 6px; font-size: 22px; letter-spacing: -0.02em; }
-.caption, .note, footer { color: var(--muted); font-size: 13px; line-height: 1.45; }
-.slider { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
-.slider::-webkit-scrollbar { display: none; height: 0; }
-.slider img { scroll-snap-align: start; height: 230px; width: auto; max-width: 92%; object-fit: cover; border-radius: 16px; flex: 0 0 auto; background: #eee; }
-.slider.tall img { height: 320px; }
-.shot { width: 100%; height: auto; display: block; border-radius: 12px; margin-top: 12px; background: #eee; }
-.day { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
-.day:first-child { border-top: 0; }
-.date { width: 78px; flex: 0 0 78px; color: var(--muted); }
-.day main, .copy { min-width: 0; flex: 1; }
-.title { font-weight: 600; }
-.detail { color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 2px; }
-.tiles { display: flex; gap: 6px; flex: 0 0 auto; }
-.tile { width: 58px; min-height: 46px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 4px; }
+html { overflow-x: clip; overflow-y: scroll; scrollbar-gutter: stable; scrollbar-width: thin; }
+body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "XVF", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif; font-size: 13px; line-height: 1.385; padding: 16px; -webkit-font-smoothing: antialiased; }
+main { max-width: 700px; margin: 0 auto; overflow-wrap: anywhere; }
+@media (max-width: 479px) { body { padding-right: 26px; } }
+@media (min-width: 480px) { body { padding: 24px 32px; } }
+
+a { color: inherit; font-weight: 500; text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: 1px; text-decoration-color: #1414141f; text-underline-offset: 3px; transition: text-decoration-color 140ms ease; }
+@media (hover: hover) { a:hover { text-decoration-color: currentColor; } }
+a:focus-visible { text-decoration-color: currentColor; }
+a .ext { display: inline-block; flex-shrink: 0; vertical-align: -2px; margin-left: 1px; }
+a .nw { white-space: nowrap; }
+a.tel { font-weight: 400; text-decoration: underline; text-decoration-color: currentColor; }
+
+/* Cover gallery */
+.hero { margin-bottom: 6px; }
+.gallery { position: relative; border-radius: 22px; overflow: hidden; }
+.gallery .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; }
+.gallery .track::-webkit-scrollbar, .videos::-webkit-scrollbar { display: none; height: 0; width: 0; }
+.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.slide .frame { position: relative; width: 100%; overflow: hidden; height: 230px; }
+.slide img.cover { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; position: relative; object-position: 50% 50%; }
+.placed { position: relative; overflow: hidden; }
+.placed img.backdrop { position: absolute; inset: -48px; width: calc(100% + 96px); height: calc(100% + 96px); max-width: none; object-fit: cover; filter: blur(24px); }
+.placed img.fg { display: block; position: absolute; max-width: none; }
+.ring { position: absolute; inset: 0; border-radius: inherit; box-shadow: rgba(20, 20, 20, 0.1) 0 0 0 1px inset; pointer-events: none; }
+.dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; pointer-events: none; }
+.dots .pill { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 12px; background: rgba(0, 0, 0, 0.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dots button { display: block; padding: 9px 3px; margin: -9px -3px; border: 0; background: transparent; cursor: pointer; pointer-events: auto; }
+.date::-webkit-scrollbar { display: none; }
+.dots button span { display: block; width: 6px; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.55); transition: width 200ms, background-color 200ms; }
+.dots button[aria-current="true"] span { width: 16px; background: #fff; }
+
+.eyebrow { display: flex; align-items: center; gap: 6px; min-width: 0; margin-top: 16px; }
+.eyebrow span { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+h1 { margin: 6px 0 0; font-size: 30px; line-height: 36px; letter-spacing: -0.4px; font-weight: 600; font-optical-sizing: none; font-variation-settings: "opsz" 12; color: var(--ink); }
+.meta { margin-top: 8px; }
+.meta p { margin: 0; font-size: 15px; line-height: 22px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink2); }
+
+.tocwrap { margin-top: 32px; }
+.toc { box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border: 1px solid rgba(20, 20, 20, 0.15); border-radius: 12px; }
+.toc p { margin: 0; font-size: 12px; line-height: 16px; letter-spacing: 0.01em; font-weight: 500; color: var(--ink2); }
+.toc a { margin: -2px -6px; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 400; color: #14141499; display: block; padding: 2px 6px; border-radius: 4px; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc a:first-of-type { font-weight: 500; color: #141414; }
+
+section { display: block; }
+.sec { margin-top: 40px; }
+h2 { margin: 0; font-size: 24px; line-height: 30px; letter-spacing: -0.25px; font-weight: 600; font-optical-sizing: none; font-variation-settings: "opsz" 12; color: var(--ink); }
+.secbody { margin-top: 12px; }
+.sub { margin: 2px 0 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink2); }
+.caption { margin: 12px 0 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink2); }
+
+/* Weekend */
+.day { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; }
+.day + .day { border-top: 1px solid var(--line); }
+.date { width: 78px; flex-shrink: 0; white-space: nowrap; overflow: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000, #000 calc(100% - 24px), transparent); color: var(--ink2); font-size: 16px; line-height: 24px; }
+.copy { min-width: 0; flex: 1 1 0%; }
+.title { color: var(--ink); font-size: 16px; line-height: 24px; }
+.detail { color: var(--ink2); font-size: 14px; line-height: 20px; }
+.tiles { display: flex; gap: 6px; flex-shrink: 0; }
+.tile { width: 54px; min-height: 44px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; padding: 6px 4px; box-sizing: border-box; }
 .tile b { font-size: 15px; line-height: 18px; }
-.tile span { font-size: 11px; line-height: 14px; white-space: nowrap; }
+.tile span { font-size: 11px; line-height: 14px; }
 .temp { background: #f4f6f8; }
+.temp b { color: #1c1c1e; font-weight: 650; }
 .temp span { color: #6e6e73; }
-.wind b { color: #243428; }
-.wind span { color: #344438; }
-.key { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; color: var(--muted); font-size: 13px; }
-.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; }
-dl { margin: 8px 0 14px; }
-.row { display: grid; grid-template-columns: 110px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
-.row dt { color: var(--muted); }
-.row dd { margin: 0; }
-ul { padding-left: 18px; }
-.videos { display: flex; flex-wrap: wrap; gap: 12px; overflow: visible; }
-.videos a { flex: 0 0 220px; scroll-snap-align: start; color: inherit; }
-.videos img { width: 220px; height: 124px; object-fit: cover; border-radius: 12px; display: block; background: #eee; }
-.videos strong { display: block; margin-top: 6px; }
-.videos small { color: var(--muted); }
-.stay { padding: 10px 0; border-top: 1px solid var(--line); }
-.stay:first-of-type { border-top: 0; }
-.mapwrap { position: relative; margin-top: 12px; }
-.mapwrap img { width: 100%; height: auto; display: block; border-radius: 12px; }
-.mapwrap button { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; }
-.picked { outline: 2px solid #1c1c1e; outline-offset: 2px; border-radius: 8px; }
-select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); }
-.redact { display:inline-block; width:3.4em; height:0.85em; background:#111; border-radius:3px; vertical-align:-0.05em; }
-</style>
+.wind b { color: #243428; font-weight: 700; }
+.wind span { color: #344438; white-space: nowrap; }
+.key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; color: var(--ink2); font-size: 14px; line-height: 20px; }
+.key span.k { display: inline-flex; align-items: center; gap: 4px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+/* Properties */
+dl { display: flex; flex-direction: column; margin: 0; }
+.row { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 12px; align-items: start; padding: 12px 0; border-top: 0.5px solid var(--line); }
+.row:first-child { padding-top: 0; border-top: 0; }
+.row:last-child { padding-bottom: 0; }
+.row dt { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink2); min-width: 0; overflow: hidden; overflow-wrap: normal; text-overflow: ellipsis; }
+.row dd { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink); min-width: 0; }
+.redact { display: inline-block; width: 3.4em; height: 0.85em; background: #111; border-radius: 3px; vertical-align: -0.05em; }
+
+/* Booked pictures */
+.mapframe { margin-top: 32px; position: relative; border-radius: 22px; overflow: hidden; height: 360px; background: rgb(246, 244, 240); }
+.shot { margin-top: 32px; position: relative; width: 100%; overflow: hidden; border-radius: 8px; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.shot.email { aspect-ratio: 1080 / 1150; }
+.shot.confirm { aspect-ratio: 1160 / 1080; }
+
+/* Rows (pump foil) */
+.rows { display: flex; flex-direction: column; }
+.stay { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 0.5px solid var(--line); padding: 10px 0; }
+.stay p { margin: 0; font-size: 16px; line-height: 24px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink); }
+.stay .detail { margin: 2px 0 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; color: var(--ink2); }
+.para { margin-top: 32px; }
+.para p, .lastp p { margin: 0; font-size: 16px; line-height: 24px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink); }
+.lastp + .lastp { margin-top: 16px; }
+
+/* Bullets */
+ul.bullets { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+ul.bullets li { text-align: start; display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: 8px; }
+ul.bullets svg { display: block; color: var(--ink); justify-self: end; }
+ul.bullets span { font-size: 16px; line-height: 24px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink); }
+
+/* Videos */
+.videos { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; padding: 18px 24px 30px; margin-top: -18px; margin-bottom: -30px; margin-inline-start: -24px; scroll-padding-inline-start: 24px; -webkit-mask-image: linear-gradient(90deg, #000, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000, #000 calc(100% - 24px), transparent); }
+.videos .item { flex: 0 0 auto; width: 240px; scroll-snap-align: start; }
+.card { box-sizing: border-box; background: #fff; border-radius: 22px; border: 0.5px solid transparent; box-shadow: rgba(0, 0, 0, 0.04) 0 1px 2px, rgba(0, 0, 0, 0.06) 0 6px 20px; display: flex; flex-direction: column; height: 100%; }
+.card .pic { padding: 6px 6px 0; }
+.card .pic .imgbox { position: relative; width: 100%; overflow: hidden; border-radius: 16px; height: 135px; }
+.card .pic img { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; object-position: 50% 50%; }
+.card .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 12px 12px; flex: 1; }
+.card .vt { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .vn { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .vb { margin-top: auto; padding-top: 12px; }
+.card .view { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 500; color: var(--ink); box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 40px; padding: 0 16px; border-radius: 9999px; text-decoration: none; background-color: #77777717; }
+.card .view:hover { background-color: #77777726; }
+
+footer { margin-top: 24px; }
+footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015em; font-weight: 400; color: var(--ink3); text-align: center; }
+  </style>
 </head>
 <body>
 <main>
-  <div class="slider">
-    <img src="assets/user-windsurf.png" alt="A windsurfer in a blue wetsuit riding through spray on turquoise water">
-    <img src="assets/sylt-map-wide.jpg" alt="Map of the whole island of Sylt, with Hörnum at the southern tip">
-    <img src="assets/sylter-muscheln-bistro.jpg" alt="The Sylter Muscheln Bistro hut on the quay in Hörnum harbour">
-    <img src="assets/hoernum-average-wind.png" alt="Wind map of Sylt with the seasonal average wind for 29 April to 2 May: 4 Bft, 12.7 knots">
+  <div class="hero">
+    <div class="gallery" role="group" aria-roledescription="carousel" aria-label="4 photos">
+      <div class="track">
+        <div class="slide"><div class="frame"><img class="cover" src="assets/user-windsurf.png" alt="A windsurfer in a blue wetsuit riding through spray on turquoise water"></div></div>
+        <div class="slide"><div class="frame"><img class="cover" src="assets/sylt-map-wide.jpg" alt="Map of the whole island of Sylt, with Hörnum at the southern tip"></div></div>
+        <div class="slide"><div class="frame"><img class="cover" src="assets/sylter-muscheln-bistro.jpg" alt="The Sylter Muscheln Bistro hut on the quay in Hörnum harbour"></div></div>
+        <div class="slide"><div class="frame placed" data-subject="0.09375,0.1891891891891892,0.96875,0.7837837837837838" style="background: rgb(49, 65, 46);"><img class="backdrop" src="assets/hoernum-average-wind.png" alt="" aria-hidden="true"><img class="fg" src="assets/hoernum-average-wind.png" alt="Wind map of Sylt with the seasonal average wind for 29 April to 2 May: 4 Bft, 12.7 knots"></div></div>
+      </div>
+      <div class="ring" aria-hidden="true"></div>
+      <div class="dots"><div class="pill">
+        <button type="button" aria-label="Show photo 1" aria-current="true"><span></span></button>
+        <button type="button" aria-label="Show photo 2"><span></span></button>
+        <button type="button" aria-label="Show photo 3"><span></span></button>
+        <button type="button" aria-label="Show photo 4"><span></span></button>
+      </div></div>
+    </div>
   </div>
-  <p class="eyebrow">Hörnum, Sylt</p>
+  <div class="eyebrow"><span>Hörnum, Sylt</span></div>
   <h1>Windsurf trip to Hörnum</h1>
-  <p class="meta">Thu 29 April – Sun 2 May 2027 · Hendrik &amp; Casi</p>
-  <p><a href="#booked">Booked stay</a> · <a href="#rental">Windsurf rental</a></p>
-
-  <h2>The weekend</h2>
-  <p class="caption">Each day: seasonal average, not a forecast · DWD List auf Sylt, 1991–2020</p>
-  <div class="day">
-    <div class="date">Thu 29 Apr</div>
-    <div class="copy"><div class="title">Arrive in Hörnum</div><div class="detail">Evening. Latest departure: 18:32 from Hamburg-Altona, RE6 to Westerland 21:50, bus 2 at 22:00, arrive Hörnum Hafen 22:25. Timetable from 30 Dec 2026, not confirmed for 29 Apr 2027.</div></div>
-    <div class="tiles"><div class="tile temp"><b>9.6°</b><span>avg</span></div><div class="tile wind" style="background:#c4e0b6"><b>13.3</b><span>kn · 4 Bft</span></div></div>
-  </div>
-  <div class="day">
-    <div class="date">Fri 30 Apr</div>
-    <div class="copy"><div class="title">Windsurf</div></div>
-    <div class="tiles"><div class="tile temp"><b>9.7°</b><span>avg</span></div><div class="tile wind" style="background:#bfdfb7"><b>12.9</b><span>kn · 4 Bft</span></div></div>
-  </div>
-  <div class="day">
-    <div class="date">Sat 1 May</div>
-    <div class="copy"><div class="title">Windsurf</div><div class="detail">Public holiday</div></div>
-    <div class="tiles"><div class="tile temp"><b>9.8°</b><span>avg</span></div><div class="tile wind" style="background:#c5e0b6"><b>13.4</b><span>kn · 4 Bft</span></div></div>
-  </div>
-  <div class="day">
-    <div class="date">Sun 2 May</div>
-    <div class="copy"><div class="title">Windsurf, then home</div><div class="detail">Leave 16:25 from Hörnum Hafen, bus 2 to Westerland, RE6 at 17:02, arrive Hamburg-Altona 20:22. Or leave 17:25, RE6 at 18:02, arrive Altona 21:22. Timetable from 27 Dec 2026, not confirmed for 2 May 2027.</div></div>
-    <div class="tiles"><div class="tile temp"><b>9.8°</b><span>avg</span></div><div class="tile wind" style="background:#afdbbb"><b>11.2</b><span>kn · 4 Bft</span></div></div>
-  </div>
-  <div class="key"><span>Wind colour</span><span><i class="sw" style="background:#a4bad6"></i>calm</span><span><i class="sw" style="background:#b6ddb9"></i>4 Bft</span><span><i class="sw" style="background:#edd0ab"></i>strong</span></div>
-
-  <h2 id="booked">Booked stay</h2>
-  <dl>
-    <div class="row"><dt>Stay</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=An+der+Düne+12%2C+25997+Hörnum">Sylter Glanz Bunker, An der Düne 12</a></dd></div>
-    <div class="row"><dt>Reservation</dt><dd><span class="redact" aria-label="Reservation number hidden"></span> · Oltmann &amp; Bengsch</dd></div>
-    <div class="row"><dt>Key pickup</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Rantumer+Str.+21%2C+25997+H%C3%B6rnum">Oltmann &amp; Bengsch office, Rantumer Str. 21</a></dd></div>
-    <div class="row"><dt>Dates</dt><dd>Thu 29 April – Sun 2 May 2027 · 3 nights · 2 guests</dd></div>
-    <div class="row"><dt>Total</dt><dd>€359.40, including Kurabgabe. Linen and towels included.</dd></div>
-    <div class="row"><dt>Payment</dt><dd>Not paid yet. Bank transfer. 30% deposit after booking, the rest 14 days before arrival.</dd></div>
-    <div class="row"><dt>Cancellation</dt><dd>Open question: the booking site said free cancellation until Fri 29 Jan 2027. The host's terms charge a €50 fee up to that date, then 80% of the overnight price plus €50.</dd></div>
-  </dl>
-  <img class="shot" src="assets/hoernum-bunker-mitte-map.png" alt="Map of Hörnum marking the booked Bunker, Südkap, Hörnum Mitte bus stop and key pickup">
-  <img class="shot" src="assets/bunker-booking-received.png" alt="Email from Oltmann &amp; Bengsch: booking received, with the reservation number and recipient email blacked out">
-  <img class="shot" src="assets/bunker-confirmation-page.png" alt="Booking confirmation for Sylter Glanz Bunker, 29 April to 2 May 2027">
-
-  <h2 id="rental">Windsurf rental</h2>
-  <dl>
-    <div class="row"><dt>Where</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Strandpromenade+1%2C+25997+Hörnum">Südkap, Strandpromenade 1</a></dd></div>
-    <div class="row"><dt>Book</dt><dd><a href="https://suedkap-surfing.vikingbookings.com/de">Südkap booking</a></dd></div>
-    <div class="row"><dt>Phone</dt><dd><a href="tel:+4946519954410" style="text-decoration:underline">04651 9954410</a></dd></div>
-    <div class="row"><dt>Hours</dt><dd>Daily 10:00–18:00</dd></div>
-    <div class="row"><dt>Season</dt><dd>Open April to October. The exact opening day isn't published.</dd></div>
-    <div class="row"><dt>Bring</dt><dd>VDWS licence or course certificate</dd></div>
-    <div class="row"><dt>Notes</dt><dd>No fixed times. €50 rescue fee. Bad weather carries booked hours over.</dd></div>
-  </dl>
-
-  <h2>Pump foil, if there's no wind</h2>
-  <p class="caption">Casi brings a pump foil</p>
-  <div class="stay"><a href="https://www.google.com/maps/search/?api=1&query=Hörnumer+Hafen%2C+25997+Hörnum"><strong>Hörnum harbour</strong></a><div class="detail">Next to Südkap · Tide-independent, boats lie on floating pontoons · Sylter Yacht Club marina, so ask there first</div></div>
-  <div class="stay"><a href="https://www.google.com/maps/search/?api=1&query=Hafen+List%2C+List+auf+Sylt"><strong>List harbour</strong></a><div class="detail">North end of Sylt · Tide-independent, floating jetties · Far from Hörnum</div></div>
-  <p class="note">No official pump-foil spot is listed for Sylt. These two harbours keep deep water at every tide and have floating jetties, which suit a dock start. Rantum and Munkmarsch harbours dry out at low tide.</p>
-
-  <h2>Worth packing</h2>
-  <ul>
-    <li>Bed linen and towels are included, so you don't need to pack them.</li>
-    <li>Swimwear, towel, sunscreen, water</li>
-  </ul>
-
-  <h2>Videos worth watching</h2>
-  <div class="videos">
-    <a href="https://www.youtube.com/watch?v=dNfUlfJe7LY"><img src="assets/video-powerhalse.jpg" alt="Preview of the surf Magazin video on the power jibe"><strong>Powerhalse</strong><small>surf Magazin</small></a>
-    <a href="https://www.youtube.com/watch?v=r28qPrluFvg"><img src="assets/video-wasserstart.jpg" alt="Preview of the surf Magazin water start tutorial"><strong>Wasserstart</strong><small>surf Magazin</small></a>
-    <a href="https://www.youtube.com/watch?v=bilXl6YO_nk"><img src="assets/video-halse.jpg" alt="Preview of the surf Magazin video on learning the jibe"><strong>Halse</strong><small>surf Magazin</small></a>
+  <div class="meta"><p>Thu 29 April – Sun 2 May 2027 · Hendrik &amp; Casi</p></div>
+  <div class="tocwrap">
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#booked">Booked stay</a>
+      <a href="#rental">Windsurf rental</a>
+    </nav>
   </div>
 
-  <h2>Last time, Sep 2026</h2>
-  <p class="note"><a href="https://www.google.com/maps/search/?api=1&query=Steintal+23a%2C+25997+Hörnum">Sylt for friends, Steintal 23a</a>, €379.41 for 3 nights, linen not included, Kurabgabe on site. Keys at <a href="https://www.google.com/maps/search/?api=1&query=Strandstraße+1%2C+25997+Hörnum">Strandstraße 1</a>; for a late arrival, call first, then the key box. <a href="tel:+4946514498060" style="text-decoration:underline">04651 4498060</a> · <a href="tel:+491602766269" style="text-decoration:underline">0160 2766269</a>.</p>
+  <div class="sec"><section id="weekend">
+    <h2>The weekend</h2>
+    <div class="secbody">
+      <div class="day">
+        <div class="date">Thu 29 Apr</div>
+        <div class="copy"><div class="title">Arrive in Hörnum</div><div class="detail">Evening. Latest departure: 18:32 from Hamburg-Altona, RE6 to Westerland 21:50, bus 2 at 22:00, arrive Hörnum Hafen 22:25. Timetable from 30 Dec 2026, not confirmed for 29 Apr 2027.</div></div>
+        <div class="tiles"><div class="tile temp"><b>9.6°</b><span>avg</span></div><div class="tile wind" style="background:#c4e0b6"><b>13.3</b><span>kn · 4 Bft</span></div></div>
+      </div>
+      <div class="day">
+        <div class="date">Fri 30 Apr</div>
+        <div class="copy"><div class="title">Windsurf</div></div>
+        <div class="tiles"><div class="tile temp"><b>9.7°</b><span>avg</span></div><div class="tile wind" style="background:#bfdfb7"><b>12.9</b><span>kn · 4 Bft</span></div></div>
+      </div>
+      <div class="day">
+        <div class="date">Sat 1 May</div>
+        <div class="copy"><div class="title">Windsurf</div><div class="detail">Public holiday</div></div>
+        <div class="tiles"><div class="tile temp"><b>9.8°</b><span>avg</span></div><div class="tile wind" style="background:#c5e0b6"><b>13.4</b><span>kn · 4 Bft</span></div></div>
+      </div>
+      <div class="day">
+        <div class="date">Sun 2 May</div>
+        <div class="copy"><div class="title">Windsurf, then home</div><div class="detail">Leave 16:25 from Hörnum Hafen, bus 2 to Westerland, RE6 at 17:02, arrive Hamburg-Altona 20:22. Or leave 17:25, RE6 at 18:02, arrive Altona 21:22. Timetable from 27 Dec 2026, not confirmed for 2 May 2027.</div></div>
+        <div class="tiles"><div class="tile temp"><b>9.8°</b><span>avg</span></div><div class="tile wind" style="background:#afdbbb"><b>11.2</b><span>kn · 4 Bft</span></div></div>
+      </div>
+      <div class="key"><span>Wind colour</span><span class="k"><i class="sw" style="background:#a4bad6"></i>calm</span><span class="k"><i class="sw" style="background:#b6ddb9"></i>4 Bft</span><span class="k"><i class="sw" style="background:#edd0ab"></i>strong</span></div>
+      <p class="caption">Each day: seasonal average, not a forecast · DWD List auf Sylt, 1991–2020</p>
+    </div>
+  </section></div>
 
-  <p><a href="stays.html">Other places we looked at</a></p>
+  <div class="sec"><section id="booked">
+    <h2>Booked stay</h2>
+    <div class="secbody">
+      <dl>
+        <div class="row"><dt>Stay</dt><dd><a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=An+der+Düne+12%2C+25997+Hörnum">Sylter Glanz Bunker, An der Düne 12</a></dd></div>
+        <div class="row"><dt>Reservation</dt><dd><span class="redact" aria-label="Reservation number hidden"></span> · Oltmann &amp; Bengsch</dd></div>
+        <div class="row"><dt>Key pickup</dt><dd><a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=Rantumer+Str.+21%2C+25997+H%C3%B6rnum">Oltmann &amp; Bengsch office, Rantumer Str. 21</a></dd></div>
+        <div class="row"><dt>Dates</dt><dd>Thu 29 April – Sun 2 May 2027 · 3 nights · 2 guests</dd></div>
+        <div class="row"><dt>Total</dt><dd>€359.40, including Kurabgabe. Linen and towels included.</dd></div>
+        <div class="row"><dt>Payment</dt><dd>Not paid yet. Bank transfer. 30% deposit after booking, the rest 14 days before arrival.</dd></div>
+        <div class="row"><dt>Cancellation</dt><dd>Open question: the booking site said free cancellation until Fri 29 Jan 2027. The host's terms charge a €50 fee up to that date, then 80% of the overnight price plus €50.</dd></div>
+      </dl>
+    </div>
+    <div class="mapframe placed" data-subject="0.25,0.08823529411764706,0.75,1">
+      <img class="backdrop" src="assets/hoernum-bunker-mitte-map.png" alt="" aria-hidden="true">
+      <img class="fg" src="assets/hoernum-bunker-mitte-map.png" alt="Map of Hörnum marking the booked Bunker, Südkap, Hörnum Mitte bus stop and key pickup">
+      <div class="ring" aria-hidden="true"></div>
+    </div>
+    <div class="shot email"><img src="assets/bunker-booking-received.png" alt="Email from Oltmann &amp; Bengsch: booking received, with the reservation number and recipient email blacked out"><div class="ring" aria-hidden="true"></div></div>
+    <div class="shot confirm"><img src="assets/bunker-confirmation-page.png" alt="Booking confirmation for Sylter Glanz Bunker, 29 April to 2 May 2027"><div class="ring" aria-hidden="true"></div></div>
+  </section></div>
 
-  <footer>The booked stay was received 26 Dec 2026. Map of Sylt: Schiwago, CC BY-SA 3.0. Hörnum map: © OpenStreetMap contributors. Bistro photo: Sylt Marketing, via sylt.de.</footer>
+  <div class="sec"><section id="rental">
+    <h2>Windsurf rental</h2>
+    <div class="secbody">
+      <dl>
+        <div class="row"><dt>Where</dt><dd><a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=Strandpromenade+1%2C+25997+Hörnum">Südkap, Strandpromenade 1</a></dd></div>
+        <div class="row"><dt>Book</dt><dd><a class="extlink" href="https://suedkap-surfing.vikingbookings.com/de">Südkap booking</a></dd></div>
+        <div class="row"><dt>Phone</dt><dd><a class="tel" href="tel:+4946519954410">04651 9954410</a></dd></div>
+        <div class="row"><dt>Hours</dt><dd>Daily 10:00–18:00</dd></div>
+        <div class="row"><dt>Season</dt><dd>Open April to October. The exact opening day isn't published.</dd></div>
+        <div class="row"><dt>Bring</dt><dd>VDWS licence or course certificate</dd></div>
+        <div class="row"><dt>Notes</dt><dd>No fixed times. €50 rescue fee. Bad weather carries booked hours over.</dd></div>
+      </dl>
+    </div>
+  </section></div>
+
+  <div class="sec"><section id="pumpfoil">
+    <h2>Pump foil, if there's no wind</h2>
+    <p class="sub">Casi brings a pump foil</p>
+    <div class="secbody">
+      <div class="rows">
+        <div class="stay"><p><a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=Hörnumer+Hafen%2C+25997+Hörnum">Hörnum harbour</a></p><p class="detail">Next to Südkap · Tide-independent, boats lie on floating pontoons · Sylter Yacht Club marina, so ask there first</p></div>
+        <div class="stay"><p><a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=Hafen+List%2C+List+auf+Sylt">List harbour</a></p><p class="detail">North end of Sylt · Tide-independent, floating jetties · Far from Hörnum</p></div>
+      </div>
+    </div>
+    <div class="para"><p>No official pump-foil spot is listed for Sylt. These two harbours keep deep water at every tide and have floating jetties, which suit a dock start. Rantum and Munkmarsch harbours dry out at low tide.</p></div>
+  </section></div>
+
+  <div class="sec"><section id="pack">
+    <h2>Worth packing</h2>
+    <div class="secbody">
+      <ul class="bullets">
+        <li><svg width="8" height="24" viewBox="0 0 8 24" aria-hidden="true"><circle cx="4" cy="12" r="3" fill="currentColor"></circle></svg><span>Bed linen and towels are included, so you don't need to pack them.</span></li>
+        <li><svg width="8" height="24" viewBox="0 0 8 24" aria-hidden="true"><circle cx="4" cy="12" r="3" fill="currentColor"></circle></svg><span>Swimwear, towel, sunscreen, water</span></li>
+      </ul>
+    </div>
+  </section></div>
+
+  <div class="sec"><section id="videos">
+    <h2>Videos worth watching</h2>
+    <div class="secbody">
+      <div class="videos" role="list">
+        <div class="item" role="listitem"><div class="card">
+          <div class="pic"><div class="imgbox"><img src="assets/video-powerhalse.jpg" alt="Preview of the surf Magazin video on the power jibe"><div class="ring" aria-hidden="true"></div></div></div>
+          <div class="txt"><p class="vt">Powerhalse</p><p class="vn">surf Magazin</p><div class="vb"><a class="view" href="https://www.youtube.com/watch?v=dNfUlfJe7LY" aria-label="View Powerhalse">View<span class="ext"></span></a></div></div>
+        </div></div>
+        <div class="item" role="listitem"><div class="card">
+          <div class="pic"><div class="imgbox"><img src="assets/video-wasserstart.jpg" alt="Preview of the surf Magazin water start tutorial"><div class="ring" aria-hidden="true"></div></div></div>
+          <div class="txt"><p class="vt">Wasserstart</p><p class="vn">surf Magazin</p><div class="vb"><a class="view" href="https://www.youtube.com/watch?v=r28qPrluFvg" aria-label="View Wasserstart">View<span class="ext"></span></a></div></div>
+        </div></div>
+        <div class="item" role="listitem"><div class="card">
+          <div class="pic"><div class="imgbox"><img src="assets/video-halse.jpg" alt="Preview of the surf Magazin video on learning the jibe" style="object-position: 50% 30%;"><div class="ring" aria-hidden="true"></div></div></div>
+          <div class="txt"><p class="vt">Halse</p><p class="vn">surf Magazin</p><div class="vb"><a class="view" href="https://www.youtube.com/watch?v=bilXl6YO_nk" aria-label="View Halse">View<span class="ext"></span></a></div></div>
+        </div></div>
+      </div>
+    </div>
+  </section></div>
+
+  <div class="sec"><section id="last-time">
+    <h2>Last time, Sep 2026</h2>
+    <div class="secbody">
+      <div class="lastp"><p><a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=Steintal+23a%2C+25997+Hörnum">Sylt for friends, Steintal 23a</a>, €379.41 for 3 nights, linen not included, Kurabgabe on site. Keys at <a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=Strandstraße+1%2C+25997+Hörnum">Strandstraße 1</a>; for a late arrival, call first, then the key box. <a class="tel" href="tel:+4946514498060">04651 4498060</a> · <a class="tel" href="tel:+491602766269">0160 2766269</a>.</p></div>
+      <div class="lastp"><p><a class="extlink" href="stays.html">Other places we looked at</a></p></div>
+    </div>
+  </section></div>
+
+  <footer><p>The booked stay was received 26 Dec 2026. Map of Sylt: Schiwago, CC BY-SA 3.0. Hörnum map: © OpenStreetMap contributors. Bistro photo: Sylt Marketing, via sylt.de.</p></footer>
 </main>
+<script>
+(function () {
+  var ARROW = '<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"></path></svg>';
+  // External-link arrow, kept with the last character like the Grok page.
+  document.querySelectorAll('a.extlink, a.view').forEach(function (a) {
+    var holder = a.querySelector('.ext');
+    if (holder) { holder.outerHTML = ARROW; return; }
+    var text = a.textContent;
+    var cut = text.replace(/\s+$/, '').length - 1;
+    var head = text.slice(0, cut), tail = text.slice(cut);
+    a.textContent = '';
+    a.appendChild(document.createTextNode(head));
+    var nw = document.createElement('span');
+    nw.className = 'nw';
+    nw.appendChild(document.createTextNode(tail));
+    nw.insertAdjacentHTML('beforeend', ARROW);
+    a.appendChild(nw);
+  });
+
+  function placeAxis(frame, scaled, start, end) {
+    var r = start <= 0.02, a = end >= 1 - 0.02;
+    if (r && !a) return 0;
+    if (a && !r) return frame - scaled;
+    return frame / 2 - (start + end) / 2 * scaled;
+  }
+  function layoutPlaced() {
+    document.querySelectorAll('.placed[data-subject]').forEach(function (box) {
+      var img = box.querySelector('img.fg');
+      if (!img.naturalWidth) return;
+      var s = box.getAttribute('data-subject').split(',').map(Number);
+      var r = { left: s[0], top: s[1], right: s[2], bottom: s[3] };
+      var fw = box.clientWidth, fh = box.clientHeight;
+      var iw = img.naturalWidth, ih = img.naturalHeight;
+      var a = Math.min(20, Math.max(4, Math.round(Math.min(fw, fh) * 0.08)));
+      var sx = (r.left <= 0.02 ? 0 : a) + (r.right >= 1 - 0.02 ? 0 : a);
+      var sy = (r.top <= 0.02 ? 0 : a) + (r.bottom >= 1 - 0.02 ? 0 : a);
+      var cw = (r.right - r.left) * iw, ch = (r.bottom - r.top) * ih;
+      var d = Math.min(Math.max(1, fw - sx) / cw, Math.max(1, fh - sy) / ch, 2);
+      var w = iw * d, h = ih * d;
+      img.style.width = w + 'px';
+      img.style.height = h + 'px';
+      img.style.left = placeAxis(fw, w, r.left, r.right) + 'px';
+      img.style.top = placeAxis(fh, h, r.top, r.bottom) + 'px';
+    });
+    // Cover photos: anchor toward the top when the photo is taller than the frame shape.
+    document.querySelectorAll('.slide img.cover').forEach(function (img) {
+      if (!img.naturalWidth) return;
+      var f = img.parentElement.getBoundingClientRect();
+      img.style.objectPosition = (img.naturalWidth / img.naturalHeight < f.width / f.height) ? '50% 30%' : '50% 50%';
+    });
+  }
+  function ready(img, fn) { if (img.complete && img.naturalWidth) fn(); else img.addEventListener('load', fn); }
+  var pending = 0;
+  document.querySelectorAll('.placed img.fg, .slide img.cover').forEach(function (img) { pending++; ready(img, function () { layoutPlaced(); }); });
+  window.addEventListener('resize', layoutPlaced);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutPlaced);
+
+  // Gallery dots
+  var gallery = document.querySelector('.gallery');
+  var track = gallery.querySelector('.track');
+  var dots = [].slice.call(gallery.querySelectorAll('.dots button'));
+  function current() { return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); }
+  function sync() { var c = current(); dots.forEach(function (b, i) { if (i === c) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
+  dots.forEach(function (b, i) { b.addEventListener('click', function () { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }); });
+  track.addEventListener('scroll', sync, { passive: true });
+})();
+</script>
 </body>
 </html>
