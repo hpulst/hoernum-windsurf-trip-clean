@@ -90,7 +90,10 @@ dl { display: flex; flex-direction: column; margin: 0; }
 .redact { display: inline-block; width: 3.4em; height: 0.85em; background: #111; border-radius: 3px; vertical-align: -0.05em; }
 
 /* Booked pictures */
-.mapframe { margin-top: 32px; position: relative; border-radius: 22px; overflow: hidden; height: 360px; background: rgb(246, 244, 240); }
+.gallery.staygal { margin-top: 32px; }
+.gallery.staygal .slide .frame { height: 360px; background: rgb(246, 244, 240); }
+.gallery.staygal .slide .frame.shotframe { background: #fff; }
+.gallery.staygal .slide img.contain { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
 .shot { margin-top: 32px; position: relative; width: 100%; overflow: hidden; border-radius: 8px; }
 .shot img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
 .shot.email { aspect-ratio: 1080 / 1150; }
@@ -200,13 +203,22 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
         <div class="row"><dt>Cancellation</dt><dd>Open question: the booking site said free cancellation until Fri 29 Jan 2027. The host's terms charge a €50 fee up to that date, then 80% of the overnight price plus €50.</dd></div>
       </dl>
     </div>
-    <div class="mapframe placed" data-subject="0.25,0.08823529411764706,0.75,1">
-      <img class="backdrop" src="assets/hoernum-bunker-mitte-map.png" alt="" aria-hidden="true">
-      <img class="fg" src="assets/hoernum-bunker-mitte-map.png" alt="Map of Hörnum marking the booked Bunker, Südkap, Hörnum Mitte bus stop and key pickup">
-      <div class="ring" aria-hidden="true"></div>
+    <div class="gallery staygal" role="group" aria-roledescription="carousel" aria-label="3 pictures">
+      <div class="track">
+        <div class="slide"><div class="frame placed" data-subject="0.25,0.08823529411764706,0.75,1">
+          <img class="backdrop" src="assets/hoernum-bunker-mitte-map.png" alt="" aria-hidden="true">
+          <img class="fg" src="assets/hoernum-bunker-mitte-map.png" alt="Map of Hörnum marking the booked Bunker, Südkap, Hörnum Mitte bus stop and key pickup">
+          <div class="ring" aria-hidden="true"></div>
+        </div></div>
+        <div class="slide"><div class="frame shotframe"><img class="contain" src="assets/bunker-booking-received.png" alt="Email from Oltmann &amp; Bengsch: booking received, with the reservation number and recipient email blacked out"><div class="ring" aria-hidden="true"></div></div></div>
+        <div class="slide"><div class="frame shotframe"><img class="contain" src="assets/bunker-confirmation-page.png" alt="Booking confirmation for Sylter Glanz Bunker, 29 April to 2 May 2027"><div class="ring" aria-hidden="true"></div></div></div>
+      </div>
+      <div class="dots"><div class="pill">
+        <button type="button" aria-label="Show picture 1" aria-current="true"><span></span></button>
+        <button type="button" aria-label="Show picture 2"><span></span></button>
+        <button type="button" aria-label="Show picture 3"><span></span></button>
+      </div></div>
     </div>
-    <div class="shot email"><img src="assets/bunker-booking-received.png" alt="Email from Oltmann &amp; Bengsch: booking received, with the reservation number and recipient email blacked out"><div class="ring" aria-hidden="true"></div></div>
-    <div class="shot confirm"><img src="assets/bunker-confirmation-page.png" alt="Booking confirmation for Sylter Glanz Bunker, 29 April to 2 May 2027"><div class="ring" aria-hidden="true"></div></div>
   </section></div>
 
   <div class="sec"><section id="rental">
@@ -333,14 +345,15 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
   window.addEventListener('resize', layoutPlaced);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutPlaced);
 
-  // Gallery dots
-  var gallery = document.querySelector('.gallery');
-  var track = gallery.querySelector('.track');
-  var dots = [].slice.call(gallery.querySelectorAll('.dots button'));
-  function current() { return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); }
-  function sync() { var c = current(); dots.forEach(function (b, i) { if (i === c) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
-  dots.forEach(function (b, i) { b.addEventListener('click', function () { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }); });
-  track.addEventListener('scroll', sync, { passive: true });
+  // Gallery dots, for every slider on the page
+  document.querySelectorAll('.gallery').forEach(function (gallery) {
+    var track = gallery.querySelector('.track');
+    var dots = [].slice.call(gallery.querySelectorAll('.dots button'));
+    function current() { return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); }
+    function sync() { var c = current(); dots.forEach(function (b, i) { if (i === c) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
+    dots.forEach(function (b, i) { b.addEventListener('click', function () { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }); });
+    track.addEventListener('scroll', sync, { passive: true });
+  });
 })();
 </script>
 </body>
