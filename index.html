@@ -33,6 +33,9 @@ a.tel { font-weight: 400; text-decoration: underline; text-decoration-color: cur
 .placed { position: relative; overflow: hidden; }
 .placed img.backdrop { position: absolute; inset: -48px; width: calc(100% + 96px); height: calc(100% + 96px); max-width: none; object-fit: cover; filter: blur(24px); }
 .placed img.fg { display: block; position: absolute; max-width: none; }
+.mapfg { position: absolute; }
+.mapfg img.fg { left: 0; top: 0; width: 100%; height: 100%; }
+.mapspot { position: absolute; z-index: 1; display: block; text-decoration: none; }
 .ring { position: absolute; inset: 0; border-radius: inherit; box-shadow: rgba(20, 20, 20, 0.1) 0 0 0 1px inset; pointer-events: none; }
 .dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; pointer-events: none; }
 .dots .pill { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 12px; background: rgba(0, 0, 0, 0.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
@@ -187,9 +190,15 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
     </div>
     <div class="gallery staygal" role="group" aria-roledescription="carousel" aria-label="3 pictures">
       <div class="track">
-        <div class="slide"><div class="frame placed" data-subject="0.25,0.08823529411764706,0.75,1">
+        <div class="slide"><div class="frame placed" data-subject="0,0,1,1">
           <img class="backdrop" src="assets/hoernum-bunker-mitte-map.png" alt="" aria-hidden="true">
-          <img class="fg" src="assets/hoernum-bunker-mitte-map.png" alt="Map of Hörnum marking the booked Bunker, Südkap, Hörnum Mitte bus stop and key pickup">
+          <div class="mapfg">
+            <img class="fg" src="assets/hoernum-bunker-mitte-map.png" alt="Map of Hörnum marking Key pickup, Bus station, Glanz Bunker and Surf spot">
+            <a class="mapspot" href="https://www.google.com/maps/search/?api=1&amp;query=Rantumer+Stra%C3%9Fe+21%2C+25997+H%C3%B6rnum" aria-label="Key pickup, Rantumer Straße 21, in Google Maps" style="left:6.12%;top:17.74%;width:19.11%;height:8.04%"></a>
+            <a class="mapspot" href="https://www.google.com/maps/search/?api=1&amp;query=H%C3%B6rnum+Mitte%2C+25997+H%C3%B6rnum" aria-label="Bus station, Hörnum Mitte, in Google Maps" style="left:38.53%;top:35.30%;width:16.74%;height:7.67%"></a>
+            <a class="mapspot" href="https://www.google.com/maps/search/?api=1&amp;query=An+der+D%C3%BCne+12%2C+25997+H%C3%B6rnum" aria-label="Glanz Bunker, An der Düne 12, in Google Maps" style="left:26.38%;top:55.36%;width:16.21%;height:11.37%"></a>
+            <a class="mapspot" href="https://www.google.com/maps/search/?api=1&amp;query=Strandpromenade+1%2C+25997+H%C3%B6rnum" aria-label="Surf spot, Strandpromenade 1, in Google Maps" style="left:74.77%;top:74.58%;width:14.60%;height:6.10%"></a>
+          </div>
           <div class="ring" aria-hidden="true"></div>
         </div></div>
         <div class="slide"><div class="frame shotframe"><img class="contain" src="assets/bunker-booking-received.png" alt="Email from Oltmann &amp; Bengsch: booking received, with the reservation number and recipient email blacked out"><div class="ring" aria-hidden="true"></div></div></div>
@@ -296,6 +305,7 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
     document.querySelectorAll('.placed[data-subject]').forEach(function (box) {
       var img = box.querySelector('img.fg');
       if (!img.naturalWidth) return;
+      var target = box.querySelector('.mapfg') || img;
       var s = box.getAttribute('data-subject').split(',').map(Number);
       var r = { left: s[0], top: s[1], right: s[2], bottom: s[3] };
       var fw = box.clientWidth, fh = box.clientHeight;
@@ -306,10 +316,10 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
       var cw = (r.right - r.left) * iw, ch = (r.bottom - r.top) * ih;
       var d = Math.min(Math.max(1, fw - sx) / cw, Math.max(1, fh - sy) / ch, 2);
       var w = iw * d, h = ih * d;
-      img.style.width = w + 'px';
-      img.style.height = h + 'px';
-      img.style.left = placeAxis(fw, w, r.left, r.right) + 'px';
-      img.style.top = placeAxis(fh, h, r.top, r.bottom) + 'px';
+      target.style.width = w + 'px';
+      target.style.height = h + 'px';
+      target.style.left = placeAxis(fw, w, r.left, r.right) + 'px';
+      target.style.top = placeAxis(fh, h, r.top, r.bottom) + 'px';
     });
     // Cover photos: anchor toward the top when the photo is taller than the frame shape.
     document.querySelectorAll('.slide img.cover').forEach(function (img) {
