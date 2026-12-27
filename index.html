@@ -117,16 +117,13 @@ ul.bullets span { font-size: 16px; line-height: 24px; letter-spacing: 0.1px; fon
 /* Videos */
 .videos { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; padding: 18px 24px 30px; margin-top: -18px; margin-bottom: -30px; margin-inline-start: -24px; scroll-padding-inline-start: 24px; -webkit-mask-image: linear-gradient(90deg, #000, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000, #000 calc(100% - 24px), transparent); }
 .videos .item { flex: 0 0 auto; width: 240px; scroll-snap-align: start; }
-.card { box-sizing: border-box; background: #fff; border-radius: 22px; border: 0.5px solid transparent; box-shadow: rgba(0, 0, 0, 0.04) 0 1px 2px, rgba(0, 0, 0, 0.06) 0 6px 20px; display: flex; flex-direction: column; height: 100%; }
+.card { box-sizing: border-box; background: #fff; border-radius: 22px; border: 0.5px solid transparent; box-shadow: rgba(0, 0, 0, 0.04) 0 1px 2px, rgba(0, 0, 0, 0.06) 0 6px 20px; display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
 .card .pic { padding: 6px 6px 0; }
 .card .pic .imgbox { position: relative; width: 100%; overflow: hidden; border-radius: 16px; height: 135px; }
 .card .pic img { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; object-position: 50% 50%; }
 .card .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 12px 12px; flex: 1; }
 .card .vt { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card .vn { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card .vb { margin-top: auto; padding-top: 12px; }
-.card .view { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 500; color: var(--ink); box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 40px; padding: 0 16px; border-radius: 9999px; text-decoration: none; background-color: #77777717; }
-.card .view:hover { background-color: #77777726; }
 
 footer { margin-top: 24px; }
 footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015em; font-weight: 400; color: var(--ink3); text-align: center; }
@@ -261,18 +258,18 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
     <h2>Videos worth watching</h2>
     <div class="secbody">
       <div class="videos" role="list">
-        <div class="item" role="listitem"><div class="card">
+        <div class="item" role="listitem"><a class="card" href="https://www.youtube.com/watch?v=dNfUlfJe7LY">
           <div class="pic"><div class="imgbox"><img src="assets/video-powerhalse.jpg" alt="Preview of the surf Magazin video on the power jibe"><div class="ring" aria-hidden="true"></div></div></div>
-          <div class="txt"><p class="vt">Powerhalse</p><p class="vn">surf Magazin</p><div class="vb"><a class="view" href="https://www.youtube.com/watch?v=dNfUlfJe7LY" aria-label="View Powerhalse">View<span class="ext"></span></a></div></div>
-        </div></div>
-        <div class="item" role="listitem"><div class="card">
+          <div class="txt"><p class="vt">Powerhalse</p><p class="vn">surf Magazin</p></div>
+        </a></div>
+        <div class="item" role="listitem"><a class="card" href="https://www.youtube.com/watch?v=r28qPrluFvg">
           <div class="pic"><div class="imgbox"><img src="assets/video-wasserstart.jpg" alt="Preview of the surf Magazin water start tutorial"><div class="ring" aria-hidden="true"></div></div></div>
-          <div class="txt"><p class="vt">Wasserstart</p><p class="vn">surf Magazin</p><div class="vb"><a class="view" href="https://www.youtube.com/watch?v=r28qPrluFvg" aria-label="View Wasserstart">View<span class="ext"></span></a></div></div>
-        </div></div>
-        <div class="item" role="listitem"><div class="card">
+          <div class="txt"><p class="vt">Wasserstart</p><p class="vn">surf Magazin</p></div>
+        </a></div>
+        <div class="item" role="listitem"><a class="card" href="https://www.youtube.com/watch?v=bilXl6YO_nk">
           <div class="pic"><div class="imgbox"><img src="assets/video-halse.jpg" alt="Preview of the surf Magazin video on learning the jibe" style="object-position: 50% 30%;"><div class="ring" aria-hidden="true"></div></div></div>
-          <div class="txt"><p class="vt">Halse</p><p class="vn">surf Magazin</p><div class="vb"><a class="view" href="https://www.youtube.com/watch?v=bilXl6YO_nk" aria-label="View Halse">View<span class="ext"></span></a></div></div>
-        </div></div>
+          <div class="txt"><p class="vt">Halse</p><p class="vn">surf Magazin</p></div>
+        </a></div>
       </div>
     </div>
   </section></div>
