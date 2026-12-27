@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windsurf trip to Hörnum</title>
+  <style>
+:root { color-scheme: light; --ink:#1c1c1e; --muted:#6e6e73; --line:#e5e5ea; --bg:#fff; --soft:#f4f6f8; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 0 20px 48px; }
+a { color: #0b57d0; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.eyebrow { margin: 18px 0 4px; color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.15; letter-spacing: -0.03em; }
+.meta { color: var(--muted); margin: 0 0 22px; }
+h2 { margin: 28px 0 6px; font-size: 22px; letter-spacing: -0.02em; }
+.caption, .note, footer { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.slider { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+.slider img { scroll-snap-align: start; height: 230px; width: auto; max-width: 92%; object-fit: cover; border-radius: 16px; flex: 0 0 auto; background: #eee; }
+.slider.tall img { height: 320px; }
+.day { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
+.day:first-child { border-top: 0; }
+.date { width: 78px; flex: 0 0 78px; color: var(--muted); }
+.day main, .copy { min-width: 0; flex: 1; }
+.title { font-weight: 600; }
+.detail { color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 2px; }
+.tiles { display: flex; gap: 6px; flex: 0 0 auto; }
+.tile { width: 58px; min-height: 46px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 4px; }
+.tile b { font-size: 15px; line-height: 18px; }
+.tile span { font-size: 11px; line-height: 14px; white-space: nowrap; }
+.temp { background: #f4f6f8; }
+.temp span { color: #6e6e73; }
+.wind b { color: #243428; }
+.wind span { color: #344438; }
+.key { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; color: var(--muted); font-size: 13px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+dl { margin: 8px 0 14px; }
+.row { display: grid; grid-template-columns: 110px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
+.row dt { color: var(--muted); }
+.row dd { margin: 0; }
+ul { padding-left: 18px; }
+.videos { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.videos a { flex: 0 0 220px; scroll-snap-align: start; color: inherit; }
+.videos img { width: 220px; height: 124px; object-fit: cover; border-radius: 12px; display: block; background: #eee; }
+.videos strong { display: block; margin-top: 6px; }
+.videos small { color: var(--muted); }
+.stay { padding: 10px 0; border-top: 1px solid var(--line); }
+.stay:first-of-type { border-top: 0; }
+.mapwrap { position: relative; margin-top: 12px; }
+.mapwrap img { width: 100%; height: auto; display: block; border-radius: 12px; }
+.mapwrap button { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; }
+.picked { outline: 2px solid #1c1c1e; outline-offset: 2px; border-radius: 8px; }
+select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); }
+.redact { display:inline-block; width:3.4em; height:0.85em; background:#111; border-radius:3px; vertical-align:-0.05em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="slider">
+    <img src="assets/user-windsurf.png" alt="A windsurfer in a blue wetsuit riding through spray on turquoise water">
+    <img src="assets/sylt-map-wide.jpg" alt="Map of the whole island of Sylt, with Hörnum at the southern tip">
+    <img src="assets/sylter-muscheln-bistro.jpg" alt="The Sylter Muscheln Bistro hut on the quay in Hörnum harbour">
+    <img src="assets/hoernum-average-wind.png" alt="Wind map of Sylt with the seasonal average wind for 29 April to 2 May: 4 Bft, 12.7 knots">
+  </div>
+  <p class="eyebrow">Hörnum, Sylt</p>
+  <h1>Windsurf trip to Hörnum</h1>
+  <p class="meta">Thu 29 April – Sun 2 May 2027 · Hendrik &amp; Casi</p>
+
+  <h2>The weekend</h2>
+  <p class="caption">Each day: seasonal average, not a forecast · DWD List auf Sylt, 1991–2020</p>
+  <div class="day">
+    <div class="date">Thu 29 Apr</div>
+    <div class="copy"><div class="title">Arrive in Hörnum</div><div class="detail">Evening · Latest: 18:32 Hamburg-Altona, RE6 to Westerland 21:50, bus 2 at 22:00, Hörnum Hafen 22:25. Times from 30 Dec 2026, not confirmed for 29 Apr 2027.</div></div>
+    <div class="tiles"><div class="tile temp"><b>9.6°</b><span>avg</span></div><div class="tile wind" style="background:#c4e0b6"><b>13.3</b><span>kn · 4 Bft</span></div></div>
+  </div>
+  <div class="day">
+    <div class="date">Fri 30 Apr</div>
+    <div class="copy"><div class="title">Windsurf</div></div>
+    <div class="tiles"><div class="tile temp"><b>9.7°</b><span>avg</span></div><div class="tile wind" style="background:#bfdfb7"><b>12.9</b><span>kn · 4 Bft</span></div></div>
+  </div>
+  <div class="day">
+    <div class="date">Sat 1 May</div>
+    <div class="copy"><div class="title">Windsurf</div><div class="detail">Public holiday</div></div>
+    <div class="tiles"><div class="tile temp"><b>9.8°</b><span>avg</span></div><div class="tile wind" style="background:#c5e0b6"><b>13.4</b><span>kn · 4 Bft</span></div></div>
+  </div>
+  <div class="day">
+    <div class="date">Sun 2 May</div>
+    <div class="copy"><div class="title">Windsurf, then home</div><div class="detail">16:25 Hörnum Hafen, bus 2 to Westerland, RE6 17:02, Hamburg-Altona 20:22 · or 17:25, RE6 18:02, Altona 21:22. Times from 27 Dec 2026, not confirmed for 2 May 2027.</div></div>
+    <div class="tiles"><div class="tile temp"><b>9.8°</b><span>avg</span></div><div class="tile wind" style="background:#afdbbb"><b>11.2</b><span>kn · 4 Bft</span></div></div>
+  </div>
+  <div class="key"><span>Wind colour</span><span><i class="sw" style="background:#a4bad6"></i>calm</span><span><i class="sw" style="background:#b6ddb9"></i>4 Bft</span><span><i class="sw" style="background:#edd0ab"></i>strong</span></div>
+
+  <h2>Booked stay</h2>
+  <dl>
+    <div class="row"><dt>Stay</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=An+der+Düne+12%2C+25997+Hörnum">Sylter Glanz Bunker, An der Düne 12</a></dd></div>
+    <div class="row"><dt>Reservation</dt><dd><span class="redact" aria-label="Reservation number hidden"></span> · Oltmann &amp; Bengsch</dd></div>
+    <div class="row"><dt>Dates</dt><dd>Thu 29 April – Sun 2 May 2027 · 3 nights · 2 guests</dd></div>
+    <div class="row"><dt>Total</dt><dd>€359.40, including Kurabgabe. Linen and towels included.</dd></div>
+    <div class="row"><dt>Payment</dt><dd>Not paid yet. Bank transfer. 30% deposit after booking, the rest 14 days before arrival.</dd></div>
+    <div class="row"><dt>Cancellation</dt><dd>Checkout: free until Fri 29 Jan 2027. Their terms: €50 fee up to that date, then 80% of the overnight price plus €50.</dd></div>
+  </dl>
+  <div class="slider tall">
+    <img src="assets/hoernum-bunker-mitte-map.png" alt="Map of Hörnum marking the booked Bunker, Südkap, Hörnum Mitte bus stop and key pickup">
+    <img src="assets/bunker-booking-received.png" alt="Email from Oltmann &amp; Bengsch: booking received, with the reservation number and recipient email blacked out">
+    <img src="assets/bunker-confirmation-page.png" alt="Booking confirmation for Sylter Glanz Bunker, 29 April to 2 May 2027">
+  </div>
+  <p class="note">Last time, Sep 2026: <a href="https://www.google.com/maps/search/?api=1&query=Steintal+23a%2C+25997+Hörnum">Sylt for friends, Steintal 23a</a>, €379.41 for 3 nights, linen not included, Kurabgabe on site. Keys at <a href="https://www.google.com/maps/search/?api=1&query=Strandstraße+1%2C+25997+Hörnum">Strandstraße 1</a>; for a late arrival, call first, then the key box. 04651 4498060 · 0160 2766269.</p>
+
+  <p><a href="stays.html">Other places we looked at</a></p>
+
+  <h2>Windsurf rental</h2>
+  <dl>
+    <div class="row"><dt>Where</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Strandpromenade+1%2C+25997+Hörnum">Südkap, Strandpromenade 1</a></dd></div>
+    <div class="row"><dt>Book</dt><dd><a href="https://suedkap-surfing.vikingbookings.com/de">Südkap booking</a></dd></div>
+    <div class="row"><dt>Phone</dt><dd>04651 9954410</dd></div>
+    <div class="row"><dt>Hours</dt><dd>Daily 10:00–18:00 on the Sylt tourism listing. Tripadvisor lists Monday to Saturday 11:00–17:00, closed Sunday.</dd></div>
+    <div class="row"><dt>Season</dt><dd>April to October for the Hörnum school. No exact opening day is published.</dd></div>
+    <div class="row"><dt>Bring</dt><dd>VDWS licence or course certificate</dd></div>
+    <div class="row"><dt>Notes</dt><dd>No fixed times. €50 rescue fee. Bad weather carries booked hours over.</dd></div>
+  </dl>
+
+  <h2>Pump foil, if there's no wind</h2>
+  <p class="caption">Casi brings a pump foil</p>
+  <div class="stay"><a href="https://www.google.com/maps/search/?api=1&query=Hörnumer+Hafen%2C+25997+Hörnum"><strong>Hörnum harbour</strong></a><div class="detail">Next to Südkap · Tide-independent, boats lie on floating pontoons · Sylter Yacht Club marina, so ask there first</div></div>
+  <div class="stay"><a href="https://www.google.com/maps/search/?api=1&query=Hafen+List%2C+List+auf+Sylt"><strong>List harbour</strong></a><div class="detail">North end of Sylt · Tide-independent, floating jetties · Far from Hörnum</div></div>
+  <p class="note">No pump foil spot on Sylt is published. These two harbours keep deep water at every tide and have floating jetties, which suit a dock start. Rantum and Munkmarsch harbours dry out at low tide.</p>
+
+  <h2>Worth packing</h2>
+  <ul>
+    <li>Bed linen and towels are included at the Bunker</li>
+    <li>VDWS licence or course certificate</li>
+    <li>Swimwear, towel, sunscreen, water</li>
+  </ul>
+
+  <h2>Videos worth watching</h2>
+  <div class="videos">
+    <a href="https://www.youtube.com/watch?v=dNfUlfJe7LY"><img src="assets/video-powerhalse.jpg" alt="Preview of the surf Magazin video on the power jibe"><strong>Powerhalse</strong><small>surf Magazin</small></a>
+    <a href="https://www.youtube.com/watch?v=r28qPrluFvg"><img src="assets/video-wasserstart.jpg" alt="Preview of the surf Magazin water start tutorial"><strong>Wasserstart</strong><small>surf Magazin</small></a>
+    <a href="https://www.youtube.com/watch?v=bilXl6YO_nk"><img src="assets/video-halse.jpg" alt="Preview of the surf Magazin video on learning the jibe"><strong>Halse</strong><small>surf Magazin</small></a>
+  </div>
+
+  <footer>Stay and rental details come from last September's booking emails. Map of Sylt: Schiwago, CC BY-SA 3.0. Hörnum map: © OpenStreetMap contributors. Bistro photo: Sylt Marketing, via sylt.de.</footer>
+</main>
+</body>
+</html>

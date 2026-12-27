@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Places to stay in Hörnum</title>
+  <style>
+:root { color-scheme: light; --ink:#1c1c1e; --muted:#6e6e73; --line:#e5e5ea; --bg:#fff; --soft:#f4f6f8; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 0 20px 48px; }
+a { color: #0b57d0; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.eyebrow { margin: 18px 0 4px; color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.15; letter-spacing: -0.03em; }
+.meta { color: var(--muted); margin: 0 0 22px; }
+h2 { margin: 28px 0 6px; font-size: 22px; letter-spacing: -0.02em; }
+.caption, .note, footer { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.slider { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+.slider img { scroll-snap-align: start; height: 230px; width: auto; max-width: 92%; object-fit: cover; border-radius: 16px; flex: 0 0 auto; background: #eee; }
+.slider.tall img { height: 320px; }
+.day { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
+.day:first-child { border-top: 0; }
+.date { width: 78px; flex: 0 0 78px; color: var(--muted); }
+.day main, .copy { min-width: 0; flex: 1; }
+.title { font-weight: 600; }
+.detail { color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 2px; }
+.tiles { display: flex; gap: 6px; flex: 0 0 auto; }
+.tile { width: 58px; min-height: 46px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 4px; }
+.tile b { font-size: 15px; line-height: 18px; }
+.tile span { font-size: 11px; line-height: 14px; white-space: nowrap; }
+.temp { background: #f4f6f8; }
+.temp span { color: #6e6e73; }
+.wind b { color: #243428; }
+.wind span { color: #344438; }
+.key { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; color: var(--muted); font-size: 13px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+dl { margin: 8px 0 14px; }
+.row { display: grid; grid-template-columns: 110px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
+.row dt { color: var(--muted); }
+.row dd { margin: 0; }
+ul { padding-left: 18px; }
+.videos { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.videos a { flex: 0 0 220px; scroll-snap-align: start; color: inherit; }
+.videos img { width: 220px; height: 124px; object-fit: cover; border-radius: 12px; display: block; background: #eee; }
+.videos strong { display: block; margin-top: 6px; }
+.videos small { color: var(--muted); }
+.stay { padding: 10px 0; border-top: 1px solid var(--line); }
+.stay:first-of-type { border-top: 0; }
+.mapwrap { position: relative; margin-top: 12px; }
+.mapwrap img { width: 100%; height: auto; display: block; border-radius: 12px; }
+.mapwrap button { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; }
+.picked { outline: 2px solid #1c1c1e; outline-offset: 2px; border-radius: 8px; }
+select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <p class="meta" style="margin-top:22px">Thu 29 April – Sun 2 May 2027 · 3 nights · 2 adults</p>
+  <h1>Places to stay in Hörnum</h1>
+  <p><a href="index.html">Back to the trip</a></p>
+
+  <h2>Places to stay</h2>
+  <p class="caption">Thu 29 April – Sun 2 May 2027 · 3 nights · 2 adults</p>
+  <p><label>Sort by <select id="sort">
+    <option value="listed">As listed</option>
+    <option value="rating">Best rating</option>
+    <option value="low">Lowest price</option>
+    <option value="high">Highest price</option>
+    <option value="closest">Closest to Südkap</option>
+  </select></label></p>
+  <div id="list"></div>
+  <p class="note">At <a href="https://www.cundasylt.de/buchen/ferienwohnungen-und-ferienhaeuser-nach-orten/hoernum">C &amp; A</a>, <a href="https://www.cundasylt.de/hoernum/ferienwohnung/118/herzmuschel">Herzmuschel</a> and <a href="https://www.cundasylt.de/hoernum/ferienwohnung/229/kaept-n-hoernchen">Käpt’n Hörnchen</a> need 4 nights. They are not in the list above.</p>
+  <div class="mapwrap">
+    <img src="assets/hoernum-stays-map-no-duenen.png" alt="Map of Hörnum with price labels for the stays and the Südkap surf rental at the south end">
+  </div>
+  <p class="note">Tap a price label to jump to that stay in the list above. ~ marks an approximate location. Distances above are straight-line to Südkap. Map © OpenStreetMap contributors.</p>
+
+  <h2>Hotels</h2>
+  <p class="caption">Thu 29 April – Sun 2 May 2027 · 3 nights · 2 adults</p>
+  <div class="stay"><a href="https://www.hapimag.com/en-gb/germany/sylt/hoernum/"><strong>Hapimag Resort Hörnum</strong></a><div class="detail">Hörnum · 4.6 from 544 reviews · €287.33 a night, €862 total · Apartments with kitchenette, indoor and outdoor pools, spa</div></div>
+  <div class="stay"><a href="https://www.budersand.de/de"><strong>BUDERSAND Hotel - Golf &amp; Spa - Sylt</strong></a><div class="detail">Hörnum · 5-star · 4.8 from 493 reviews · €518 a night, €1,554 total · Seafront, breakfast and spa included</div></div>
+  <div class="stay"><a href="https://www.soelring-hof.de/en/"><strong>Söl'ring Hof</strong></a><div class="detail">Rantum, 11 km from Hörnum · 5-star · 4.8 from 331 reviews · €795 a night, €2,385 total · Small beachfront spa hotel in the dunes</div></div>
+  <p class="note">Prices checked on 26 Dec 2026 and can change.</p>
+  <footer>Map © OpenStreetMap contributors.</footer>
+</main>
+<script>
+const stays = [
+  { name: "FeWo Delphin 29", site: "Airbnb", href: "https://www.airbnb.de/rooms/1789245467029544211", price: 500, priceText: "€500", nights: 3, rating: null, ratingText: "No rating", metres: 868, approx: false },
+  { name: "Charmante Wohnung, Pool & Sauna", site: "Airbnb", href: "https://www.airbnb.de/rooms/51919480", price: 535, priceText: "€535", nights: 3, rating: 4.6, ratingText: "4.6", metres: 402, approx: true },
+  { name: "Sonnige Wohnung, Pool & Sauna", site: "Airbnb", href: "https://www.airbnb.de/rooms/43092366", price: 675, priceText: "€675", nights: 3, rating: 4.64, ratingText: "4.64", metres: 545, approx: true },
+  { name: "Kleine Koje", site: "Oltmann & Bengsch", href: "https://oltmann-ferienwohnungen-sylt.de/unterkunft/kleine-koje/?from=2027-04-29&till=2027-05-02&adults=2", price: 331, priceText: "€331", nights: 3, rating: null, ratingText: "No rating", metres: 727, approx: false },
+  { name: "Bunker", site: "Oltmann & Bengsch", href: "https://oltmann-ferienwohnungen-sylt.de/unterkunft/bunker/?from=2027-04-29&till=2027-05-02&adults=2", price: 343, priceText: "€343", nights: 3, rating: 4.6, ratingText: "4.6", metres: 394, approx: false },
+  { name: "Ebbe", site: "Oltmann & Bengsch", href: "https://oltmann-ferienwohnungen-sylt.de/unterkunft/ebbe/?from=2027-04-29&till=2027-05-02&adults=2", price: 368, priceText: "€368", nights: 3, rating: 4.3, ratingText: "4.3", metres: 909, approx: false },
+  { name: "Flut", site: "Oltmann & Bengsch", href: "https://oltmann-ferienwohnungen-sylt.de/unterkunft/flut/?from=2027-04-29&till=2027-05-02&adults=2", price: 368, priceText: "€368", nights: 3, rating: 4.0, ratingText: "4.0", metres: 909, approx: false },
+  { name: "Budersand 30", site: "Oltmann & Bengsch", href: "https://oltmann-ferienwohnungen-sylt.de/unterkunft/budersand-30/?from=2027-04-29&till=2027-05-02&adults=2", price: 428, priceText: "€428", nights: 3, rating: 4.7, ratingText: "4.7", metres: 546, approx: false },
+  { name: "Sylt for friends", site: "Appartement Service Hörnum", href: "https://www.hoernum-ferienwohnungen.de/index.php?option=com_fewo&view=object&id=176:sylt-for-friends&Itemid=162", price: 496, priceText: "€496", nights: 5, rating: 4.93, ratingText: "4.93", metres: 727, approx: false },
+];
+const spots = [
+  { names: ["Ebbe", "Flut"], label: "Ebbe and Flut", left: 26.5, top: 41.6, width: 20.0, height: 4.8 },
+  { names: ["Kleine Koje", "Sylt for friends"], label: "Kleine Koje and Sylt for friends", left: 23.9, top: 51.8, width: 19.4, height: 5.1 },
+  { names: ["Budersand 30"], label: "Budersand 30", left: 53.3, top: 60.5, width: 22.9, height: 4.8 },
+  { names: ["Sonnige Wohnung, Pool & Sauna"], label: "Sonnige Wohnung", left: 18.4, top: 70.3, width: 23.0, height: 5.1 },
+  { names: ["FeWo Delphin 29"], label: "FeWo Delphin 29", left: 6.1, top: 57.5, width: 18.7, height: 5.1 },
+  { names: ["Bunker"], label: "Bunker", left: 24.6, top: 75.3, width: 14.0, height: 4.8 },
+  { names: ["Charmante Wohnung, Pool & Sauna"], label: "Charmante Wohnung", left: 41.3, top: 83.3, width: 27.0, height: 5.1 },
+];
+function note(s) {
+  if (s.name === "Sylt for friends") return "Minimum stay is 5 nights. €496 is for 29 April–4 May, not for 3 nights.";
+  if (s.site === "Oltmann & Bengsch") return "Includes fees, linen and cleaning. Kurabgabe extra. Late keys from the dispenser at Rantumer Straße 21.";
+  if (s.name === "FeWo Delphin 29") return "Airbnb total for 3 nights. No linen.";
+  return "Airbnb total for 3 nights. Key box.";
+}
+function distanceText(s) {
+  const d = s.metres >= 1000 ? (s.metres / 1000).toFixed(1).replace(".", ",") + " km" : Math.round(s.metres / 10) * 10 + " m";
+  return (s.approx ? "~" : "") + d;
+}
+function sorted(sort) {
+  const list = stays.slice();
+  if (sort === "rating") list.sort((a,b) => (b.rating ?? -1) - (a.rating ?? -1));
+  else if (sort === "low") list.sort((a,b) => a.nights - b.nights || a.price - b.price);
+  else if (sort === "high") list.sort((a,b) => a.nights - b.nights || b.price - a.price);
+  else if (sort === "closest") list.sort((a,b) => a.metres - b.metres);
+  return list;
+}
+let picked = [];
+function render() {
+  const sort = document.getElementById("sort").value;
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  for (const s of sorted(sort)) {
+    const el = document.createElement("div");
+    el.className = "stay" + (picked.includes(s.name) ? " picked" : "");
+    el.id = "stay-" + s.name;
+    const title = s.name === "Bunker" ? "Bunker · Booked" : s.name;
+    el.innerHTML = `<a href="${s.href}"><strong>${title}</strong></a><div class="detail">${s.site} · ${s.priceText}${s.nights===5?" for 5 nights":""} · ${s.ratingText} · ${distanceText(s)} to Südkap${s.approx?", approximate":""} · ${note(s)}</div>`;
+    list.appendChild(el);
+  }
+}
+function jump(names) {
+  picked = names;
+  render();
+  const order = sorted(document.getElementById("sort").value);
+  const target = names.map(n => order.find(s => s.name === n)).filter(Boolean).sort((a,b) => order.indexOf(a)-order.indexOf(b))[0];
+  if (target) document.getElementById("stay-" + target.name)?.scrollIntoView({behavior:"smooth", block:"center"});
+}
+document.getElementById("sort").addEventListener("change", () => { picked = []; render(); });
+const wrap = document.querySelector(".mapwrap");
+for (const spot of spots) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Show " + spot.label + " in the list");
+  b.style.left = spot.left + "%";
+  b.style.top = spot.top + "%";
+  b.style.width = spot.width + "%";
+  b.style.height = spot.height + "%";
+  b.addEventListener("click", () => jump(spot.names));
+  wrap.appendChild(b);
+}
+render();
+</script>
+</body>
+</html>
