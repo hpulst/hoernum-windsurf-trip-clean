@@ -16,7 +16,8 @@ h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.15; letter-spacing: -0.03e
 .meta { color: var(--muted); margin: 0 0 22px; }
 h2 { margin: 28px 0 6px; font-size: 22px; letter-spacing: -0.02em; }
 .caption, .note, footer { color: var(--muted); font-size: 13px; line-height: 1.45; }
-.slider { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+.slider { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
+.slider::-webkit-scrollbar { display: none; height: 0; }
 .slider img { scroll-snap-align: start; height: 230px; width: auto; max-width: 92%; object-fit: cover; border-radius: 16px; flex: 0 0 auto; background: #eee; }
 .slider.tall img { height: 320px; }
 .day { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
@@ -40,7 +41,7 @@ dl { margin: 8px 0 14px; }
 .row dt { color: var(--muted); }
 .row dd { margin: 0; }
 ul { padding-left: 18px; }
-.videos { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.videos { display: flex; flex-wrap: wrap; gap: 12px; overflow: visible; }
 .videos a { flex: 0 0 220px; scroll-snap-align: start; color: inherit; }
 .videos img { width: 220px; height: 124px; object-fit: cover; border-radius: 12px; display: block; background: #eee; }
 .videos strong { display: block; margin-top: 6px; }

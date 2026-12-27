@@ -7,6 +7,7 @@
   <style>
 :root { color-scheme: light; --ink:#1c1c1e; --muted:#6e6e73; --line:#e5e5ea; --bg:#fff; --soft:#f4f6f8; }
 * { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
 body { margin:0; background:var(--bg); color:var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
 main { max-width: 680px; margin: 0 auto; padding: 0 20px 48px; }
 a { color: #0b57d0; text-decoration: none; }
@@ -16,9 +17,11 @@ h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.15; letter-spacing: -0.03e
 .meta { color: var(--muted); margin: 0 0 22px; }
 h2 { margin: 28px 0 6px; font-size: 22px; letter-spacing: -0.02em; }
 .caption, .note, footer { color: var(--muted); font-size: 13px; line-height: 1.45; }
-.slider { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+.slider { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
+.slider::-webkit-scrollbar { display: none; height: 0; }
 .slider img { scroll-snap-align: start; height: 230px; width: auto; max-width: 92%; object-fit: cover; border-radius: 16px; flex: 0 0 auto; background: #eee; }
 .slider.tall img { height: 320px; }
+.shot { width: 100%; height: auto; display: block; border-radius: 12px; margin-top: 12px; background: #eee; }
 .day { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
 .day:first-child { border-top: 0; }
 .date { width: 78px; flex: 0 0 78px; color: var(--muted); }
@@ -40,7 +43,7 @@ dl { margin: 8px 0 14px; }
 .row dt { color: var(--muted); }
 .row dd { margin: 0; }
 ul { padding-left: 18px; }
-.videos { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.videos { display: flex; flex-wrap: wrap; gap: 12px; overflow: visible; }
 .videos a { flex: 0 0 220px; scroll-snap-align: start; color: inherit; }
 .videos img { width: 220px; height: 124px; object-fit: cover; border-radius: 12px; display: block; background: #eee; }
 .videos strong { display: block; margin-top: 6px; }
@@ -66,12 +69,13 @@ select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid 
   <p class="eyebrow">Hörnum, Sylt</p>
   <h1>Windsurf trip to Hörnum</h1>
   <p class="meta">Thu 29 April – Sun 2 May 2027 · Hendrik &amp; Casi</p>
+  <p><a href="#booked">Booked stay</a> · <a href="#rental">Windsurf rental</a></p>
 
   <h2>The weekend</h2>
   <p class="caption">Each day: seasonal average, not a forecast · DWD List auf Sylt, 1991–2020</p>
   <div class="day">
     <div class="date">Thu 29 Apr</div>
-    <div class="copy"><div class="title">Arrive in Hörnum</div><div class="detail">Evening · Latest: 18:32 Hamburg-Altona, RE6 to Westerland 21:50, bus 2 at 22:00, Hörnum Hafen 22:25. Times from 30 Dec 2026, not confirmed for 29 Apr 2027.</div></div>
+    <div class="copy"><div class="title">Arrive in Hörnum</div><div class="detail">Evening. Latest departure: 18:32 from Hamburg-Altona, RE6 to Westerland 21:50, bus 2 at 22:00, arrive Hörnum Hafen 22:25. Timetable from 30 Dec 2026, not confirmed for 29 Apr 2027.</div></div>
     <div class="tiles"><div class="tile temp"><b>9.6°</b><span>avg</span></div><div class="tile wind" style="background:#c4e0b6"><b>13.3</b><span>kn · 4 Bft</span></div></div>
   </div>
   <div class="day">
@@ -86,36 +90,32 @@ select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid 
   </div>
   <div class="day">
     <div class="date">Sun 2 May</div>
-    <div class="copy"><div class="title">Windsurf, then home</div><div class="detail">16:25 Hörnum Hafen, bus 2 to Westerland, RE6 17:02, Hamburg-Altona 20:22 · or 17:25, RE6 18:02, Altona 21:22. Times from 27 Dec 2026, not confirmed for 2 May 2027.</div></div>
+    <div class="copy"><div class="title">Windsurf, then home</div><div class="detail">Leave 16:25 from Hörnum Hafen, bus 2 to Westerland, RE6 at 17:02, arrive Hamburg-Altona 20:22. Or leave 17:25, RE6 at 18:02, arrive Altona 21:22. Timetable from 27 Dec 2026, not confirmed for 2 May 2027.</div></div>
     <div class="tiles"><div class="tile temp"><b>9.8°</b><span>avg</span></div><div class="tile wind" style="background:#afdbbb"><b>11.2</b><span>kn · 4 Bft</span></div></div>
   </div>
   <div class="key"><span>Wind colour</span><span><i class="sw" style="background:#a4bad6"></i>calm</span><span><i class="sw" style="background:#b6ddb9"></i>4 Bft</span><span><i class="sw" style="background:#edd0ab"></i>strong</span></div>
 
-  <h2>Booked stay</h2>
+  <h2 id="booked">Booked stay</h2>
   <dl>
     <div class="row"><dt>Stay</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=An+der+Düne+12%2C+25997+Hörnum">Sylter Glanz Bunker, An der Düne 12</a></dd></div>
     <div class="row"><dt>Reservation</dt><dd><span class="redact" aria-label="Reservation number hidden"></span> · Oltmann &amp; Bengsch</dd></div>
+    <div class="row"><dt>Key pickup</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Rantumer+Str.+21%2C+25997+H%C3%B6rnum">Oltmann &amp; Bengsch office, Rantumer Str. 21</a></dd></div>
     <div class="row"><dt>Dates</dt><dd>Thu 29 April – Sun 2 May 2027 · 3 nights · 2 guests</dd></div>
     <div class="row"><dt>Total</dt><dd>€359.40, including Kurabgabe. Linen and towels included.</dd></div>
     <div class="row"><dt>Payment</dt><dd>Not paid yet. Bank transfer. 30% deposit after booking, the rest 14 days before arrival.</dd></div>
-    <div class="row"><dt>Cancellation</dt><dd>Checkout: free until Fri 29 Jan 2027. Their terms: €50 fee up to that date, then 80% of the overnight price plus €50.</dd></div>
+    <div class="row"><dt>Cancellation</dt><dd>Open question: the booking site said free cancellation until Fri 29 Jan 2027. The host's terms charge a €50 fee up to that date, then 80% of the overnight price plus €50.</dd></div>
   </dl>
-  <div class="slider tall">
-    <img src="assets/hoernum-bunker-mitte-map.png" alt="Map of Hörnum marking the booked Bunker, Südkap, Hörnum Mitte bus stop and key pickup">
-    <img src="assets/bunker-booking-received.png" alt="Email from Oltmann &amp; Bengsch: booking received, with the reservation number and recipient email blacked out">
-    <img src="assets/bunker-confirmation-page.png" alt="Booking confirmation for Sylter Glanz Bunker, 29 April to 2 May 2027">
-  </div>
-  <p class="note">Last time, Sep 2026: <a href="https://www.google.com/maps/search/?api=1&query=Steintal+23a%2C+25997+Hörnum">Sylt for friends, Steintal 23a</a>, €379.41 for 3 nights, linen not included, Kurabgabe on site. Keys at <a href="https://www.google.com/maps/search/?api=1&query=Strandstraße+1%2C+25997+Hörnum">Strandstraße 1</a>; for a late arrival, call first, then the key box. 04651 4498060 · 0160 2766269.</p>
+  <img class="shot" src="assets/hoernum-bunker-mitte-map.png" alt="Map of Hörnum marking the booked Bunker, Südkap, Hörnum Mitte bus stop and key pickup">
+  <img class="shot" src="assets/bunker-booking-received.png" alt="Email from Oltmann &amp; Bengsch: booking received, with the reservation number and recipient email blacked out">
+  <img class="shot" src="assets/bunker-confirmation-page.png" alt="Booking confirmation for Sylter Glanz Bunker, 29 April to 2 May 2027">
 
-  <p><a href="stays.html">Other places we looked at</a></p>
-
-  <h2>Windsurf rental</h2>
+  <h2 id="rental">Windsurf rental</h2>
   <dl>
     <div class="row"><dt>Where</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Strandpromenade+1%2C+25997+Hörnum">Südkap, Strandpromenade 1</a></dd></div>
     <div class="row"><dt>Book</dt><dd><a href="https://suedkap-surfing.vikingbookings.com/de">Südkap booking</a></dd></div>
-    <div class="row"><dt>Phone</dt><dd>04651 9954410</dd></div>
-    <div class="row"><dt>Hours</dt><dd>Daily 10:00–18:00 on the Sylt tourism listing. Tripadvisor lists Monday to Saturday 11:00–17:00, closed Sunday.</dd></div>
-    <div class="row"><dt>Season</dt><dd>April to October for the Hörnum school. No exact opening day is published.</dd></div>
+    <div class="row"><dt>Phone</dt><dd><a href="tel:+4946519954410" style="text-decoration:underline">04651 9954410</a></dd></div>
+    <div class="row"><dt>Hours</dt><dd>Daily 10:00–18:00</dd></div>
+    <div class="row"><dt>Season</dt><dd>Open April to October. The exact opening day isn't published.</dd></div>
     <div class="row"><dt>Bring</dt><dd>VDWS licence or course certificate</dd></div>
     <div class="row"><dt>Notes</dt><dd>No fixed times. €50 rescue fee. Bad weather carries booked hours over.</dd></div>
   </dl>
@@ -124,12 +124,11 @@ select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid 
   <p class="caption">Casi brings a pump foil</p>
   <div class="stay"><a href="https://www.google.com/maps/search/?api=1&query=Hörnumer+Hafen%2C+25997+Hörnum"><strong>Hörnum harbour</strong></a><div class="detail">Next to Südkap · Tide-independent, boats lie on floating pontoons · Sylter Yacht Club marina, so ask there first</div></div>
   <div class="stay"><a href="https://www.google.com/maps/search/?api=1&query=Hafen+List%2C+List+auf+Sylt"><strong>List harbour</strong></a><div class="detail">North end of Sylt · Tide-independent, floating jetties · Far from Hörnum</div></div>
-  <p class="note">No pump foil spot on Sylt is published. These two harbours keep deep water at every tide and have floating jetties, which suit a dock start. Rantum and Munkmarsch harbours dry out at low tide.</p>
+  <p class="note">No official pump-foil spot is listed for Sylt. These two harbours keep deep water at every tide and have floating jetties, which suit a dock start. Rantum and Munkmarsch harbours dry out at low tide.</p>
 
   <h2>Worth packing</h2>
   <ul>
-    <li>Bed linen and towels are included at the Bunker</li>
-    <li>VDWS licence or course certificate</li>
+    <li>Bed linen and towels are included, so you don't need to pack them.</li>
     <li>Swimwear, towel, sunscreen, water</li>
   </ul>
 
@@ -140,7 +139,12 @@ select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid 
     <a href="https://www.youtube.com/watch?v=bilXl6YO_nk"><img src="assets/video-halse.jpg" alt="Preview of the surf Magazin video on learning the jibe"><strong>Halse</strong><small>surf Magazin</small></a>
   </div>
 
-  <footer>Stay and rental details come from last September's booking emails. Map of Sylt: Schiwago, CC BY-SA 3.0. Hörnum map: © OpenStreetMap contributors. Bistro photo: Sylt Marketing, via sylt.de.</footer>
+  <h2>Last time, Sep 2026</h2>
+  <p class="note">Last time, Sep 2026: <a href="https://www.google.com/maps/search/?api=1&query=Steintal+23a%2C+25997+Hörnum">Sylt for friends, Steintal 23a</a>, €379.41 for 3 nights, linen not included, Kurabgabe on site. Keys at <a href="https://www.google.com/maps/search/?api=1&query=Strandstraße+1%2C+25997+Hörnum">Strandstraße 1</a>; for a late arrival, call first, then the key box. <a href="tel:+4946514498060" style="text-decoration:underline">04651 4498060</a> · <a href="tel:+491602766269" style="text-decoration:underline">0160 2766269</a>.</p>
+
+  <p><a href="stays.html">Other places we looked at</a></p>
+
+  <footer>The booked stay was received 26 Dec 2026. Map of Sylt: Schiwago, CC BY-SA 3.0. Hörnum map: © OpenStreetMap contributors. Bistro photo: Sylt Marketing, via sylt.de.</footer>
 </main>
 </body>
 </html>
