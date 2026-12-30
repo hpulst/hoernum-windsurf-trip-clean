@@ -188,6 +188,7 @@ table.compare.two { min-width: 0; table-layout: fixed; font-size: 13px; line-hei
 .stays { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 16px; box-shadow: rgba(0,0,0,.04) 0 1px 2px, rgba(0,0,0,.06) 0 6px 20px; overflow: hidden; }
 .slr { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, .85fr) 78px 112px; gap: 8px; align-items: baseline; padding: 9px 12px; font-size: 14px; line-height: 19px; }
 .slr + .slr { border-top: 0.5px solid rgba(20,20,20,.1); }
+@media (min-width: 480px) { .slr { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 72px 64px; } }
 .slr .st, .slr .sd { color: var(--ink2); font-size: 13px; }
 .slr .sp { text-align: right; font-weight: 500; }
 .slr.shd :last-child { text-align:right; } .slr.shd { font-size: 12px; line-height: 16px; color: var(--ink2); padding-top: 10px; }
@@ -248,18 +249,10 @@ h3[id] { scroll-margin-top: 12px; }
 <h3>Where to sleep · Rantum</h3>
 <ul class="stays">
 <li class="slr shd" aria-hidden="true"><span>Stay</span><span>Type</span><span>Distance</span><span>Price</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.sylt-travel.de/ferienwohnungen/rantum/1024921/stegerhues-app-02.php">Steger-Hüs · 2 bedrooms</a></span><span class="st">Apartment</span><span class="sd">0.6 km</span><span class="sp">Unknown</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.tui-blue.com/de/de/hotels/tui-blue-sylt/">TUI BLUE Sylt</a></span><span class="st">Apart-hotel</span><span class="sd">0.7 km</span><span class="sp">~€723</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.sylt-travel.de/ferienwohnungen/rantum/3063/haus-hilligenley-whg-4.php">Haus Hilligenley 4</a></span><span class="st">Apartment</span><span class="sd">1.0 km</span><span class="sp">Unknown</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/53115582">Haus Raanwai · 2 bedrooms</a></span><span class="st">Apartment</span><span class="sd">1.0 km</span><span class="sp">€868</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/52093732">Haus Marina</a></span><span class="st">Apartment</span><span class="sd">1.1 km</span><span class="sp">€440</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.soelring-hof.de/">Söl&#x27;ring Hof</a></span><span class="st">Luxury hotel</span><span class="sd">1.1 km</span><span class="sp">€2,385</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/55177601">Apartment Excelsior</a></span><span class="st">Apartment</span><span class="sd">1.2 km</span><span class="sp">€586</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.hotel-duene.de/en/prices-booking/apartments/">Hotel Duene</a></span><span class="st">Apartment</span><span class="sd">1.2 km</span><span class="sp">from €160</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/55681677">Beachside 21 · 2 bedrooms</a></span><span class="st">Apartment</span><span class="sd">1.3 km</span><span class="sp">€815</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/47590038">Lazy Dolphin 10</a></span><span class="st">Apartment</span><span class="sd">1.4 km</span><span class="sp">€681</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/64576226">Haus Hilligenley FeWo 3</a></span><span class="st">Apartment · 1 bedroom, 35 m²</span><span class="sd">1.0 km</span><span class="sp">€405</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/52093732">Haus Marina</a></span><span class="st">Apartment · double + single</span><span class="sd">1.1 km</span><span class="sp">€441</span></li>
 </ul>
-<p class="sleepnote">+ Kurabgabe €16.40 for 2</p>
+<p class="sleepnote">Only 2 places in Rantum under €450 for these dates.</p>
 </div>
 
       <h3 id="spot-ch" class="grouphead"><a class="extlink" href="https://wassersport-charchulla.de/">Fehmarn · Wassersport Charchulla</a></h3>
@@ -268,18 +261,20 @@ h3[id] { scroll-margin-top: 12px; }
 <h3>Where to sleep · Fehmarn</h3>
 <ul class="stays">
 <li class="slr shd" aria-hidden="true"><span>Stay</span><span>Type</span><span>Distance</span><span>Price</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.booking.com/hotel/de/ifaferiencentrumsudstrand.de.html">IFA Fehmarn</a></span><span class="st">Hotel / apartment</span><span class="sd">0.3 km</span><span class="sp">€242</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/51776744">Inselblume 50 · 2 bedrooms</a></span><span class="st">Apartment</span><span class="sd">0.4 km</span><span class="sp">from €231/night</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/5253900">Mecklenburg</a></span><span class="st">Apartment</span><span class="sd">0.4 km</span><span class="sp">from €145/night</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/52375054">Kleine Hafenauszeit</a></span><span class="st">Apartment</span><span class="sd">0.4 km</span><span class="sp">from €118/night</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.bene-fehmarn.de/">Strandhotel Bene</a></span><span class="st">Hotel</span><span class="sd">0.5 km</span><span class="sp">€654</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.suedstrand-glueck.de/">Südstrand Glück</a></span><span class="st">Apartment</span><span class="sd">0.5 km</span><span class="sp">Unknown</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.travanto.de/ferienwohnungen/rpo/burgtiefe-suedstrand/1012103/ostseenest-fehmarn-1-direkt-am-suedstrand.php">Ostseenest · 2 bedrooms</a></span><span class="st">Apartment</span><span class="sd">Südstrand</span><span class="sp">Unknown</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.fehmarn-travel.de/ferienwohnungen/burgtiefe-suedstrand/1028695/inselruhe-fehmarn.php">InselRuhe · 2 bedrooms</a></span><span class="st">Apartment</span><span class="sd">Südstrand</span><span class="sp">Unknown</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.burgtiefe.de/objekt.php?id=1">Meerseite</a></span><span class="st">Apartment</span><span class="sd">Südstrand</span><span class="sp">€255 + extras*</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.hafen-hotel.de/">Hafen Hotel Schützenhof</a></span><span class="st">Hotel</span><span class="sd">1.6–1.8 km</span><span class="sp">~€375</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.booking.com/hotel/de/ifaferiencentrumsudstrand.de.html?checkin=2027-04-29&amp;checkout=2027-05-02&amp;group_adults=2&amp;no_rooms=1">IFA Fehmarn</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Non-refundable (€288 flexible)</span></span><span class="st">Apart-hotel · double + single</span><span class="sd">0.3 km</span><span class="sp">€262</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.suedstrand-glueck.de/buchungsanfrage/">Südstrand Glück</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Booking request · linen extra</span></span><span class="st">Studio · double + sofa bed</span><span class="sd">0.5 km</span><span class="sp">€294</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.hafen-hotel.de/">Hafen Hotel Schützenhof</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">In Burg</span></span><span class="st">Hotel · mini double</span><span class="sd">~1.7 km</span><span class="sp">€321</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/18717446">Am Südstrand mit Meerblick</a></span><span class="st">Apartment · 1 double</span><span class="sd">0.15 km</span><span class="sp">€324</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68534100">Havenkieker am Südstrand</a></span><span class="st">Apartment · 1 king</span><span class="sd">0.2 km</span><span class="sp">€329</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.burgtiefe.de/objekt.php?id=1">Terrassenwohnung Meerseite</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Under 5 nights: book within 1 month of arrival</span></span><span class="st">Apartment · 2 singles + double</span><span class="sd">Südstrand</span><span class="sp">~€345</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68647705">Inselblume 89</a></span><span class="st">Apartment · 1 double</span><span class="sd">0.2 km</span><span class="sp">€353</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/5253965">Dahmen</a></span><span class="st">Apartment · 2 singles + double</span><span class="sd">0.15 km</span><span class="sp">€370</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/67879118">Ferienwohnung Meeresblick</a></span><span class="st">Apartment · 1 queen</span><span class="sd">0.25 km</span><span class="sp">€388</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68992015">Meer-Freund mit Terrasse</a></span><span class="st">Apartment · single + king</span><span class="sd">0.1 km</span><span class="sp">€396</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/51776762">Inselblume 75</a></span><span class="st">Apartment · double + singles</span><span class="sd">0.1 km</span><span class="sp">€402</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68992050">Südstrand-Blick</a></span><span class="st">Apartment · 1 double</span><span class="sd">0.25 km</span><span class="sp">€407</span></li>
 </ul>
-<p class="sleepnote">+ Kurabgabe €1.60 / adult / day</p>
+<p class="sleepnote">Max €450 for 3 nights · prices checked 30 Dec 2026 · Kurabgabe extra</p>
 </div>
     </div>
   </section></div>
@@ -304,7 +299,7 @@ h3[id] { scroll-margin-top: 12px; }
     <div class="secbody vgrid"><a class="card vcard" href="https://www.youtube.com/watch?v=dNfUlfJe7LY"><img alt="Preview of the surf Magazin video on the power jibe" src="assets/video-powerhalse.jpg"/><span>Powerhalse</span></a><a class="card vcard" href="https://www.youtube.com/watch?v=r28qPrluFvg"><img alt="Preview of the surf Magazin water start tutorial" src="assets/video-wasserstart.jpg"/><span>Wasserstart</span></a><a class="card vcard" href="https://www.youtube.com/watch?v=bilXl6YO_nk"><img alt="Preview of the surf Magazin video on learning the jibe" src="assets/video-halse.jpg" style="object-position: 50% 30%;"/><span>Halse</span></a></div>
   </section></div>
 
-  <footer><p>Wind: <a class="extlink" href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/historical/">DWD</a> 2016–2025, daytime, nearby stations; good-wind days 25 Apr–7 May · Prices checked 30 Dec 2026; school per person, stays for 2 adults, 3 nights · *Seasonal rate, book ≤1 month ahead · Check availability &amp; 1 May opening hours</p></footer>
+  <footer><p>Wind: <a class="extlink" href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/historical/">DWD</a> 2016–2025, daytime, nearby stations; good-wind days 25 Apr–7 May · Prices checked 30 Dec 2026; school per person, stays for 2 adults, 3 nights · Check availability &amp; 1 May opening hours</p></footer>
 </main>
 <script>
 (function () {
