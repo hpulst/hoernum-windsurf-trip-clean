@@ -1,374 +1,213 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Windsurf weekend</title>
-  <style>
-@font-face { font-family: "XVF"; font-weight: 200 800; font-display: block; src: url("assets/canvas-font.woff2") format("woff2"); }
-:root { color-scheme: light; --ink: #141414; --ink2: rgba(20, 20, 20, 0.6); --ink3: rgba(20, 20, 20, 0.4); --line: rgba(20, 20, 20, 0.05); --bg: #fcfcfc; }
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Windsurf weekend</title>
+<style>
+@font-face { font-family: "XVF"; font-weight: 200 800; font-display: swap; src: url("assets/canvas-font.woff2") format("woff2"); }
+:root { color-scheme: light; --bg: #ffffff; --ink: #222222; --muted: #626262; --line: #e4e4e4; --accent: #075f86; --small: 15px; --body: 15px; --title: 36px; --section: 22px; }
 * { box-sizing: border-box; }
-html { overflow-x: clip; overflow-y: scroll; scrollbar-gutter: stable; scrollbar-width: thin; }
-body { overflow-x: clip; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: "XVF", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif; font-size: 13px; line-height: 1.385; padding: 16px; -webkit-font-smoothing: antialiased; }
-main { max-width: 700px; margin: 0 auto; overflow-wrap: anywhere; }
-@media (max-width: 479px) { body { padding-right: 26px; } }
-@media (min-width: 480px) { body { padding: 24px 32px; } }
+html { scroll-behavior: auto; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "XVF", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: var(--body); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+main { width: 100%; max-width: 1168px; margin: 0 auto; padding: 56px 48px 40px; }
+p, h1, h2, dl, dd, dt, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(7, 95, 134, .45); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+[id] { scroll-margin-top: 20px; }
+.secondary, dt, .label { color: var(--muted); }
+.secondary { font-size: var(--small); line-height: 1.5; }
 
-a { color: inherit; font-weight: 500; text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: 1px; text-decoration-color: #1414141f; text-underline-offset: 3px; transition: text-decoration-color 140ms ease; }
-@media (hover: hover) { a:hover { text-decoration-color: currentColor; } }
-a:focus-visible { text-decoration-color: currentColor; }
-a .ext { display: inline-block; flex-shrink: 0; vertical-align: -2px; margin-left: 1px; }
-a .nw { white-space: nowrap; }
-a.tel { font-weight: 400; text-decoration: underline; text-decoration-color: currentColor; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+h1 { font-size: var(--title); line-height: 1.12; font-weight: 650; letter-spacing: -.035em; }
+.subtitle { margin-top: 12px; color: var(--muted); white-space: nowrap; }
+.budget { margin-top: 28px; }
+.hero { width: 100%; height: 200px; object-fit: cover; object-position: 50% 0%; border-radius: 12px; }
+.mobile-nav { display: none; }
 
-/* Cover gallery */
-.hero { margin-bottom: 6px; }
-.gallery { position: relative; border-radius: 22px; overflow: hidden; }
-.gallery .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; }
-.gallery .track::-webkit-scrollbar, .videos::-webkit-scrollbar { display: none; height: 0; width: 0; }
-.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-.slide .frame { position: relative; width: 100%; overflow: hidden; height: 230px; }
-.slide img.cover { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; position: relative; object-position: 50% 50%; }
-.placed { position: relative; overflow: hidden; }
-.placed img.backdrop { position: absolute; inset: -48px; width: calc(100% + 96px); height: calc(100% + 96px); max-width: none; object-fit: cover; filter: blur(24px); }
-.placed img.fg { display: block; position: absolute; max-width: none; }
-.mapfg { position: absolute; }
-.mapfg img.fg { left: 0; top: 0; width: 100%; height: 100%; }
-.mapspot { position: absolute; z-index: 1; display: block; text-decoration: none; }
-.ring { position: absolute; inset: 0; border-radius: inherit; box-shadow: rgba(20, 20, 20, 0.1) 0 0 0 1px inset; pointer-events: none; }
-.dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; pointer-events: none; }
-.dots .pill { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 12px; background: rgba(0, 0, 0, 0.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.dots button { display: block; padding: 9px 3px; margin: -9px -3px; border: 0; background: transparent; cursor: pointer; pointer-events: auto; }
-.date::-webkit-scrollbar { display: none; }
-.dots button span { display: block; width: 6px; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.55); transition: width 200ms, background-color 200ms; }
-.dots button[aria-current="true"] span { width: 16px; background: #fff; }
+.spots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-top: 32px; }
+.spot { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 10; min-width: 0; }
+.spot:first-child { padding-right: 32px; }
+.spot + .spot { padding-left: 32px; border-left: 1px solid var(--line); }
+h2 { font-size: var(--section); line-height: 1.25; font-weight: 650; letter-spacing: -.02em; }
+.school { margin: 8px 0 2px; font-weight: 500; }
+.spot-intro { padding-bottom: 28px; }
+.facts { display: grid; grid-template-rows: subgrid; grid-row: 2 / span 8; }
+.sleep { grid-row: 10; padding-top: 40px; align-self: start; width: 100%; }
+.fact { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 16px; padding: 8px 0; }
+.fact:first-child { padding-top: 16px; border-top: 1px solid var(--line); }
+.segment { display: inline-block; max-width: 100%; }
+.fact:last-child { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+dt { font-size: var(--small); }
+.label { font-size: var(--small); font-weight: 500; margin-bottom: 8px; }
+.stay { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 13px 0; border-bottom: 1px solid var(--line); overflow-wrap: normal; }
+.stay:first-child { border-top: 1px solid var(--line); }
+.stay-name { font-weight: 600; line-height: 1.4; margin-bottom: 3px; }
+.price { font-weight: 650; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.4; }
+.sleep-note { margin-top: 16px; }
 
-.eyebrow { display: flex; align-items: center; gap: 6px; min-width: 0; margin-top: 16px; }
-.eyebrow span { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-h1 { margin: 6px 0 0; font-size: 30px; line-height: 36px; letter-spacing: -0.4px; font-weight: 600; font-optical-sizing: none; font-variation-settings: "opsz" 12; color: var(--ink); }
-.meta { margin-top: 8px; }
-.meta p { margin: 0; font-size: 15px; line-height: 22px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink2); }
+.practical { margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--line); }
+.practical h2 { margin-bottom: 24px; }
+.prow { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+.prow dt { font-weight: 500; }
+.days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.days li { display: flex; flex-direction: column; }
+.days li > span:first-child { font-weight: 500; }
+.videos { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+footer { margin-top: 16px; padding-top: 24px; border-top: 1px solid var(--line); }
+footer p { color: var(--muted); font-size: var(--small); line-height: 1.65; max-width: 100ch; }
 
-section { display: block; }
-.sec { margin-top: 40px; }
-h2 { margin: 0; font-size: 24px; line-height: 30px; letter-spacing: -0.25px; font-weight: 600; font-optical-sizing: none; font-variation-settings: "opsz" 12; color: var(--ink); }
-.secbody { margin-top: 12px; }
-.sub { margin: 2px 0 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink2); }
-
-/* Weekend */
-.day { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; }
-.day + .day { border-top: 1px solid var(--line); }
-.date { width: 78px; flex-shrink: 0; white-space: nowrap; overflow: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000, #000 calc(100% - 24px), transparent); color: var(--ink2); font-size: 16px; line-height: 24px; }
-.copy { min-width: 0; flex: 1 1 0%; }
-.title { color: var(--ink); font-size: 16px; line-height: 24px; }
-.detail { color: var(--ink2); font-size: 14px; line-height: 20px; }
-.tiles { display: flex; gap: 6px; flex-shrink: 0; }
-.tile { width: 54px; min-height: 44px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; padding: 6px 4px; box-sizing: border-box; }
-.tile b { font-size: 15px; line-height: 18px; }
-.tile span { font-size: 11px; line-height: 14px; }
-.temp { background: #f4f6f8; }
-.temp b { color: #1c1c1e; font-weight: 650; }
-.temp span { color: #6e6e73; }
-.wind b { color: #243428; font-weight: 700; }
-.wind span { color: #344438; white-space: nowrap; }
-.key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; color: var(--ink2); font-size: 14px; line-height: 20px; }
-.key span.k { display: inline-flex; align-items: center; gap: 4px; }
-.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
-
-/* Properties */
-dl { display: flex; flex-direction: column; margin: 0; }
-.row { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 12px; align-items: start; padding: 12px 0; border-top: 0.5px solid var(--line); }
-.row:first-child { padding-top: 0; border-top: 0; }
-.row:last-child { padding-bottom: 0; }
-.row dt { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink2); min-width: 0; overflow: hidden; overflow-wrap: normal; text-overflow: ellipsis; }
-.row dd { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink); min-width: 0; }
-.redact { display: inline-block; width: 3.4em; height: 0.85em; background: #111; border-radius: 3px; vertical-align: -0.05em; }
-
-/* Booked pictures */
-.gallery.staygal { margin-top: 32px; }
-.gallery.staygal .slide .frame { height: 360px; background: rgb(246, 244, 240); }
-.gallery.staygal .slide .frame.shotframe { background: #fff; }
-.gallery.staygal .slide img.contain { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
-.shot { margin-top: 32px; position: relative; width: 100%; overflow: hidden; border-radius: 8px; }
-.shot img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
-.shot.email { aspect-ratio: 1080 / 1150; }
-.shot.confirm { aspect-ratio: 1160 / 1080; }
-
-/* Rows (pump foil) */
-.rows { display: flex; flex-direction: column; }
-.stay { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 0.5px solid var(--line); padding: 10px 0; }
-.stay p { margin: 0; font-size: 16px; line-height: 24px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink); }
-.stay .detail { margin: 2px 0 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; color: var(--ink2); }
-.para { margin-top: 32px; }
-.para p, .lastp p { margin: 0; font-size: 16px; line-height: 24px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink); }
-.lastp + .lastp { margin-top: 16px; }
-
-/* Bullets */
-ul.bullets { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
-ul.bullets li { text-align: start; display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: 8px; }
-ul.bullets svg { display: block; color: var(--ink); justify-self: end; }
-ul.bullets span { font-size: 16px; line-height: 24px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink); }
-
-/* Videos */
-.videos { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; padding: 18px 24px 30px; margin-top: -18px; margin-bottom: -30px; margin-inline-start: -24px; scroll-padding-inline-start: 24px; -webkit-mask-image: linear-gradient(90deg, #000, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000, #000 calc(100% - 24px), transparent); }
-.videos .item { flex: 0 0 auto; width: 240px; scroll-snap-align: start; }
-.card { box-sizing: border-box; background: #fff; border-radius: 22px; border: 0.5px solid transparent; box-shadow: rgba(0, 0, 0, 0.04) 0 1px 2px, rgba(0, 0, 0, 0.06) 0 6px 20px; display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
-.card .pic { padding: 6px 6px 0; }
-.card .pic .imgbox { position: relative; width: 100%; overflow: hidden; border-radius: 16px; height: 135px; }
-.card .pic img { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; object-position: 50% 50%; }
-.card .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 12px 12px; flex: 1; }
-.card .vt { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card .vn { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-/* Where to go */
-.first { margin-top: 32px; }
-.intro { margin-top: 10px; }
-.intro p { margin: 0; font-size: 16px; line-height: 24px; color: var(--ink); }
-.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
-.jump a { display: inline-block; padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: rgba(0, 0, 0, 0.06) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 1px 2px; text-decoration: none; font-size: 14px; line-height: 20px; }
-.grouphead { margin: 24px 0 12px; font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.15px; }
-.grouphead:first-child { margin-top: 20px; }
-.spots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-@media (min-width: 640px) { .spots { grid-template-columns: minmax(0, 1fr); } }
-.spot { padding: 18px; height: auto; overflow-wrap: normal; }
-.spot h4 { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); }
-.spotwarn { display: inline-block; margin: 8px 0 0; padding: 3px 8px; border-radius: 8px; background: #f6e6cc; color: #4d3714; font-size: 13px; line-height: 18px; }
-.spot dl { margin-top: 14px; }
-.spotrow { padding: 8px 0; border-top: 0.5px solid var(--line); }
-.spotrow:first-child { padding-top: 0; border-top: 0; }
-.spotrow dt { font-size: 13px; line-height: 18px; color: var(--ink2); }
-.spotrow dd { margin: 1px 0 0; font-size: 14px; line-height: 20px; }
-.spotlink { margin: 12px 0 0; padding-top: 4px; margin-top: auto; font-size: 14px; line-height: 20px; padding-top: 14px; }
-.spotnote { margin-top: 16px; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-
-
-/* Spot comparison */
-.summary { background: #fff; border-radius: 22px; padding: 18px; box-shadow: rgba(0, 0, 0, 0.04) 0 1px 2px, rgba(0, 0, 0, 0.06) 0 6px 20px; margin-top: 20px; }
-ol.ranking { margin: 10px 0 0; padding-left: 22px; font-size: 14px; line-height: 21px; }
-ol.ranking li + li { margin-top: 3px; }
-.pick { margin: 14px 0 0; padding: 12px; border-radius: 12px; background: #e4f1dc; font-size: 14px; line-height: 21px; }
-.tablewrap { margin-top: 10px; overflow-x: auto; background: #fff; border-radius: 16px; box-shadow: rgba(0, 0, 0, 0.04) 0 1px 2px, rgba(0, 0, 0, 0.06) 0 6px 20px; -webkit-overflow-scrolling: touch; }
-.tablewrap:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-table.compare { width: 100%; min-width: 650px; border-collapse: separate; border-spacing: 0; font-size: 12px; line-height: 16px; text-align: left; overflow-wrap: normal; }
-.compare caption { text-align: left; padding: 12px; font-weight: 600; font-size: 14px; line-height: 20px; }
-.compare th, .compare td { padding: 9px 8px; border-top: 0.5px solid rgba(20,20,20,.1); vertical-align: top; text-align: left; }
-.compare thead th { color: var(--ink2); font-weight: 500; }
-.compare tbody th { font-weight: 500; }
-.compare tr > :first-child { position: sticky; left: 0; background: #fff; min-width: 112px; padding-left: 12px; }
-.spot .specl { margin: 0; padding-left: 18px; }
-.spot .specl li + li { margin-top: 3px; }
-.spot .specp { margin: 0; font-size: 14px; line-height: 20px; }
-.spot .specl + .specp, .spot .specp + .specp { margin-top: 4px; }
-.spot .muted { color: var(--ink2); font-size: 13px; line-height: 18px; }
-.sourcenote { margin-top: 10px; }
-.spot { scroll-margin-top: 12px; }
-
-footer { margin-top: 24px; }
-footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015em; font-weight: 400; color: var(--ink3); text-align: center; }
-
-/* Trimmed page */
-.hero .frame { height: 180px; }
-.first { margin-top: 24px; }
-.sec { margin-top: 32px; }
-table.compare.two { min-width: 0; table-layout: fixed; font-size: 13px; line-height: 18px; }
-.compare.two th, .compare.two td { padding: 8px; }
-.compare.two tr > :first-child { min-width: 0; width: 23%; }
-.compare.two thead th { color: var(--ink); font-weight: 600; font-size: 14px; line-height: 19px; }
-.compare.two thead td { border-top: 0; position: sticky; left: 0; background: #fff; }
-.compare.two tbody th { color: var(--ink2); font-weight: 400; }
-.pick { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; }
-.pickalt { color: var(--ink2); }
-.grouphead > a { text-decoration: none; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #fff; box-shadow: rgba(0,0,0,.07) 0 0 0 1px; font-size: 13px; line-height: 19px; }
-.sleep { margin-top: 16px; }
-.sleep h3 { margin: 0 0 8px; font-size: 16px; line-height: 22px; font-weight: 600; }
-.stays { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 16px; box-shadow: rgba(0,0,0,.04) 0 1px 2px, rgba(0,0,0,.06) 0 6px 20px; overflow: hidden; }
-.slr { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, .85fr) 78px 112px; gap: 8px; align-items: baseline; padding: 9px 12px; font-size: 14px; line-height: 19px; }
-.slr + .slr { border-top: 0.5px solid rgba(20,20,20,.1); }
-@media (min-width: 480px) { .slr { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 72px 64px; } }
-.slr .st, .slr .sd { color: var(--ink2); font-size: 13px; }
-.slr .sp { text-align: right; font-weight: 500; }
-.slr.shd :last-child { text-align:right; } .slr.shd { font-size: 12px; line-height: 16px; color: var(--ink2); padding-top: 10px; }
-.num { display: inline-block; min-width: 18px; color: var(--ink2); font-size: 12px; }
-.badge { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 999px; background: #e4f1dc; font-size: 12px; line-height: 17px; font-weight: 500; }
-.sleepnote { margin: 8px 0 0; font-size: 13px; line-height: 18px; color: var(--ink2); }
-.days { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
-.days > div { background: #fff; border-radius: 14px; padding: 10px 12px; box-shadow: rgba(0,0,0,.05) 0 0 0 1px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 18px; }
-.days b { font-weight: 600; font-size: 14px; }
-.days span { color: var(--ink2); }
-.vgrid { display: grid; grid-template-columns: 1fr; }
-@media (min-width: 480px) { .vgrid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
-.vgrid { gap: 8px; }
-.vcard { flex-direction: row; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; border-radius: 14px; font-size: 14px; line-height: 19px; font-weight: 500; }
-.vcard img { width: 64px; height: 44px; object-fit: cover; border-radius: 9px; flex: none; }
-footer p { color: var(--ink2); font-size: 12px; line-height: 17px; text-align: left; }
-h3[id] { scroll-margin-top: 12px; }
-@media (max-width: 479px) {
- .slr { grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "name price" "type dist"; gap: 1px 8px; padding: 9px 12px; }
- .slr .sn { grid-area: name; }
- .slr .sp { grid-area: price; }
- .slr .st { grid-area: type; }
- .slr .sd { grid-area: dist; text-align: right; }
- .slr.shd { display: none; }
- .compare.two th, .compare.two td { padding: 7px 6px; overflow-wrap: normal; word-break: normal; }
- .compare.two tr > :first-child { width: 25%; padding-left: 8px; }
- .days { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (max-width: 900px) {
+  main { padding: 36px 28px 32px; }
+  .top { gap: 32px; }
+  .spot:first-child { padding-right: 20px; }
+  .spot + .spot { padding-left: 20px; }
+  .fact { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+  .subtitle { white-space: normal; }
+  .hero { height: 180px; }
 }
-  </style>
+@media (max-width: 720px) {
+  main { padding: 28px 20px 32px; }
+  .top { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 24px; }
+  .hero { height: auto; aspect-ratio: 2 / 1; }
+  .budget { margin-top: 12px; }
+  
+  .mobile-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; }
+  .spots { display: block; padding-top: 32px; }
+  .spot { display: block; }
+  .spot:first-child { padding-right: 0; }
+  .spot + .spot { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 48px; padding-top: 48px; }
+  .facts { display: block; }
+  .fact { grid-template-columns: 118px minmax(0, 1fr); gap: 10px; padding: 6px 0; }
+  .fact:first-child { padding-top: 12px; }
+  .segment { display: inline-block; max-width: 100%; }
+.fact:last-child { padding-bottom: 12px; }
+  .sleep { padding-top: 32px; }
+  .stay { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0; }
+  .stay > div { display: contents; }
+  .stay-name { grid-column: 1; grid-row: 1; margin: 0; }
+  .price { grid-column: 2; grid-row: 1; }
+  .stay .secondary { grid-column: 1 / -1; }
+  .practical { margin-top: 48px; padding-top: 40px; }
+  .prow { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 16px 0; }
+  .days { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+}
+</style>
 </head>
 <body>
 <main>
-  <div class="hero">
-    <div class="gallery">
-      <div class="track">
-        <div class="slide"><div class="frame"><img class="cover" src="assets/hoernum-hero-crop.png" alt="A windsurfer riding through spray on turquoise water"></div></div>
-      </div>
-      <div class="ring" aria-hidden="true"></div>
-    </div>
-  </div>
-  <h1>Windsurf weekend</h1>
-  <div class="meta"><p>Thu 29 April – Sun 2 May 2027</p></div>
-  <nav class="jump" aria-label="Windsurf spots"><a href="#spot-duo">Rantum, Sylt</a><a href="#spot-ch">Fehmarn Südstrand</a></nav>
-
-  <div class="sec first"><section id="where-to-go" aria-labelledby="where-title">
-    <h2 id="where-title">Where to go?</h2>
-    <div class="secbody">
-      <div class="tablewrap" role="region" aria-label="Spot comparison" tabindex="0">
-        <table class="compare two">
-          <thead><tr><td></td><th scope="col">Rantum, Sylt</th><th scope="col">Südstrand, Fehmarn</th></tr></thead>
-          <tbody><tr><th scope="row">Wind Apr / May</th><td>14.2 / 14.3 kn</td><td>12.0 / 11.9 kn</td></tr><tr><th scope="row">Good-wind days</th><td>77%</td><td>53%</td></tr><tr><th scope="row">Water</th><td>Flat water; waves in Westerland</td><td>Baltic; W / E winds</td></tr><tr><th scope="row">Pro gear</th><td>Fanatic &amp; Duotone, carbon masts</td><td>Pro range, mixed brands</td></tr><tr><th scope="row">Rental</th><td>Funboard €130 / 2 h<br>Beginner €85 / 2 h</td><td>Pro €25 / h · €120 / 5 h<br>Basic €16 / h · €75 / 5 h</td></tr><tr><th scope="row">Lessons</th><td>Trial 3 h €120–150<br>2 / 3 days €220–270 / €370–400<br>Private 1 h €140</td><td>Trial 3 h €69<br>Refresher €129<br>Private 1 h €70</td></tr><tr><th scope="row">Car</th><td>~3 h incl. car train</td><td>~2 h</td></tr><tr><th scope="row">Train</th><td>~3¼ h to Westerland<br>→ bus 2 to Rantum</td><td>To Lübeck → X85 bus to Burg<br>→ bus 591 to Burgtiefe</td></tr></tbody>
-        </table>
-      </div>
-
-      <h3 id="spot-duo" class="grouphead"><a class="extlink" href="https://www.dpcsylt.com/activities/windsurfing/windsurfing-lessons">Rantum · Duotone Pro Center Sylt</a></h3>
-      <div class="chips"><span class="chip">Meet in Westerland, 20 min shuttle</span><span class="chip">10:00–18:00</span></div>
-      <div class="sleep" id="sleep-rantum">
-<h3>Where to sleep · Rantum</h3>
-<ul class="stays">
-<li class="slr shd" aria-hidden="true"><span>Stay</span><span>Type</span><span>Distance</span><span>Price</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/64576226">Haus Hilligenley FeWo 3</a></span><span class="st">Apartment · 1 bedroom, 35 m²</span><span class="sd">1.0 km</span><span class="sp">€405</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/52093732">Haus Marina</a></span><span class="st">Apartment · double + single</span><span class="sd">1.1 km</span><span class="sp">€441</span></li>
-</ul>
-<p class="sleepnote">Only 2 places in Rantum under €450 for these dates.</p>
+<header class="top">
+<div>
+<h1>Windsurf weekend</h1>
+<p class="subtitle">Thu 29 April – Sun 2 May 2027 · 2 adults</p>
+<p class="secondary budget">Stays up to €450 for 3 nights, lowest price first · Kurabgabe extra</p>
+<nav aria-label="Windsurf spots" class="mobile-nav">
+<a href="#spot-duo">Rantum, Sylt</a>
+<a href="#spot-ch">Südstrand, Fehmarn</a>
+</nav>
 </div>
-
-      <h3 id="spot-ch" class="grouphead"><a class="extlink" href="https://wassersport-charchulla.de/">Fehmarn · Wassersport Charchulla</a></h3>
-      <div class="chips"><span class="chip">School on site</span><span class="chip">Reserve rental ahead</span></div>
-      <div class="sleep" id="sleep-fehmarn">
-<h3>Where to sleep · Fehmarn</h3>
-<ul class="stays">
-<li class="slr shd" aria-hidden="true"><span>Stay</span><span>Type</span><span>Distance</span><span>Price</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.booking.com/hotel/de/ifaferiencentrumsudstrand.de.html?checkin=2027-04-29&amp;checkout=2027-05-02&amp;group_adults=2&amp;no_rooms=1">IFA Fehmarn</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Non-refundable (€288 flexible)</span></span><span class="st">Apart-hotel · double + single</span><span class="sd">0.3 km</span><span class="sp">€262</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.suedstrand-glueck.de/buchungsanfrage/">Südstrand Glück</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Booking request · linen extra</span></span><span class="st">Studio · double + sofa bed</span><span class="sd">0.5 km</span><span class="sp">€294</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.hafen-hotel.de/">Hafen Hotel Schützenhof</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">In Burg</span></span><span class="st">Hotel · mini double</span><span class="sd">~1.7 km</span><span class="sp">€321</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/18717446">Am Südstrand mit Meerblick</a></span><span class="st">Apartment · 1 double</span><span class="sd">0.15 km</span><span class="sp">€324</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68534100">Havenkieker am Südstrand</a></span><span class="st">Apartment · 1 king</span><span class="sd">0.2 km</span><span class="sp">€329</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.burgtiefe.de/objekt.php?id=1">Terrassenwohnung Meerseite</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Under 5 nights: book within 1 month of arrival</span></span><span class="st">Apartment · 2 singles + double</span><span class="sd">Südstrand</span><span class="sp">~€345</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68647705">Inselblume 89</a></span><span class="st">Apartment · 1 double</span><span class="sd">0.2 km</span><span class="sp">€353</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/5253965">Dahmen</a></span><span class="st">Apartment · 2 singles + double</span><span class="sd">0.15 km</span><span class="sp">€370</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/67879118">Ferienwohnung Meeresblick</a></span><span class="st">Apartment · 1 queen</span><span class="sd">0.25 km</span><span class="sp">€388</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68992015">Meer-Freund mit Terrasse</a></span><span class="st">Apartment · single + king</span><span class="sd">0.1 km</span><span class="sp">€396</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/51776762">Inselblume 75</a></span><span class="st">Apartment · double + singles</span><span class="sd">0.1 km</span><span class="sp">€402</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68992050">Südstrand-Blick</a></span><span class="st">Apartment · 1 double</span><span class="sd">0.25 km</span><span class="sp">€407</span></li>
-</ul>
-<p class="sleepnote">Max €450 for 3 nights · prices checked 30 Dec 2026 · Kurabgabe extra</p>
+<img alt="A windsurfer riding through spray on turquoise water" class="hero" src="assets/hoernum-hero-crop.png"/>
+</header>
+<section aria-label="Windsurf spots" id="where-to-go">
+<div class="spots">
+<article aria-labelledby="spot-duo-title" class="spot" id="spot-duo">
+<div class="spot-intro">
+<h2 id="spot-duo-title">Rantum, Sylt</h2>
+<p class="school"><a href="https://www.dpcsylt.com/activities/windsurfing/windsurfing-lessons">Duotone Pro Center Sylt</a></p>
+<p class="secondary"><span class="segment">Meet in Westerland, 20 min shuttle ·</span> <span class="segment">10:00–⁠18:00</span></p>
 </div>
-    </div>
-  </section></div>
-
-  <div class="sec"><section id="weekend">
-    <h2>The weekend</h2>
-    <div class="secbody days">
-      <div><b>Thu 29 Apr</b><span>Arrive evening</span></div>
-      <div><b>Fri 30 Apr</b><span>Windsurf</span></div>
-      <div><b>Sat 1 May</b><span>Windsurf · holiday</span></div>
-      <div><b>Sun 2 May</b><span>Windsurf, then home</span></div>
-    </div>
-  </section></div>
-
-  <div class="sec"><section id="pack">
-    <h2>Pack</h2>
-    <div class="secbody"><div class="chips"><span class="chip">VDWS licence / certificate</span><span class="chip">Towels &amp; check bed linen</span><span class="chip">Swimwear</span><span class="chip">Sunscreen</span><span class="chip">Water</span></div></div>
-  </section></div>
-
-  <div class="sec"><section id="videos">
-    <h2>Videos</h2>
-    <div class="secbody vgrid"><a class="card vcard" href="https://www.youtube.com/watch?v=dNfUlfJe7LY"><img alt="Preview of the surf Magazin video on the power jibe" src="assets/video-powerhalse.jpg"/><span>Powerhalse</span></a><a class="card vcard" href="https://www.youtube.com/watch?v=r28qPrluFvg"><img alt="Preview of the surf Magazin water start tutorial" src="assets/video-wasserstart.jpg"/><span>Wasserstart</span></a><a class="card vcard" href="https://www.youtube.com/watch?v=bilXl6YO_nk"><img alt="Preview of the surf Magazin video on learning the jibe" src="assets/video-halse.jpg" style="object-position: 50% 30%;"/><span>Halse</span></a></div>
-  </section></div>
-
-  <footer><p>Wind: <a class="extlink" href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/historical/">DWD</a> 2016–2025, daytime, nearby stations; good-wind days 25 Apr–7 May · Prices checked 30 Dec 2026; school per person, stays for 2 adults, 3 nights · Check availability &amp; 1 May opening hours</p></footer>
+<dl class="facts">
+<div class="fact"><dt>Wind Apr / May</dt><dd><span class="segment">14.2 / 14.3 kn</span></dd></div><div class="fact"><dt>Good-wind days</dt><dd><span class="segment">77%</span></dd></div><div class="fact"><dt>Water</dt><dd><span class="segment">Flat water; waves in Westerland</span></dd></div><div class="fact"><dt>Pro gear</dt><dd><span class="segment">Fanatic &amp; Duotone, carbon masts</span></dd></div><div class="fact"><dt>Rental</dt><dd><span class="segment">Funboard €130 / 2 h ·</span> <span class="segment">Beginner €85 / 2 h</span></dd></div><div class="fact"><dt>Lessons</dt><dd><span class="segment">Trial 3 h €120–⁠150 ·</span> <span class="segment">2 / 3 days €220–⁠270 / €370–⁠400 ·</span> <span class="segment">Private 1 h €140</span></dd></div><div class="fact"><dt>Car</dt><dd><span class="segment">~3 h incl. car train</span></dd></div><div class="fact"><dt>Train</dt><dd><span class="segment">~3¼ h to Westerland ·</span> <span class="segment">→ bus 2 to Rantum</span></dd></div>
+</dl>
+<div class="sleep" id="sleep-rantum">
+<p class="label">Where to sleep</p>
+<ul class="stays">
+<li class="stay">
+<div><p class="stay-name"><a href="https://www.holidu.de/d/64576226">Haus Hilligenley FeWo 3</a></p><p class="secondary"><span class="segment">Apartment ·</span> <span class="segment">1 bedroom, 35 m² ·</span> <span class="segment">1.0 km</span></p></div>
+<p class="price">€405 total</p>
+</li><li class="stay">
+<div><p class="stay-name"><a href="https://www.holidu.de/d/52093732">Haus Marina</a></p><p class="secondary"><span class="segment">Apartment ·</span> <span class="segment">double + single ·</span> <span class="segment">1.1 km</span></p></div>
+<p class="price">€441 total</p>
+</li>
+</ul>
+<p class="secondary sleep-note">Only 2 places in Rantum under €450 for these dates.</p>
+</div>
+</article><article aria-labelledby="spot-ch-title" class="spot" id="spot-ch">
+<div class="spot-intro">
+<h2 id="spot-ch-title">Südstrand, Fehmarn</h2>
+<p class="school"><a href="https://wassersport-charchulla.de/">Wassersport Charchulla</a></p>
+<p class="secondary"><span class="segment">School on site ·</span> <span class="segment">Reserve rental ahead</span></p>
+</div>
+<dl class="facts">
+<div class="fact"><dt>Wind Apr / May</dt><dd><span class="segment">12.0 / 11.9 kn</span></dd></div><div class="fact"><dt>Good-wind days</dt><dd><span class="segment">53%</span></dd></div><div class="fact"><dt>Water</dt><dd><span class="segment">Baltic; W / E winds</span></dd></div><div class="fact"><dt>Pro gear</dt><dd><span class="segment">Pro range, mixed brands</span></dd></div><div class="fact"><dt>Rental</dt><dd><span class="segment">Pro €25 / h ·</span> <span class="segment">€120 / 5 h ·</span> <span class="segment">Basic €16 / h ·</span> <span class="segment">€75 / 5 h</span></dd></div><div class="fact"><dt>Lessons</dt><dd><span class="segment">Trial 3 h €69 ·</span> <span class="segment">Refresher €129 ·</span> <span class="segment">Private 1 h €70</span></dd></div><div class="fact"><dt>Car</dt><dd><span class="segment">~2 h</span></dd></div><div class="fact"><dt>Train</dt><dd><span class="segment">To Lübeck → X85 bus to Burg ·</span> <span class="segment">→ bus 591 to Burgtiefe</span></dd></div>
+</dl>
+<div class="sleep" id="sleep-fehmarn">
+<p class="label">Where to sleep</p>
+<ul class="stays">
+<li class="stay">
+<div><p class="stay-name"><a href="https://www.booking.com/hotel/de/ifaferiencentrumsudstrand.de.html?checkin=2027-04-29&amp;checkout=2027-05-02&amp;group_adults=2&amp;no_rooms=1">IFA Fehmarn</a></p><p class="secondary"><span class="segment">Apart-hotel ·</span> <span class="segment">double + single ·</span> <span class="segment">0.3 km ·</span> <span class="segment">Non-refundable (€288 flexible)</span></p></div>
+<p class="price">€262 total</p>
+</li><li class="stay">
+<div><p class="stay-name"><a href="https://www.suedstrand-glueck.de/buchungsanfrage/">Südstrand Glück</a></p><p class="secondary"><span class="segment">Studio ·</span> <span class="segment">double + sofa bed ·</span> <span class="segment">0.5 km ·</span> <span class="segment">Booking request ·</span> <span class="segment">linen extra</span></p></div>
+<p class="price">€294 total</p>
+</li><li class="stay">
+<div><p class="stay-name"><a href="https://www.hafen-hotel.de/">Hafen Hotel Schützenhof</a></p><p class="secondary"><span class="segment">Hotel ·</span> <span class="segment">mini double ·</span> <span class="segment">~1.7 km ·</span> <span class="segment">In Burg</span></p></div>
+<p class="price">€321 total</p>
+</li><li class="stay">
+<div><p class="stay-name"><a href="https://www.holidu.de/d/18717446">Am Südstrand mit Meerblick</a></p><p class="secondary"><span class="segment">Apartment ·</span> <span class="segment">1 double ·</span> <span class="segment">0.15 km</span></p></div>
+<p class="price">€324 total</p>
+</li><li class="stay">
+<div><p class="stay-name"><a href="https://www.holidu.de/d/68534100">Havenkieker am Südstrand</a></p><p class="secondary"><span class="segment">Apartment ·</span> <span class="segment">1 king ·</span> <span class="segment">0.2 km</span></p></div>
+<p class="price">€329 total</p>
+</li><li class="stay">
+<div><p class="stay-name"><a href="https://www.burgtiefe.de/objekt.php?id=1">Terrassenwohnung Meerseite</a></p><p class="secondary"><span class="segment">Apartment ·</span> <span class="segment">2 singles + double ·</span> <span class="segment">Südstrand ·</span> <span class="segment">Under 5 nights: book within 1 month of arrival</span></p></div>
+<p class="price">~€345 total</p>
+</li><li class="stay">
+<div><p class="stay-name"><a href="https://www.holidu.de/d/68647705">Inselblume 89</a></p><p class="secondary"><span class="segment">Apartment ·</span> <span class="segment">1 double ·</span> <span class="segment">0.2 km</span></p></div>
+<p class="price">€353 total</p>
+</li><li class="stay">
+<div><p class="stay-name"><a href="https://www.holidu.de/d/5253965">Dahmen</a></p><p class="secondary"><span class="segment">Apartment ·</span> <span class="segment">2 singles + double ·</span> <span class="segment">0.15 km</span></p></div>
+<p class="price">€370 total</p>
+</li><li class="stay">
+<div><p class="stay-name"><a href="https://www.holidu.de/d/67879118">Ferienwohnung Meeresblick</a></p><p class="secondary"><span class="segment">Apartment ·</span> <span class="segment">1 queen ·</span> <span class="segment">0.25 km</span></p></div>
+<p class="price">€388 total</p>
+</li><li class="stay">
+<div><p class="stay-name"><a href="https://www.holidu.de/d/68992015">Meer-Freund mit Terrasse</a></p><p class="secondary"><span class="segment">Apartment ·</span> <span class="segment">single + king ·</span> <span class="segment">0.1 km</span></p></div>
+<p class="price">€396 total</p>
+</li><li class="stay">
+<div><p class="stay-name"><a href="https://www.holidu.de/d/51776762">Inselblume 75</a></p><p class="secondary"><span class="segment">Apartment ·</span> <span class="segment">double + singles ·</span> <span class="segment">0.1 km</span></p></div>
+<p class="price">€402 total</p>
+</li><li class="stay">
+<div><p class="stay-name"><a href="https://www.holidu.de/d/68992050">Südstrand-Blick</a></p><p class="secondary"><span class="segment">Apartment ·</span> <span class="segment">1 double ·</span> <span class="segment">0.25 km</span></p></div>
+<p class="price">€407 total</p>
+</li>
+</ul>
+</div>
+</article>
+</div>
+</section>
+<section aria-labelledby="practical-title" class="practical" id="practical">
+<h2 id="practical-title">Practical</h2>
+<dl>
+<div class="prow" id="weekend">
+<dt>Weekend</dt>
+<dd><ul class="days"><li><span>Thu 29 Apr</span><span class="secondary">Arrive evening</span></li><li><span>Fri 30 Apr</span><span class="secondary">Windsurf</span></li><li><span>Sat 1 May</span><span class="secondary">Windsurf · holiday</span></li><li><span>Sun 2 May</span><span class="secondary">Windsurf, then home</span></li></ul></dd>
+</div>
+<div class="prow" id="pack">
+<dt>Pack</dt>
+<dd>VDWS licence / certificate · Towels &amp; check bed linen · Swimwear · Sunscreen · Water</dd>
+</div>
+<div class="prow" id="videos">
+<dt>Videos</dt>
+<dd><ul class="videos"><li><a href="https://www.youtube.com/watch?v=dNfUlfJe7LY">Powerhalse</a></li><li><a href="https://www.youtube.com/watch?v=r28qPrluFvg">Wasserstart</a></li><li><a href="https://www.youtube.com/watch?v=bilXl6YO_nk">Halse</a></li></ul></dd>
+</div>
+</dl>
+</section>
+<footer><p>Wind: <a href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/historical/">DWD</a> 2016–⁠2025, daytime, nearby stations; good-wind days 25 Apr–7 May · Prices checked 30 Dec 2026; school per person, stays for 2 adults, 3 nights · Check availability &amp; 1 May opening hours</p></footer>
 </main>
-<script>
-(function () {
-  var ARROW = '<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"></path></svg>';
-  // External-link arrow, kept with the last character like the Grok page.
-  document.querySelectorAll('a.extlink, a.view').forEach(function (a) {
-    var holder = a.querySelector('.ext');
-    if (holder) { holder.outerHTML = ARROW; return; }
-    var text = a.textContent;
-    var cut = text.replace(/\s+$/, '').length - 1;
-    var head = text.slice(0, cut), tail = text.slice(cut);
-    a.textContent = '';
-    a.appendChild(document.createTextNode(head));
-    var nw = document.createElement('span');
-    nw.className = 'nw';
-    nw.appendChild(document.createTextNode(tail));
-    nw.insertAdjacentHTML('beforeend', ARROW);
-    a.appendChild(nw);
-  });
-
-  function placeAxis(frame, scaled, start, end) {
-    var r = start <= 0.02, a = end >= 1 - 0.02;
-    if (r && !a) return 0;
-    if (a && !r) return frame - scaled;
-    return frame / 2 - (start + end) / 2 * scaled;
-  }
-  function layoutPlaced() {
-    document.querySelectorAll('.placed[data-subject]').forEach(function (box) {
-      var img = box.querySelector('img.fg');
-      if (!img.naturalWidth) return;
-      var target = box.querySelector('.mapfg') || img;
-      var s = box.getAttribute('data-subject').split(',').map(Number);
-      var r = { left: s[0], top: s[1], right: s[2], bottom: s[3] };
-      var fw = box.clientWidth, fh = box.clientHeight;
-      var iw = img.naturalWidth, ih = img.naturalHeight;
-      var a = Math.min(20, Math.max(4, Math.round(Math.min(fw, fh) * 0.08)));
-      var sx = (r.left <= 0.02 ? 0 : a) + (r.right >= 1 - 0.02 ? 0 : a);
-      var sy = (r.top <= 0.02 ? 0 : a) + (r.bottom >= 1 - 0.02 ? 0 : a);
-      var cw = (r.right - r.left) * iw, ch = (r.bottom - r.top) * ih;
-      var d = Math.min(Math.max(1, fw - sx) / cw, Math.max(1, fh - sy) / ch, 2);
-      var w = iw * d, h = ih * d;
-      target.style.width = w + 'px';
-      target.style.height = h + 'px';
-      target.style.left = placeAxis(fw, w, r.left, r.right) + 'px';
-      target.style.top = placeAxis(fh, h, r.top, r.bottom) + 'px';
-    });
-    // Cover photos: anchor toward the top when the photo is taller than the frame shape.
-    document.querySelectorAll('.slide img.cover').forEach(function (img) {
-      if (!img.naturalWidth) return;
-      var f = img.parentElement.getBoundingClientRect();
-      img.style.objectPosition = (img.naturalWidth / img.naturalHeight < f.width / f.height) ? '50% 30%' : '50% 50%';
-    });
-  }
-  function ready(img, fn) { if (img.complete && img.naturalWidth) fn(); else img.addEventListener('load', fn); }
-  var pending = 0;
-  document.querySelectorAll('.placed img.fg, .slide img.cover').forEach(function (img) { pending++; ready(img, function () { layoutPlaced(); }); });
-  window.addEventListener('resize', layoutPlaced);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutPlaced);
-
-  // Gallery dots, for every slider on the page
-  document.querySelectorAll('.gallery').forEach(function (gallery) {
-    var track = gallery.querySelector('.track');
-    var dots = [].slice.call(gallery.querySelectorAll('.dots button'));
-    function current() { return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); }
-    function sync() { var c = current(); dots.forEach(function (b, i) { if (i === c) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
-    dots.forEach(function (b, i) { b.addEventListener('click', function () { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }); });
-    track.addEventListener('scroll', sync, { passive: true });
-  });
-})();
-</script>
 </body>
 </html>
