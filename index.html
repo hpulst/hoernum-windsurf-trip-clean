@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Windsurf trip to Hörnum</title>
+  <title>Windsurf weekend</title>
   <style>
 @font-face { font-family: "XVF"; font-weight: 200 800; font-display: block; src: url("assets/canvas-font.woff2") format("woff2"); }
 :root { color-scheme: light; --ink: #141414; --ink2: rgba(20, 20, 20, 0.6); --ink3: rgba(20, 20, 20, 0.4); --line: rgba(20, 20, 20, 0.05); --bg: #fcfcfc; }
@@ -121,6 +121,28 @@ ul.bullets span { font-size: 16px; line-height: 24px; letter-spacing: 0.1px; fon
 .card .vt { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card .vn { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.1px; font-weight: 400; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+/* Where to go */
+.first { margin-top: 32px; }
+.intro { margin-top: 10px; }
+.intro p { margin: 0; font-size: 16px; line-height: 24px; color: var(--ink); }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.jump a { display: inline-block; padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: rgba(0, 0, 0, 0.06) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 1px 2px; text-decoration: none; font-size: 14px; line-height: 20px; }
+.grouphead { margin: 24px 0 12px; font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.15px; }
+.grouphead:first-child { margin-top: 20px; }
+.spots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 640px) { .spots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.spot { padding: 18px; height: auto; overflow-wrap: normal; }
+.spot h4 { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); }
+.spotwarn { display: inline-block; margin: 8px 0 0; padding: 3px 8px; border-radius: 8px; background: #f6e6cc; color: #4d3714; font-size: 13px; line-height: 18px; }
+.spot dl { margin-top: 14px; }
+.spotrow { padding: 8px 0; border-top: 0.5px solid var(--line); }
+.spotrow:first-child { padding-top: 0; border-top: 0; }
+.spotrow dt { font-size: 13px; line-height: 18px; color: var(--ink2); }
+.spotrow dd { margin: 1px 0 0; font-size: 14px; line-height: 20px; }
+.spotlink { margin: 12px 0 0; padding-top: 4px; margin-top: auto; font-size: 14px; line-height: 20px; padding-top: 14px; }
+.spotnote { margin-top: 16px; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
 footer { margin-top: 24px; }
 footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015em; font-weight: 400; color: var(--ink3); text-align: center; }
   </style>
@@ -144,16 +166,153 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
       </div></div>
     </div>
   </div>
-  <div class="eyebrow"><span>Hörnum, Sylt</span></div>
-  <h1>Windsurf trip to Hörnum</h1>
+  <div class="eyebrow"><span>Sylt or Northern Germany</span></div>
+  <h1>Windsurf weekend</h1>
   <div class="meta"><p>Thu 29 April – Sun 2 May 2027 · Hendrik &amp; Casi</p></div>
+  <div class="intro"><p>Südkap's windsurf station in Hörnum has closed for good, so we're choosing a new spot. The dates stay the same: we arrive on Thursday evening and head home on Sunday.</p></div>
+  <nav class="jump" aria-label="Windsurf spots"><a href="#on-sylt">Spots on Sylt</a><a href="#north-germany">Spots in Northern Germany</a></nav>
+
+  <div class="sec first"><section id="where-to-go" aria-labelledby="where-title">
+    <h2 id="where-title">Where to go?</h2>
+    <p class="sub">Options for windsurfing from Fri 30 April to Sun 2 May 2027. We want to stay close to whichever spot we choose. Driving times are approximate.</p>
+    <div class="secbody">
+      <h3 id="on-sylt" class="grouphead">On Sylt</h3>
+      <div class="spots">
+        <article class="card spot">
+          <div class="spothead"><h4>Rantum &amp; Westerland</h4></div>
+          <dl>
+            <div class="spotrow"><dt>School</dt><dd>Duotone Pro Center Sylt, Brandenburger Strand, Westerland</dd></div>
+            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Group lessons and windsurf rental. The school drives pupils from Westerland to Rantum for lessons (about 20 minutes).</dd></div>
+            <div class="spotrow"><dt>Water</dt><dd>Shallow flat water in Rantum for lessons; waves at Westerland.</dd></div>
+            <div class="spotrow"><dt>Season</dt><dd>April to October, 10:00–18:00.</dd></div>
+            <div class="spotrow"><dt>From Hamburg</dt><dd>About 3 hours by car to Westerland, including the car train to Sylt; about 3¼ hours by train from Hamburg-Altona.</dd></div>
+            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Rantum to be near the flat-water spot, or in Westerland near the school and the wave spot.</dd></div>
+          </dl>
+          <p class="spotlink"><a class="extlink" href="https://www.dpcsylt.com/activities/windsurfing/windsurfing-lessons">Duotone Pro Center Sylt website</a></p>
+        </article>
+        <article class="card spot">
+          <div class="spothead"><h4>Munkmarsch</h4></div>
+          <dl>
+            <div class="spotrow"><dt>School</dt><dd>Syltsurfing (Calle Schmidt)</dd></div>
+            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Lessons from beginner to advanced; windsurf rental on request, basic windsurf licence required.</dd></div>
+            <div class="spotrow"><dt>Water</dt><dd>Flat water that depends on the tide. Sessions are planned around high tide.</dd></div>
+            <div class="spotrow"><dt>Season</dt><dd>2026 courses started on 2 April; 2027 dates not published. New courses normally start on Mondays and Thursdays, so check dates for our weekend.</dd></div>
+            <div class="spotrow"><dt>From Hamburg</dt><dd>About 3 hours by car, including the car train to Sylt.</dd></div>
+            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Munkmarsch or nearby Keitum, on the eastern side of the island.</dd></div>
+          </dl>
+          <p class="spotlink"><a class="extlink" href="https://www.syltsurfing.de/windsurfen/windsurfen.html">Syltsurfing website</a></p>
+        </article>
+        <article class="card spot">
+          <div class="spothead"><h4>List</h4><p class="spotwarn">Confirm the season first</p></div>
+          <dl>
+            <div class="spotrow"><dt>School</dt><dd>Waves and Wind (Wassersport Sylt), List</dd></div>
+            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Group lessons, two- and three-day courses, private lessons; beginner and funboard rental by appointment.</dd></div>
+            <div class="spotrow"><dt>Water</dt><dd>Mostly calm water, with small chop in easterly winds. Water depth and tidal currents vary.</dd></div>
+            <div class="spotrow"><dt>Season</dt><dd>School website: April to October, depending on wind and weather. SURF magazine lists May to September. Ask before booking.</dd></div>
+            <div class="spotrow"><dt>From Hamburg</dt><dd>About 3¼ hours by car, including the car train to Sylt.</dd></div>
+            <div class="spotrow"><dt>Staying close</dt><dd>Stay in List, at the north end of Sylt.</dd></div>
+          </dl>
+          <p class="spotlink"><a class="extlink" href="https://wassersport-sylt.de/windsurfen/">Waves and Wind website</a></p>
+        </article>
+        <article class="card spot">
+          <div class="spothead"><h4>Ellenbogen / Königshafen</h4></div>
+          <dl>
+            <div class="spotrow"><dt>School</dt><dd>Kiteschule Sylt, Ellenbogen</dd></div>
+            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Group and private lessons, plus board and sail rental for beginners, freeride and waves.</dd></div>
+            <div class="spotrow"><dt>Water</dt><dd>Flat, shallow water at Königshafen, depending on the tide; trips to wave spots on the west coast.</dd></div>
+            <div class="spotrow"><dt>Season</dt><dd>Season and 2027 opening day not published.</dd></div>
+            <div class="spotrow"><dt>From Hamburg</dt><dd>About 3½ hours by car, including the car train to Sylt.</dd></div>
+            <div class="spotrow"><dt>Staying close</dt><dd>Stay in List, the nearest town to the Ellenbogen.</dd></div>
+          </dl>
+          <p class="spotlink"><a class="extlink" href="https://kiteschule-sylt.de/unsere-kurse/kurse-windsurfen-sylt">Kiteschule Sylt website</a></p>
+        </article>
+      </div>
+      <h3 id="north-germany" class="grouphead">Northern Germany</h3>
+      <div class="spots">
+        <article class="card spot">
+          <div class="spothead"><h4>Fehmarn – Südstrand, Burgtiefe</h4></div>
+          <dl>
+            <div class="spotrow"><dt>School</dt><dd>Wassersport Charchulla</dd></div>
+            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Lessons for all levels and windsurf board and sail rental. The school asks renters to reserve ahead.</dd></div>
+            <div class="spotrow"><dt>Water</dt><dd>Baltic Sea spot with shallow areas for beginners; works in westerly and easterly winds.</dd></div>
+            <div class="spotrow"><dt>Season</dt><dd>Opens 22 March 2027.</dd></div>
+            <div class="spotrow"><dt>From Hamburg</dt><dd>About 2 hours by car.</dd></div>
+            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Burgtiefe, next to Südstrand, or in nearby Burg.</dd></div>
+          </dl>
+          <p class="spotlink"><a class="extlink" href="https://wassersport-charchulla.de/">Wassersport Charchulla website</a></p>
+        </article>
+        <article class="card spot">
+          <div class="spothead"><h4>Fehmarn – Lemkenhafen</h4></div>
+          <dl>
+            <div class="spotrow"><dt>School</dt><dd>Boardflash</dd></div>
+            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Group lessons and private lessons for one or two people. Rental requires a VDWS licence.</dd></div>
+            <div class="spotrow"><dt>Water</dt><dd>Sheltered bay with hip-deep water; entry to the water is right next to the station.</dd></div>
+            <div class="spotrow"><dt>Season</dt><dd>1 April to 31 October, daily 10:00–17:00.</dd></div>
+            <div class="spotrow"><dt>From Hamburg</dt><dd>About 1½ hours by car.</dd></div>
+            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Lemkenhafen or elsewhere on western Fehmarn.</dd></div>
+          </dl>
+          <p class="spotlink"><a class="extlink" href="https://boardflash.de/windsurfen/">Boardflash website</a></p>
+        </article>
+        <article class="card spot">
+          <div class="spothead"><h4>Laboe, near Kiel</h4></div>
+          <dl>
+            <div class="spotrow"><dt>School</dt><dd>Surfers Paradise Kiel</dd></div>
+            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Group lessons, private training for one or two people, and hourly or daily rental. Rental requires a licence.</dd></div>
+            <div class="spotrow"><dt>Water</dt><dd>Sheltered, shallow water on the Kiel Fjord, with sandbanks protecting against waves.</dd></div>
+            <div class="spotrow"><dt>Season</dt><dd>Opens 20 March 2027.</dd></div>
+            <div class="spotrow"><dt>From Hamburg</dt><dd>About 1½ hours by car.</dd></div>
+            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Laboe, near the station at the submarine memorial.</dd></div>
+          </dl>
+          <p class="spotlink"><a class="extlink" href="https://kiel.surfers-p.de/windsurfschule">Surfers Paradise Laboe website</a></p>
+        </article>
+        <article class="card spot">
+          <div class="spothead"><h4>Büsum</h4></div>
+          <dl>
+            <div class="spotrow"><dt>School</dt><dd>Wassersport Büsum, at the Familienlagune</dd></div>
+            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Beginner and advanced lessons and private training. Rental requires a VDWS basic licence.</dd></div>
+            <div class="spotrow"><dt>Water</dt><dd>Smooth, shallow flat water. Tide-dependent, but usable at every tide.</dd></div>
+            <div class="spotrow"><dt>Season</dt><dd>25 April to 25 September (no year stated).</dd></div>
+            <div class="spotrow"><dt>From Hamburg</dt><dd>About 1½ hours by car.</dd></div>
+            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Büsum, near Familienlagune Watt'n Insel.</dd></div>
+          </dl>
+          <p class="spotlink"><a class="extlink" href="https://www.wassersport-buesum.de/kurse/windsurfen/">Wassersport Büsum website</a></p>
+        </article>
+        <article class="card spot">
+          <div class="spothead"><h4>Cuxhaven – Sahlenburg</h4></div>
+          <dl>
+            <div class="spotrow"><dt>School</dt><dd>Surfschule Cuxhaven</dd></div>
+            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Beginner and advanced courses; hourly rental of beginner and advanced gear. Beginner rental requires a VDWS licence.</dd></div>
+            <div class="spotrow"><dt>Water</dt><dd>Mostly standing-depth water, alternating between flat and choppy. Usable about 3 hours before and after high tide.</dd></div>
+            <div class="spotrow"><dt>Season</dt><dd>Season opening on 17 April 2027.</dd></div>
+            <div class="spotrow"><dt>From Hamburg</dt><dd>About 2½ hours by car.</dd></div>
+            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Sahlenburg or neighbouring Döse.</dd></div>
+          </dl>
+          <p class="spotlink"><a class="extlink" href="https://www.surfschule-cuxhaven.de/">Surfschule Cuxhaven website</a></p>
+        </article>
+        <article class="card spot">
+          <div class="spothead"><h4>St. Peter-Ording – Ording</h4><p class="spotwarn">Closed on Fri 30 April; open Sat 1 and Sun 2 May</p></div>
+          <dl>
+            <div class="spotrow"><dt>School</dt><dd>Surfvibes, Ordinger Strand</dd></div>
+            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Group and private lessons; rental requires a VDWS basic licence.</dd></div>
+            <div class="spotrow"><dt>Water</dt><dd>Open North Sea, tide-dependent: calmer at low tide, more waves as the tide comes in. Limited standing-depth water.</dd></div>
+            <div class="spotrow"><dt>Season</dt><dd>Opens 1 May 2027.</dd></div>
+            <div class="spotrow"><dt>From Hamburg</dt><dd>About 1¾ hours by car.</dd></div>
+            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Ording, or elsewhere in St. Peter-Ording.</dd></div>
+          </dl>
+          <p class="spotlink"><a class="extlink" href="https://www.surfvibes.de/windsurfen">Surfvibes website</a></p>
+        </article>
+      </div>
+      <p class="sub spotnote">Saturday 1 May is a public holiday. Check opening hours and book with the school before booking accommodation.</p>
+    </div>
+  </section></div>
 
   <div class="sec"><section id="weekend">
     <h2>The weekend</h2>
+    <p class="sub">Average wind and temperature are for Hörnum, Sylt.</p>
     <div class="secbody">
       <div class="day">
         <div class="date">Thu 29 Apr</div>
-        <div class="copy"><div class="title">Arrive in Hörnum</div><div class="detail">Evening. Latest departure: 18:32 from Hamburg-Altona, RE6 to Westerland 21:50, bus 2 at 22:00, arrive Hörnum Hafen 22:25.</div></div>
+        <div class="copy"><div class="title">Arrive</div><div class="detail">Evening. If we go to Hörnum on Sylt, latest departure: 18:32 from Hamburg-Altona, RE6 to Westerland 21:50, bus 2 at 22:00, arrive Hörnum Hafen 22:25.</div></div>
         <div class="tiles"><div class="tile temp"><b>9.6°</b><span>avg</span></div><div class="tile wind" style="background:#c4e0b6"><b>13.3</b><span>kn · 4 Bft</span></div></div>
       </div>
       <div class="day">
@@ -168,62 +327,10 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
       </div>
       <div class="day">
         <div class="date">Sun 2 May</div>
-        <div class="copy"><div class="title">Windsurf, then home</div><div class="detail">Leave 16:25 from Hörnum Hafen, bus 2 to Westerland, RE6 at 17:02, arrive Hamburg-Altona 20:22. Or leave 17:25, RE6 at 18:02, arrive Altona 21:22.</div></div>
+        <div class="copy"><div class="title">Windsurf, then home</div><div class="detail">If we go to Hörnum on Sylt: leave 16:25 from Hörnum Hafen, bus 2 to Westerland, RE6 at 17:02, arrive Hamburg-Altona 20:22. Or leave 17:25, RE6 at 18:02, arrive Altona 21:22.</div></div>
         <div class="tiles"><div class="tile temp"><b>9.8°</b><span>avg</span></div><div class="tile wind" style="background:#afdbbb"><b>11.2</b><span>kn · 4 Bft</span></div></div>
       </div>
       <div class="key"><span>Wind colour</span><span class="k"><i class="sw" style="background:#a4bad6"></i>calm</span><span class="k"><i class="sw" style="background:#b6ddb9"></i>moderate</span><span class="k"><i class="sw" style="background:#edd0ab"></i>strong</span></div>
-    </div>
-  </section></div>
-
-  <div class="sec"><section id="booked">
-    <h2>Booked stay</h2>
-    <div class="secbody">
-      <dl>
-        <div class="row"><dt>Stay</dt><dd><a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=An+der+Düne+12%2C+25997+Hörnum">Sylter Glanz Bunker, An der Düne 12</a></dd></div>
-        <div class="row"><dt>Reservation</dt><dd><span class="redact" aria-label="Reservation number hidden"></span> · Oltmann &amp; Bengsch</dd></div>
-        <div class="row"><dt>Key pickup</dt><dd><a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=Rantumer+Str.+21%2C+25997+H%C3%B6rnum">Oltmann &amp; Bengsch office, Rantumer Str. 21</a></dd></div>
-        <div class="row"><dt>Dates</dt><dd>Thu 29 April – Sun 2 May 2027 · 3 nights · 2 guests</dd></div>
-        <div class="row"><dt>Total</dt><dd>€359.40, including Kurabgabe. Linen and towels included.</dd></div>
-        <div class="row"><dt>Payment</dt><dd>€107 deposit paid. Remaining balance €252.40 due by 15 April 2027.</dd></div>
-        <div class="row"><dt>Cancellation</dt><dd>A €50 fee up to 29 January 2027, then 80% of the overnight price plus €50.</dd></div>
-      </dl>
-    </div>
-    <div class="gallery staygal" role="group" aria-roledescription="carousel" aria-label="3 pictures">
-      <div class="track">
-        <div class="slide"><div class="frame placed" data-subject="0,0,1,1">
-          <img class="backdrop" src="assets/hoernum-bunker-mitte-map.png" alt="" aria-hidden="true">
-          <div class="mapfg">
-            <img class="fg" src="assets/hoernum-bunker-mitte-map.png" alt="Map of Hörnum marking Key pickup, Bus station, Glanz Bunker and Surf spot">
-            <a class="mapspot" href="https://www.google.com/maps/search/?api=1&amp;query=Rantumer+Stra%C3%9Fe+21%2C+25997+H%C3%B6rnum" aria-label="Key pickup, Rantumer Straße 21, in Google Maps" style="left:6.12%;top:17.74%;width:19.11%;height:8.04%"></a>
-            <a class="mapspot" href="https://www.google.com/maps/search/?api=1&amp;query=H%C3%B6rnum+Mitte%2C+25997+H%C3%B6rnum" aria-label="Bus station, Hörnum Mitte, in Google Maps" style="left:38.53%;top:35.30%;width:16.74%;height:7.67%"></a>
-            <a class="mapspot" href="https://www.google.com/maps/search/?api=1&amp;query=An+der+D%C3%BCne+12%2C+25997+H%C3%B6rnum" aria-label="Glanz Bunker, An der Düne 12, in Google Maps" style="left:26.38%;top:55.36%;width:16.21%;height:11.37%"></a>
-            <a class="mapspot" href="https://www.google.com/maps/search/?api=1&amp;query=Strandpromenade+1%2C+25997+H%C3%B6rnum" aria-label="Surf spot, Strandpromenade 1, in Google Maps" style="left:74.77%;top:74.58%;width:14.60%;height:6.10%"></a>
-          </div>
-          <div class="ring" aria-hidden="true"></div>
-        </div></div>
-        <div class="slide"><div class="frame shotframe"><img class="contain" src="assets/bunker-booking-received.png" alt="Email from Oltmann &amp; Bengsch: booking received, with the reservation number and recipient email blacked out"><div class="ring" aria-hidden="true"></div></div></div>
-        <div class="slide"><div class="frame shotframe"><img class="contain" src="assets/bunker-confirmation-page.png" alt="Booking confirmation for Sylter Glanz Bunker, 29 April to 2 May 2027"><div class="ring" aria-hidden="true"></div></div></div>
-      </div>
-      <div class="dots"><div class="pill">
-        <button type="button" aria-label="Show picture 1" aria-current="true"><span></span></button>
-        <button type="button" aria-label="Show picture 2"><span></span></button>
-        <button type="button" aria-label="Show picture 3"><span></span></button>
-      </div></div>
-    </div>
-  </section></div>
-
-  <div class="sec"><section id="rental">
-    <h2>Windsurf rental</h2>
-    <div class="secbody">
-      <dl>
-        <div class="row"><dt>Where</dt><dd><a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=Strandpromenade+1%2C+25997+Hörnum">Südkap, Strandpromenade 1</a></dd></div>
-        <div class="row"><dt>Book</dt><dd><a class="extlink" href="https://suedkap-surfing.vikingbookings.com/de">Südkap booking</a></dd></div>
-        <div class="row"><dt>Phone</dt><dd><a class="tel" href="tel:+4946519954410">04651 9954410</a></dd></div>
-        <div class="row"><dt>Hours</dt><dd>Daily 10:00–18:00</dd></div>
-        <div class="row"><dt>Season</dt><dd>Open April to October. The exact opening day isn't published.</dd></div>
-        <div class="row"><dt>Bring</dt><dd>VDWS licence or course certificate</dd></div>
-        <div class="row"><dt>Notes</dt><dd>No fixed times. €50 rescue fee. Bad weather carries booked hours over.</dd></div>
-      </dl>
     </div>
   </section></div>
 
@@ -231,7 +338,7 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
     <h2>Pump foil, if there's no wind</h2>
     <div class="secbody">
       <div class="rows">
-        <div class="stay"><p><a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=Hörnumer+Hafen%2C+25997+Hörnum">Hörnum harbour</a></p><p class="detail">Next to Südkap · Tide-independent, boats lie on floating pontoons · Sylter Yacht Club marina, so ask there first</p></div>
+        <div class="stay"><p><a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=Hörnumer+Hafen%2C+25997+Hörnum">Hörnum harbour</a></p><p class="detail">South end of Sylt · Tide-independent, boats lie on floating pontoons · Sylter Yacht Club marina, so ask there first</p></div>
         <div class="stay"><p><a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=Hafen+List%2C+List+auf+Sylt">List harbour</a></p><p class="detail">North end of Sylt · Tide-independent, floating jetties · Far from Hörnum</p></div>
       </div>
     </div>
@@ -242,7 +349,8 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
     <h2>Worth packing</h2>
     <div class="secbody">
       <ul class="bullets">
-        <li><svg width="8" height="24" viewBox="0 0 8 24" aria-hidden="true"><circle cx="4" cy="12" r="3" fill="currentColor"></circle></svg><span>Bed linen and towels are included, so you don't need to pack them.</span></li>
+        <li><svg width="8" height="24" viewBox="0 0 8 24" aria-hidden="true"><circle cx="4" cy="12" r="3" fill="currentColor"></circle></svg><span>VDWS licence or course certificate</span></li>
+        <li><svg width="8" height="24" viewBox="0 0 8 24" aria-hidden="true"><circle cx="4" cy="12" r="3" fill="currentColor"></circle></svg><span>Check whether the new accommodation includes bed linen and towels.</span></li>
         <li><svg width="8" height="24" viewBox="0 0 8 24" aria-hidden="true"><circle cx="4" cy="12" r="3" fill="currentColor"></circle></svg><span>Swimwear, towel, sunscreen, water</span></li>
       </ul>
     </div>
@@ -272,7 +380,7 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
     <h2>Last time, Sep 2026</h2>
     <div class="secbody">
       <div class="lastp"><p><a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=Steintal+23a%2C+25997+Hörnum">Sylt for friends, Steintal 23a</a>, €379.41 for 3 nights, linen not included, Kurabgabe on site. Keys at <a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=Strandstraße+1%2C+25997+Hörnum">Strandstraße 1</a>; for a late arrival, call first, then the key box. <a class="tel" href="tel:+4946514498060">04651 4498060</a> · <a class="tel" href="tel:+491602766269">0160 2766269</a>.</p></div>
-      <div class="lastp"><p><a class="extlink" href="stays.html">Other places we looked at</a></p></div>
+      <div class="lastp"><p><a class="extlink" href="stays.html">Previously considered places to stay in Hörnum</a></p></div>
     </div>
   </section></div>
 </main>

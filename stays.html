@@ -133,7 +133,7 @@ function render() {
     const el = document.createElement("div");
     el.className = "stay" + (picked.includes(s.name) ? " picked" : "");
     el.id = "stay-" + s.name;
-    const title = s.name === "Bunker" ? "Bunker · Booked" : s.name;
+    const title = s.name;
     el.innerHTML = `<a href="${s.href}"><strong>${title}</strong></a><div class="detail">${s.site} · ${s.priceText}${s.nights===5?" for 5 nights":""} · ${s.ratingText} · ${distanceText(s)} to Südkap${s.approx?", approximate":""} · ${note(s)}</div>`;
     list.appendChild(el);
   }
