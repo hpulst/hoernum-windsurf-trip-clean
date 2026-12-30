@@ -186,9 +186,9 @@ table.compare.two { min-width: 0; table-layout: fixed; font-size: 13px; line-hei
 .sleep { margin-top: 16px; }
 .sleep h3 { margin: 0 0 8px; font-size: 16px; line-height: 22px; font-weight: 600; }
 .stays { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 16px; box-shadow: rgba(0,0,0,.04) 0 1px 2px, rgba(0,0,0,.06) 0 6px 20px; overflow: hidden; }
-.slr { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, .85fr) 78px 112px; gap: 8px; align-items: baseline; padding: 9px 12px; font-size: 14px; line-height: 19px; }
+.slr { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, .85fr) 150px 64px; gap: 8px; align-items: baseline; padding: 9px 12px; font-size: 14px; line-height: 19px; }
 .slr + .slr { border-top: 0.5px solid rgba(20,20,20,.1); }
-@media (min-width: 480px) { .slr { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 72px 64px; } }
+@media (min-width: 480px) { .slr { grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr) 165px 64px; } }
 .slr .st, .slr .sd { color: var(--ink2); font-size: 13px; }
 .slr .sp { text-align: right; font-weight: 500; }
 .slr.shd :last-child { text-align:right; } .slr.shd { font-size: 12px; line-height: 16px; color: var(--ink2); padding-top: 10px; }
@@ -216,6 +216,9 @@ h3[id] { scroll-margin-top: 12px; }
  .compare.two tr > :first-child { width: 25%; padding-left: 8px; }
  .days { grid-template-columns: minmax(0,1fr); }
 }
+/* Map thumbnails */
+.mapthumb { display: block; border-radius: 12px; }
+.mapthumb img { display: block; width: 100%; height: auto; border-radius: 12px; }
   </style>
 </head>
 <body>
@@ -230,7 +233,7 @@ h3[id] { scroll-margin-top: 12px; }
   </div>
   <h1>Windsurf weekend</h1>
   <div class="meta"><p>Thu 29 April – Sun 2 May 2027 · 2 adults</p></div>
-  <nav class="jump" aria-label="Windsurf spots"><a href="#spot-duo">Rantum, Sylt</a><a href="#spot-ch">Fehmarn Südstrand</a></nav>
+  <nav aria-label="Windsurf spots" style="margin:0;color:var(--ink2);font-size:13px;line-height:19px;margin-top:8px"><a style="color:inherit;font-weight:400" href="#spot-duo">Rantum, Sylt</a> · <a style="color:inherit;font-weight:400" href="#spot-ch">Fehmarn Südstrand</a></nav>
 
   <div class="sec first"><section id="where-to-go" aria-labelledby="where-title">
     <h2 id="where-title">Where to go?</h2>
@@ -238,40 +241,42 @@ h3[id] { scroll-margin-top: 12px; }
       <div class="tablewrap" role="region" aria-label="Spot comparison" tabindex="0">
         <table class="compare two">
           <thead><tr><td></td><th scope="col">Rantum, Sylt</th><th scope="col">Südstrand, Fehmarn</th></tr></thead>
-          <tbody><tr><th scope="row">Wind Apr / May</th><td>14.2 / 14.3 kn</td><td>12.0 / 11.9 kn</td></tr><tr><th scope="row">Good-wind days</th><td>77%</td><td>53%</td></tr><tr><th scope="row">Water</th><td>Flat water; waves in Westerland</td><td>Baltic; W / E winds</td></tr><tr><th scope="row">Pro gear</th><td>Fanatic &amp; Duotone, carbon masts</td><td>Pro range, mixed brands</td></tr><tr><th scope="row">Rental</th><td>Funboard €130 / 2 h<br>Beginner €85 / 2 h</td><td>Pro €25 / h · €120 / 5 h<br>Basic €16 / h · €75 / 5 h</td></tr><tr><th scope="row">Lessons</th><td>Trial 3 h €120–150<br>2 / 3 days €220–270 / €370–400<br>Private 1 h €140</td><td>Trial 3 h €69<br>Refresher €129<br>Private 1 h €70</td></tr><tr><th scope="row">Car</th><td>~3 h incl. car train</td><td>~2 h</td></tr><tr><th scope="row">Train</th><td>~3¼ h to Westerland<br>→ bus 2 to Rantum</td><td>To Lübeck → X85 bus to Burg<br>→ bus 591 to Burgtiefe</td></tr></tbody>
+          <tbody><tr class="maprow"><th scope="row">Map</th><td><a class="mapthumb" href="https://www.google.com/maps/search/?api=1&amp;query=Rantum+Sylt" target="_blank" rel="noopener noreferrer"><img src="assets/map-sylt-rantum.png" width="400" height="347" alt="Map of the whole island of Sylt, with Rantum marked; opens Google Maps in a new tab"></a></td><td><a class="mapthumb" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%BCdstrand+Fehmarn" target="_blank" rel="noopener noreferrer"><img src="assets/map-fehmarn-suedstrand.png" width="400" height="347" alt="Map of the whole island of Fehmarn, with Charchulla at Südstrand near Burg marked; opens Google Maps in a new tab"></a></td></tr><tr><th scope="row">Wind Apr / May</th><td>14.2 / 14.3 kn</td><td>12.0 / 11.9 kn</td></tr><tr><th scope="row">Good-wind days</th><td>77%</td><td>53%</td></tr><tr><th scope="row">Water</th><td>Calm, shallow lagoon (Rantum basin), good for learning · bigger waves on the open North Sea coast at Westerland</td><td>Shallow Baltic lagoon near Burgtiefe, good for learning with winds from both the west and the east</td></tr><tr><th scope="row">Pro gear</th><td>Fanatic &amp; Duotone, carbon masts</td><td>Pro range, mixed brands</td></tr><tr><th scope="row">Rental</th><td>Funboard €130 / 2 h<br>Beginner €85 / 2 h</td><td>Pro €25 / h · €120 / 5 h<br>Basic €16 / h · €75 / 5 h</td></tr><tr><th scope="row">Lessons</th><td>Trial 3 h €120–150<br>2 / 3 days €220–270 / €370–400<br>Private 1 h €140</td><td>Trial 3 h €69<br>Refresher €129<br>Private 1 h €70</td></tr><tr><th scope="row">Car</th><td>~3 h incl. car train</td><td>~2 h</td></tr><tr><th scope="row">Train</th><td>~3¼ h to Westerland<br>→ bus 2 to Rantum</td><td>To Lübeck → X85 bus to Burg<br>→ bus 591 to Burgtiefe</td></tr></tbody>
         </table>
       </div>
 
       <h3 id="spot-duo" class="grouphead"><a class="extlink" href="https://www.dpcsylt.com/activities/windsurfing/windsurfing-lessons">Rantum · Duotone Pro Center Sylt</a></h3>
-      <div class="chips"><span class="chip">Meet in Westerland, 20 min shuttle</span><span class="chip">10:00–18:00</span></div>
+      <p style="margin:0;color:var(--ink2);font-size:13px;line-height:19px">Meet in Westerland · 20 min shuttle · 10:00–18:00</p>
       <div class="sleep" id="sleep-rantum">
 <h3>Where to sleep · Rantum</h3>
+<p style="margin:0;color:var(--ink2);font-size:13px;line-height:19px;margin-bottom:8px">Routes to Duotone’s windsurf spot at Rantum harbour (Rantum basin), and to the Duotone meeting point in Westerland.</p>
 <ul class="stays">
-<li class="slr shd" aria-hidden="true"><span>Stay</span><span>Type</span><span>Distance</span><span>Price</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/64576226">Haus Hilligenley FeWo 3</a></span><span class="st">Apartment · 1 bedroom, 35 m²</span><span class="sd">1.0 km</span><span class="sp">€405</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/52093732">Haus Marina</a></span><span class="st">Apartment · double + single</span><span class="sd">1.1 km</span><span class="sp">€441</span></li>
+<li class="slr shd" aria-hidden="true"><span>Stay</span><span>Type</span><span>To surf spot</span><span>Price</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/64576226">Haus Hilligenley FeWo 3</a></span><span class="st">Apartment · 1 bedroom, 35 m²</span><span class="sd">Rantum: 1.6 km · 21 min walk<br>Westerland: 7.9 km · 11 min car</span><span class="sp">€405</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/52093732">Haus Marina</a></span><span class="st">Apartment · double + single</span><span class="sd">Rantum: 1.5 km · 21 min walk<br>Westerland: 7.9 km · 10 min car</span><span class="sp">€441</span></li>
 </ul>
 <p class="sleepnote">Only 2 places in Rantum under €450 for these dates.</p>
 </div>
 
       <h3 id="spot-ch" class="grouphead"><a class="extlink" href="https://wassersport-charchulla.de/">Fehmarn · Wassersport Charchulla</a></h3>
-      <div class="chips"><span class="chip">School on site</span><span class="chip">Reserve rental ahead</span></div>
+      <p style="margin:0;color:var(--ink2);font-size:13px;line-height:19px">School on site · Reserve rental ahead</p>
       <div class="sleep" id="sleep-fehmarn">
 <h3>Where to sleep · Fehmarn</h3>
+<p style="margin:0;color:var(--ink2);font-size:13px;line-height:19px;margin-bottom:8px">Routes to Wassersport Charchulla, Südstrand.</p>
 <ul class="stays">
-<li class="slr shd" aria-hidden="true"><span>Stay</span><span>Type</span><span>Distance</span><span>Price</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.booking.com/hotel/de/ifaferiencentrumsudstrand.de.html?checkin=2027-04-29&amp;checkout=2027-05-02&amp;group_adults=2&amp;no_rooms=1">IFA Fehmarn</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Non-refundable (€288 flexible)</span></span><span class="st">Apart-hotel · double + single</span><span class="sd">0.3 km</span><span class="sp">€262</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.suedstrand-glueck.de/buchungsanfrage/">Südstrand Glück</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Booking request · linen extra</span></span><span class="st">Studio · double + sofa bed</span><span class="sd">0.5 km</span><span class="sp">€294</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.hafen-hotel.de/">Hafen Hotel Schützenhof</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">In Burg</span></span><span class="st">Hotel · mini double</span><span class="sd">~1.7 km</span><span class="sp">€321</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/18717446">Am Südstrand mit Meerblick</a></span><span class="st">Apartment · 1 double</span><span class="sd">0.15 km</span><span class="sp">€324</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68534100">Havenkieker am Südstrand</a></span><span class="st">Apartment · 1 king</span><span class="sd">0.2 km</span><span class="sp">€329</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.burgtiefe.de/objekt.php?id=1">Terrassenwohnung Meerseite</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Under 5 nights: book within 1 month of arrival</span></span><span class="st">Apartment · 2 singles + double</span><span class="sd">Südstrand</span><span class="sp">~€345</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68647705">Inselblume 89</a></span><span class="st">Apartment · 1 double</span><span class="sd">0.2 km</span><span class="sp">€353</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/5253965">Dahmen</a></span><span class="st">Apartment · 2 singles + double</span><span class="sd">0.15 km</span><span class="sp">€370</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/67879118">Ferienwohnung Meeresblick</a></span><span class="st">Apartment · 1 queen</span><span class="sd">0.25 km</span><span class="sp">€388</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68992015">Meer-Freund mit Terrasse</a></span><span class="st">Apartment · single + king</span><span class="sd">0.1 km</span><span class="sp">€396</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/51776762">Inselblume 75</a></span><span class="st">Apartment · double + singles</span><span class="sd">0.1 km</span><span class="sp">€402</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68992050">Südstrand-Blick</a></span><span class="st">Apartment · 1 double</span><span class="sd">0.25 km</span><span class="sp">€407</span></li>
+<li class="slr shd" aria-hidden="true"><span>Stay</span><span>Type</span><span>To surf spot</span><span>Price</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.booking.com/hotel/de/ifaferiencentrumsudstrand.de.html?checkin=2027-04-29&amp;checkout=2027-05-02&amp;group_adults=2&amp;no_rooms=1">IFA Fehmarn</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Non-refundable (€288 flexible)</span></span><span class="st">Apart-hotel · double + single</span><span class="sd">0.6 km · 9 min walk</span><span class="sp">€262</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.suedstrand-glueck.de/buchungsanfrage/">Südstrand Glück</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Booking request · linen extra</span></span><span class="st">Studio · double + sofa bed</span><span class="sd">0.6 km · 9 min walk</span><span class="sp">€294</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.hafen-hotel.de/">Hafen Hotel Schützenhof</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">In Burg</span></span><span class="st">Hotel · mini double</span><span class="sd">3.1 km · 9 min bike</span><span class="sp">€321</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/18717446">Am Südstrand mit Meerblick</a></span><span class="st">Apartment · 1 double</span><span class="sd">0.8 km · 11 min walk</span><span class="sp">€324</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68534100">Havenkieker am Südstrand</a></span><span class="st">Apartment · 1 king</span><span class="sd">0.8 km · 11 min walk</span><span class="sp">€329</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.burgtiefe.de/objekt.php?id=1">Terrassenwohnung Meerseite</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Under 5 nights: book within 1 month of arrival</span></span><span class="st">Apartment · 2 singles + double</span><span class="sd">0.3 km · 5 min walk</span><span class="sp">~€345</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68647705">Inselblume 89</a></span><span class="st">Apartment · 1 double</span><span class="sd">1.0 km · 14 min walk</span><span class="sp">€353</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/5253965">Dahmen</a></span><span class="st">Apartment · 2 singles + double</span><span class="sd">0.8 km · 11 min walk</span><span class="sp">€370</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/67879118">Ferienwohnung Meeresblick</a></span><span class="st">Apartment · 1 queen</span><span class="sd">1.0 km · 13 min walk</span><span class="sp">€388</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68992015">Meer-Freund mit Terrasse</a></span><span class="st">Apartment · single + king</span><span class="sd">0.7 km · 10 min walk</span><span class="sp">€396</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/51776762">Inselblume 75</a></span><span class="st">Apartment · double + singles</span><span class="sd">0.6 km · 9 min walk</span><span class="sp">€402</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68992050">Südstrand-Blick</a></span><span class="st">Apartment · 1 double</span><span class="sd">1.0 km · 13 min walk</span><span class="sp">€407</span></li>
 </ul>
 <p class="sleepnote">Max €450 for 3 nights · prices checked 30 Dec 2026 · Kurabgabe extra</p>
 </div>
@@ -290,7 +295,7 @@ h3[id] { scroll-margin-top: 12px; }
 
   <div class="sec"><section id="pack">
     <h2>Pack</h2>
-    <div class="secbody"><div class="chips"><span class="chip">VDWS licence / certificate</span><span class="chip">Towels &amp; check bed linen</span><span class="chip">Swimwear</span><span class="chip">Sunscreen</span><span class="chip">Water</span></div></div>
+    <div class="secbody"><p style="margin:0;color:var(--ink2);font-size:13px;line-height:19px">VDWS licence / certificate · Towels &amp; check bed linen · Swimwear · Sunscreen · Water</p></div>
   </section></div>
 
   <div class="sec"><section id="videos">
