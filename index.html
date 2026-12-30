@@ -186,10 +186,9 @@ table.compare.two { min-width: 0; table-layout: fixed; font-size: 13px; line-hei
 .sleep { margin-top: 16px; }
 .sleep h3 { margin: 0 0 8px; font-size: 16px; line-height: 22px; font-weight: 600; }
 .stays { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 16px; box-shadow: rgba(0,0,0,.04) 0 1px 2px, rgba(0,0,0,.06) 0 6px 20px; overflow: hidden; }
-.slr { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, .85fr) 150px 64px; gap: 8px; align-items: baseline; padding: 9px 12px; font-size: 14px; line-height: 19px; }
+.slr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name price" "type dist"; gap: 1px 8px; align-items: baseline; padding: 9px 12px; font-size: 14px; line-height: 19px; }
 .slr + .slr { border-top: 0.5px solid rgba(20,20,20,.1); }
-@media (min-width: 480px) { .slr { grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr) 165px 64px; } }
-.slr .st, .slr .sd { color: var(--ink2); font-size: 13px; }
+.slr .st, .slr .sd { color: var(--ink2); font-size: 13px; } .slr .sn { grid-area: name; } .slr .sp { grid-area: price; } .slr .st { grid-area: type; } .slr .sd { grid-area: dist; text-align: right; }
 .slr .sp { text-align: right; font-weight: 500; }
 .slr.shd :last-child { text-align:right; } .slr.shd { font-size: 12px; line-height: 16px; color: var(--ink2); padding-top: 10px; }
 .num { display: inline-block; min-width: 18px; color: var(--ink2); font-size: 12px; }
@@ -245,38 +244,31 @@ h3[id] { scroll-margin-top: 12px; }
         </table>
       </div>
 
-      <h3 id="spot-duo" class="grouphead"><a class="extlink" href="https://www.dpcsylt.com/activities/windsurfing/windsurfing-lessons">Rantum · Duotone Pro Center Sylt</a></h3>
-      <p style="margin:0;color:var(--ink2);font-size:13px;line-height:19px">Meet in Westerland · 20 min shuttle · 10:00–18:00</p>
+      <h3 id="spot-duo" class="grouphead"><a class="extlink" href="https://www.dpcsylt.com/activities/windsurfing/windsurfing-lessons">Rantum · Duotone</a></h3>
+      <p style="margin:0;color:var(--ink2);font-size:13px;line-height:19px">Meet in Westerland · 20 min shuttle · 10–18h</p>
       <div class="sleep" id="sleep-rantum">
-<h3>Where to sleep · Rantum</h3>
-<p style="margin:0;color:var(--ink2);font-size:13px;line-height:19px;margin-bottom:8px">Routes to Duotone’s windsurf spot at Rantum harbour (Rantum basin), and to the Duotone meeting point in Westerland.</p>
 <ul class="stays">
-<li class="slr shd" aria-hidden="true"><span>Stay</span><span>Type</span><span>To surf spot</span><span>Price</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/64576226">Haus Hilligenley FeWo 3</a></span><span class="st">Apartment · 1 bedroom, 35 m²</span><span class="sd">Rantum: 1.6 km · 21 min walk<br>Westerland: 7.9 km · 11 min car</span><span class="sp">€405</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/52093732">Haus Marina</a></span><span class="st">Apartment · double + single</span><span class="sd">Rantum: 1.5 km · 21 min walk<br>Westerland: 7.9 km · 10 min car</span><span class="sp">€441</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/64576226">Haus Hilligenley FeWo 3</a></span><span class="st">Apartment</span><span class="sd">21 min walk</span><span class="sp">€405</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/52093732">Haus Marina</a></span><span class="st">Apartment</span><span class="sd">21 min walk</span><span class="sp">€441</span></li>
 </ul>
-<p class="sleepnote">Only 2 places in Rantum under €450 for these dates.</p>
 </div>
 
-      <h3 id="spot-ch" class="grouphead"><a class="extlink" href="https://wassersport-charchulla.de/">Fehmarn · Wassersport Charchulla</a></h3>
-      <p style="margin:0;color:var(--ink2);font-size:13px;line-height:19px">School on site · Reserve rental ahead</p>
+      <h3 id="spot-ch" class="grouphead"><a class="extlink" href="https://wassersport-charchulla.de/">Fehmarn · Charchulla</a></h3>
+      <p style="margin:0;color:var(--ink2);font-size:13px;line-height:19px">School on site</p>
       <div class="sleep" id="sleep-fehmarn">
-<h3>Where to sleep · Fehmarn</h3>
-<p style="margin:0;color:var(--ink2);font-size:13px;line-height:19px;margin-bottom:8px">Routes to Wassersport Charchulla, Südstrand.</p>
 <ul class="stays">
-<li class="slr shd" aria-hidden="true"><span>Stay</span><span>Type</span><span>To surf spot</span><span>Price</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.booking.com/hotel/de/ifaferiencentrumsudstrand.de.html?checkin=2027-04-29&amp;checkout=2027-05-02&amp;group_adults=2&amp;no_rooms=1">IFA Fehmarn</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Non-refundable (€288 flexible)</span></span><span class="st">Apart-hotel · double + single</span><span class="sd">0.6 km · 9 min walk</span><span class="sp">€262</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.suedstrand-glueck.de/buchungsanfrage/">Südstrand Glück</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Booking request · linen extra</span></span><span class="st">Studio · double + sofa bed</span><span class="sd">0.6 km · 9 min walk</span><span class="sp">€294</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.hafen-hotel.de/">Hafen Hotel Schützenhof</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">In Burg</span></span><span class="st">Hotel · mini double</span><span class="sd">3.1 km · 9 min bike</span><span class="sp">€321</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/18717446">Am Südstrand mit Meerblick</a></span><span class="st">Apartment · 1 double</span><span class="sd">0.8 km · 11 min walk</span><span class="sp">€324</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68534100">Havenkieker am Südstrand</a></span><span class="st">Apartment · 1 king</span><span class="sd">0.8 km · 11 min walk</span><span class="sp">€329</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.burgtiefe.de/objekt.php?id=1">Terrassenwohnung Meerseite</a><span style="display:block;color:var(--ink2);font-size:13px;line-height:18px">Under 5 nights: book within 1 month of arrival</span></span><span class="st">Apartment · 2 singles + double</span><span class="sd">0.3 km · 5 min walk</span><span class="sp">~€345</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68647705">Inselblume 89</a></span><span class="st">Apartment · 1 double</span><span class="sd">1.0 km · 14 min walk</span><span class="sp">€353</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/5253965">Dahmen</a></span><span class="st">Apartment · 2 singles + double</span><span class="sd">0.8 km · 11 min walk</span><span class="sp">€370</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/67879118">Ferienwohnung Meeresblick</a></span><span class="st">Apartment · 1 queen</span><span class="sd">1.0 km · 13 min walk</span><span class="sp">€388</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68992015">Meer-Freund mit Terrasse</a></span><span class="st">Apartment · single + king</span><span class="sd">0.7 km · 10 min walk</span><span class="sp">€396</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/51776762">Inselblume 75</a></span><span class="st">Apartment · double + singles</span><span class="sd">0.6 km · 9 min walk</span><span class="sp">€402</span></li>
-<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68992050">Südstrand-Blick</a></span><span class="st">Apartment · 1 double</span><span class="sd">1.0 km · 13 min walk</span><span class="sp">€407</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.booking.com/hotel/de/ifaferiencentrumsudstrand.de.html?checkin=2027-04-29&amp;checkout=2027-05-02&amp;group_adults=2&amp;no_rooms=1">IFA Fehmarn</a></span><span class="st">Apart-hotel · <span style="font-size:11px">non-refundable</span></span><span class="sd">9 min walk</span><span class="sp">€262</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.suedstrand-glueck.de/buchungsanfrage/">Südstrand Glück</a></span><span class="st">Studio</span><span class="sd">9 min walk</span><span class="sp">€294</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.hafen-hotel.de/">Hotel Schützenhof</a></span><span class="st">Hotel</span><span class="sd">9 min bike</span><span class="sp">€321</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/18717446">Südstrand Meerblick</a></span><span class="st">Apartment</span><span class="sd">11 min walk</span><span class="sp">€324</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68534100">Havenkieker</a></span><span class="st">Apartment</span><span class="sd">11 min walk</span><span class="sp">€329</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.burgtiefe.de/objekt.php?id=1">Terrasse Meerseite</a></span><span class="st">Apartment · <span style="font-size:11px">book ≤1 month ahead</span></span><span class="sd">5 min walk</span><span class="sp">~€345</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68647705">Inselblume 89</a></span><span class="st">Apartment</span><span class="sd">14 min walk</span><span class="sp">€353</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/5253965">Dahmen</a></span><span class="st">Apartment</span><span class="sd">11 min walk</span><span class="sp">€370</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/67879118">Meeresblick</a></span><span class="st">Apartment</span><span class="sd">13 min walk</span><span class="sp">€388</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68992015">Meer-Freund</a></span><span class="st">Apartment</span><span class="sd">10 min walk</span><span class="sp">€396</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/51776762">Inselblume 75</a></span><span class="st">Apartment</span><span class="sd">9 min walk</span><span class="sp">€402</span></li>
+<li class="slr"><span class="sn"><a class="extlink" href="https://www.holidu.de/d/68992050">Südstrand-Blick</a></span><span class="st">Apartment</span><span class="sd">13 min walk</span><span class="sp">€407</span></li>
 </ul>
 <p class="sleepnote">Max €450 for 3 nights · prices checked 30 Dec 2026 · Kurabgabe extra</p>
 </div>
@@ -303,7 +295,7 @@ h3[id] { scroll-margin-top: 12px; }
     <div class="secbody vgrid"><a class="card vcard" href="https://www.youtube.com/watch?v=dNfUlfJe7LY"><img alt="Preview of the surf Magazin video on the power jibe" src="assets/video-powerhalse.jpg"/><span>Powerhalse</span></a><a class="card vcard" href="https://www.youtube.com/watch?v=r28qPrluFvg"><img alt="Preview of the surf Magazin water start tutorial" src="assets/video-wasserstart.jpg"/><span>Wasserstart</span></a><a class="card vcard" href="https://www.youtube.com/watch?v=bilXl6YO_nk"><img alt="Preview of the surf Magazin video on learning the jibe" src="assets/video-halse.jpg" style="object-position: 50% 30%;"/><span>Halse</span></a></div>
   </section></div>
 
-  <footer><p>Wind: <a class="extlink" href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/historical/">DWD</a> 2016–2025, daytime, nearby stations; good-wind days 25 Apr–7 May · Prices checked 30 Dec 2026; school per person, stays for 2 adults, 3 nights · Check availability &amp; 1 May opening hours</p></footer>
+  <footer><p>Wind: <a class="extlink" href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/historical/">DWD</a> 2016–2025, daytime, nearby stations; good-wind days 25 Apr–7 May · Prices checked 30 Dec 2026; school per person, stays for 2 adults, 3 nights · Travel times are to the surf spot · Check availability &amp; 1 May opening hours</p></footer>
 </main>
 <script>
 (function () {
