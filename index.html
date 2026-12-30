@@ -130,7 +130,7 @@ ul.bullets span { font-size: 16px; line-height: 24px; letter-spacing: 0.1px; fon
 .grouphead { margin: 24px 0 12px; font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.15px; }
 .grouphead:first-child { margin-top: 20px; }
 .spots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-@media (min-width: 640px) { .spots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .spots { grid-template-columns: minmax(0, 1fr); } }
 .spot { padding: 18px; height: auto; overflow-wrap: normal; }
 .spot h4 { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); }
 .spotwarn { display: inline-block; margin: 8px 0 0; padding: 3px 8px; border-radius: 8px; background: #f6e6cc; color: #4d3714; font-size: 13px; line-height: 18px; }
@@ -165,6 +165,26 @@ table.compare { width: 100%; min-width: 650px; border-collapse: separate; border
 .sourcenote { margin-top: 10px; }
 .spot { scroll-margin-top: 12px; }
 
+/* Where to sleep */
+.sleep { grid-column: 1 / -1; margin-top: 6px; }
+.sleep h5 { margin: 8px 0 4px; font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.15px; }
+.sleep .sub { margin: 0 0 12px; }
+.stays { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 640px) { .stays { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.staycard { background: #fff; border-radius: 16px; padding: 14px 16px; box-shadow: rgba(0, 0, 0, 0.05) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 1px 2px; min-width: 0; }
+.staycard.top { box-shadow: rgba(46, 110, 52, 0.35) 0 0 0 1.5px, rgba(0, 0, 0, 0.04) 0 1px 2px; }
+.staycard .sh { display: flex; gap: 10px; align-items: baseline; }
+.staycard .rank { flex: none; min-width: 22px; height: 22px; border-radius: 999px; background: #f0f0ee; font-size: 12px; line-height: 22px; text-align: center; font-weight: 600; }
+.staycard.top .rank { background: #e4f1dc; }
+.staycard h6 { margin: 0; font-size: 15px; line-height: 21px; font-weight: 600; }
+.staycard .stype { margin: 2px 0 0 32px; font-size: 13px; line-height: 18px; color: var(--ink2); }
+.staycard dl { margin: 10px 0 0; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 10px; font-size: 13px; line-height: 18px; }
+.staycard dt { color: var(--ink2); }
+.staycard dd { margin: 0; }
+.staycard .sl { margin: 10px 0 0; font-size: 14px; line-height: 20px; }
+.badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #e4f1dc; font-size: 12px; line-height: 17px; font-weight: 500; vertical-align: 1px; }
+.sleepnote { margin: 12px 0 0; font-size: 13px; line-height: 18px; color: var(--ink2); }
+
 footer { margin-top: 24px; }
 footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015em; font-weight: 400; color: var(--ink3); text-align: center; }
   </style>
@@ -188,30 +208,33 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
       </div></div>
     </div>
   </div>
-  <div class="eyebrow"><span>Sylt or Northern Germany</span></div>
+  <div class="eyebrow"><span>Sylt or Fehmarn</span></div>
   <h1>Windsurf weekend</h1>
   <div class="meta"><p>Thu 29 April – Sun 2 May 2027 · Hendrik &amp; Casi</p></div>
-  <div class="intro"><p>Südkap's windsurf station in Hörnum has closed for good, so we're choosing a new spot. The dates stay the same: we arrive on Thursday evening and head home on Sunday.</p></div>
-  <nav class="jump" aria-label="Windsurf spots"><a href="#on-sylt">Spots on Sylt</a><a href="#north-germany">Spots in Northern Germany</a></nav>
+  <div class="intro"><p>Südkap's windsurf station in Hörnum has closed for good. We've narrowed it down to two favourites: Rantum on Sylt and Südstrand on Fehmarn. The dates stay the same: we arrive on Thursday evening and head home on Sunday.</p></div>
+  <nav class="jump" aria-label="Windsurf spots"><a href="#spot-duo">Rantum, Sylt</a><a href="#spot-ch">Fehmarn Südstrand</a><a href="#sleep-rantum">Where to sleep: Rantum</a><a href="#sleep-fehmarn">Where to sleep: Fehmarn</a></nav>
 
   <div class="sec first"><section id="where-to-go" aria-labelledby="where-title">
     <h2 id="where-title">Where to go?</h2>
-    <p class="sub">Options for windsurfing from Fri 30 April to Sun 2 May 2027. We want to stay close to whichever spot we choose. Driving times are approximate.</p>
+    <p class="sub">Our two favourites for windsurfing from Fri 30 April to Sun 2 May 2027: Rantum on Sylt with Duotone Pro Center Sylt, and Fehmarn Südstrand with Wassersport Charchulla. We want to sleep close to the spot. Travel times are approximate.</p>
     <div class="secbody">
       <div class="summary">
-        <h3 class="grouphead" style="margin-top:0">Best by wind</h3>
-        <p class="sub">Ranked by average daytime wind from 25 April to 7 May, 2016–2025.</p>
-        <ol class="ranking">
-          <li><a href="#spot-bu">Büsum</a>: 14.0 kn · 73% good-wind days</li><li>All four Sylt spots (tied, same station): 13.8 kn · 77% good-wind days</li><li><a href="#spot-sv">St. Peter-Ording</a>: 12.0 kn · 62% good-wind days</li><li><a href="#spot-ch">Fehmarn Südstrand</a>: 11.6 kn · 53% good-wind days</li><li><a href="#spot-cx">Cuxhaven Sahlenburg</a>: 10.8 kn · 57% good-wind days</li><li><a href="#spot-bf">Lemkenhafen</a>: 10.3 kn · 45% good-wind days</li><li><a href="#spot-lab">Laboe</a>: 9.2 kn · 36% good-wind days</li>
-        </ol>
-        <p class="pick"><b>Our pick: Fehmarn Südstrand (Wassersport Charchulla)</b> — the best balance for two intermediate riders renting everything: solid wind, advanced "Pro" gear at €25 per hour, cheaper lessons, and we can stay in Burgtiefe, right by Südstrand.</p>
+        <h3 class="grouphead" style="margin-top:0">Sylt/Rantum vs Fehmarn Südstrand</h3>
+        <ul class="ranking" style="list-style:disc">
+          <li><b>Wind:</b> Sylt is windier. From 25 April to 7 May, Rantum averages 13.8 kn with 77% good-wind days; Fehmarn Südstrand averages 11.6 kn with 53%.</li>
+          <li><b>Gear:</b> both rent advanced gear. Duotone lists high-end Fanatic and Duotone boards and carbon masts (2023–2024 models). Charchulla has a separate "Pro" rental with advanced boards and full-batten sails, though not all gear is new.</li>
+          <li><b>Prices:</b> Charchulla is clearly cheaper: Pro rental €25 per hour or €120 for 5 hours, trial lesson €69. Duotone lists €130 for 2 hours of funboard and sail, and a €150 trial.</li>
+          <li><b>Travel time:</b> Fehmarn Südstrand is about 2 hours by car from Hamburg. Rantum is about 3 hours by car including the car train, or about 3¼ hours by train.</li>
+          <li><b>Sleeping close:</b> both have places to stay within a short walk of the spot. The closest options on Fehmarn are cheaper.</li>
+        </ul>
+        <p class="pick"><b>Our pick: Fehmarn Südstrand (Wassersport Charchulla)</b> — the best balance for two riders renting everything: solid wind, Pro gear at €25 per hour, cheaper lessons, a shorter trip, and stays right by the spot. Choose Rantum if more wind matters most.</p>
       </div>
 
       <h3 class="grouphead">Compare spots</h3>
-      <p class="sub" id="compare-hint">Prices are per person. Most schools don't publish a day rate: rental shows a day rate where available, otherwise the duration is labelled. Swipe sideways on small screens.</p>
+      <p class="sub" id="compare-hint">Prices are per person. Rental shows the duration as published. Swipe sideways on small screens.</p>
       <div class="tablewrap" role="region" aria-labelledby="compare-caption" tabindex="0">
         <table class="compare">
-          <caption id="compare-caption">Wind, gear and prices</caption>
+          <caption id="compare-caption">Wind, gear, prices and travel</caption>
           <thead><tr>
             <th scope="col">Spot</th>
             <th scope="col">Wind Apr / May (kn)</th>
@@ -219,39 +242,17 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
             <th scope="col">Pro gear</th>
             <th scope="col">Rental price</th>
             <th scope="col">Lesson price</th>
+            <th scope="col">From Hamburg</th>
           </tr></thead>
           <tbody>
               <tr>
-                <th scope="row"><a href="#spot-duo">Rantum / Westerland</a></th>
+                <th scope="row"><a href="#spot-duo">Sylt – Rantum</a></th>
                 <td>14.2 / 14.3</td>
                 <td>77%</td>
                 <td>Yes</td>
                 <td>€130 / 2 h</td>
                 <td>€150 / 3 h</td>
-              </tr>
-              <tr>
-                <th scope="row"><a href="#spot-ss">Munkmarsch</a></th>
-                <td>14.2 / 14.3</td>
-                <td>77%</td>
-                <td>Unknown</td>
-                <td>Not published</td>
-                <td>Not published</td>
-              </tr>
-              <tr>
-                <th scope="row"><a href="#spot-ww">List</a></th>
-                <td>14.2 / 14.3</td>
-                <td>77%</td>
-                <td>Funboards</td>
-                <td>€30 / h funboard</td>
-                <td>€180 / 2 days</td>
-              </tr>
-              <tr>
-                <th scope="row"><a href="#spot-ks">Ellenbogen</a></th>
-                <td>14.2 / 14.3</td>
-                <td>77%</td>
-                <td>Yes</td>
-                <td>funboard €70 / 3 h or €100 / half day</td>
-                <td>€150 / 2 h</td>
+                <td>About 3 h by car, about 3¼ h by train</td>
               </tr>
               <tr>
                 <th scope="row"><a href="#spot-ch">Fehmarn Südstrand</a></th>
@@ -259,57 +260,17 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
                 <td>53%</td>
                 <td>Yes</td>
                 <td>€25 / h, €120 / 5 h pro</td>
-                <td>€129 / 2 × 3 h</td>
-              </tr>
-              <tr>
-                <th scope="row"><a href="#spot-bf">Lemkenhafen</a></th>
-                <td>11.1 / 10.8</td>
-                <td>45%</td>
-                <td>No</td>
-                <td>€30 / day</td>
-                <td>€60 / 3 h</td>
-              </tr>
-              <tr>
-                <th scope="row"><a href="#spot-lab">Laboe</a></th>
-                <td>10.0 / 9.5</td>
-                <td>36%</td>
-                <td>Not listed</td>
-                <td>€65 / 4 h</td>
-                <td>Not published</td>
-              </tr>
-              <tr>
-                <th scope="row"><a href="#spot-bu">Büsum</a></th>
-                <td>15.0 / 14.5</td>
-                <td>73%</td>
-                <td>No</td>
-                <td>€60 / day</td>
-                <td>€75 / 2 h + 1 h</td>
-              </tr>
-              <tr>
-                <th scope="row"><a href="#spot-cx">Cuxhaven Sahlenburg</a></th>
-                <td>11.1 / 11.0</td>
-                <td>57%</td>
-                <td>Unknown</td>
-                <td>€50 / h advanced</td>
-                <td>€195 / 1 day</td>
-              </tr>
-              <tr>
-                <th scope="row"><a href="#spot-sv">St. Peter-Ording</a></th>
-                <td>12.8 / 12.5</td>
-                <td>62%</td>
-                <td>No</td>
-                <td>€60 / day</td>
-                <td>€75 / powersession</td>
+                <td>€69 / 3 h trial</td>
+                <td>About 2 h by car</td>
               </tr>
           </tbody>
         </table>
       </div>
-      <p class="sub sourcenote">Wind source: <a class="extlink" href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/historical/">German Weather Service (DWD)</a>, hourly observations at the nearest DWD wind station, 2016–2025, from 10:00 to 18:00 local summer time. A good-wind day has at least 3 hourly readings at 4 Bft or more (11 kn+); the percentage covers 25 April–7 May. All four Sylt spots share the List station, the only recent DWD wind station on Sylt. Local wind on the water can differ. Prices were checked on 30 December 2026; none of the schools states a year for its current price list.</p>
+      <p class="sub sourcenote">Wind source: <a class="extlink" href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/historical/">German Weather Service (DWD)</a>, hourly observations at the nearest DWD wind station, 2016–2025, from 10:00 to 18:00 local summer time. A good-wind day has at least 3 hourly readings at 4 Bft or more (11 kn+); the percentage covers 25 April–7 May. Sylt figures are from the List station, about 19 km from Rantum; Fehmarn figures are from the Fehmarn station, about 14 km away. Local wind on the water can differ. Prices were checked on 30 December 2026; neither school states a year for its current price list.</p>
 
-      <h3 id="on-sylt" class="grouphead">On Sylt</h3>
-      <div class="spots">
+      <div class="spots" style="margin-top:20px">
         <article class="card spot" id="spot-duo">
-          <div class="spothead"><h4>Rantum &amp; Westerland</h4></div>
+          <div class="spothead"><h4>Sylt – Rantum harbour</h4></div>
           <dl>
             <div class="spotrow"><dt>School</dt><dd>Duotone Pro Center Sylt, Brandenburger Strand, Westerland</dd></div>
             <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Group lessons and windsurf rental. The school drives pupils from Westerland to Rantum for lessons (about 20 minutes).</dd></div>
@@ -320,61 +281,78 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
             <div class="spotrow"><dt>Wind</dt><dd><p class="specp">April 14.2 kn (4 Bft); May 14.3 kn (4 Bft).</p><p class="specp">25 April–7 May: 13.8 kn, 4 Bft; good-wind days 77%.</p><p class="specp muted">DWD station List auf Sylt, about 19 km away.</p></dd></div>
             <div class="spotrow"><dt>Season</dt><dd>April to October, 10:00–18:00.</dd></div>
             <div class="spotrow"><dt>From Hamburg</dt><dd>About 3 hours by car to Westerland, including the car train to Sylt; about 3¼ hours by train from Hamburg-Altona.</dd></div>
-            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Rantum to be near the flat-water spot, or in Westerland near the school and the wave spot.</dd></div>
+            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Rantum, within walking distance of the harbour. See below.</dd></div>
           </dl>
           <p class="spotlink"><a class="extlink" href="https://www.dpcsylt.com/activities/windsurfing/windsurfing-lessons">Duotone Pro Center Sylt website</a></p>
         </article>
-        <article class="card spot" id="spot-ss">
-          <div class="spothead"><h4>Munkmarsch</h4></div>
-          <dl>
-            <div class="spotrow"><dt>School</dt><dd>Syltsurfing (Calle Schmidt)</dd></div>
-            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Lessons from beginner to advanced; windsurf rental on request, basic windsurf licence required.</dd></div>
-            <div class="spotrow"><dt>Water</dt><dd>Flat water that depends on the tide. Sessions are planned around high tide.</dd></div>
-            <div class="spotrow"><dt>Gear</dt><dd><p class="specp"><b>Advanced / pro gear: Unknown.</b> Brand, age and type of rental gear: not published. The school teaches beginners through advanced riders and rents equipment on request.</p></dd></div>
-            <div class="spotrow"><dt>Rental prices</dt><dd><ul class="specl"><li>Rental prices: not published (rental on request).</li></ul></dd></div>
-            <div class="spotrow"><dt>Lesson prices</dt><dd><ul class="specl"><li>Course and private lesson prices: not published.</li></ul><p class="specp muted">Price list: not published; checked 30 Dec 2026.</p><p class="specp muted">Sources: <a class="extlink" href="https://www.syltsurfing.de/windsurfen/windsurfen.html">school page</a></p></dd></div>
-            <div class="spotrow"><dt>Wind</dt><dd><p class="specp">April 14.2 kn (4 Bft); May 14.3 kn (4 Bft).</p><p class="specp">25 April–7 May: 13.8 kn, 4 Bft; good-wind days 77%.</p><p class="specp muted">DWD station List auf Sylt, about 11 km away.</p></dd></div>
-            <div class="spotrow"><dt>Season</dt><dd>2026 courses started on 2 April; 2027 dates not published. New courses normally start on Mondays and Thursdays, so check dates for our weekend.</dd></div>
-            <div class="spotrow"><dt>From Hamburg</dt><dd>About 3 hours by car, including the car train to Sylt.</dd></div>
-            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Munkmarsch or nearby Keitum, on the eastern side of the island.</dd></div>
-          </dl>
-          <p class="spotlink"><a class="extlink" href="https://www.syltsurfing.de/windsurfen/windsurfen.html">Syltsurfing website</a></p>
-        </article>
-        <article class="card spot" id="spot-ww">
-          <div class="spothead"><h4>List</h4><p class="spotwarn">Confirm the season first</p></div>
-          <dl>
-            <div class="spotrow"><dt>School</dt><dd>Waves and Wind (Wassersport Sylt), List</dd></div>
-            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Group lessons, two- and three-day courses, private lessons; beginner and funboard rental by appointment.</dd></div>
-            <div class="spotrow"><dt>Water</dt><dd>Mostly calm water, with small chop in easterly winds. Water depth and tidal currents vary.</dd></div>
-            <div class="spotrow"><dt>Gear</dt><dd><p class="specp"><b>Advanced / pro gear: Funboards.</b> The school says it offers current equipment from Fanatic, Duotone and ION, among others. Rentals are listed separately as beginner gear and funboards. Model years and wave-specific gear: not published.</p></dd></div>
-            <div class="spotrow"><dt>Rental prices</dt><dd><ul class="specl"><li>Beginner gear: €20 per hour; €50 for 3 hours.</li><li>Funboard: €30 per hour.</li><li>Wetsuit €15; harness €15.</li><li>Day and multi-day windsurf rates: not published.</li></ul></dd></div>
-            <div class="spotrow"><dt>Lesson prices</dt><dd><ul class="specl"><li>Beginner course, 4 days: €260; ask about 2- or 3-day courses.</li><li>Intermediate course, 2 days: €180.</li><li>Private 1 hour: €100.</li></ul><p class="specp muted">Price list: year not stated; checked 30 Dec 2026.</p><p class="specp muted">Sources: <a class="extlink" href="https://wassersport-sylt.de/verleih/">rental</a>, <a class="extlink" href="https://wassersport-sylt.de/windsurfen/">lessons</a></p></dd></div>
-            <div class="spotrow"><dt>Wind</dt><dd><p class="specp">April 14.2 kn (4 Bft); May 14.3 kn (4 Bft).</p><p class="specp">25 April–7 May: 13.8 kn, 4 Bft; good-wind days 77%.</p><p class="specp muted">DWD station List auf Sylt, about 1.5 km away.</p></dd></div>
-            <div class="spotrow"><dt>Season</dt><dd>School website: April to October, depending on wind and weather. SURF magazine lists May to September. Ask before booking.</dd></div>
-            <div class="spotrow"><dt>From Hamburg</dt><dd>About 3¼ hours by car, including the car train to Sylt.</dd></div>
-            <div class="spotrow"><dt>Staying close</dt><dd>Stay in List, at the north end of Sylt.</dd></div>
-          </dl>
-          <p class="spotlink"><a class="extlink" href="https://wassersport-sylt.de/windsurfen/">Waves and Wind website</a></p>
-        </article>
-        <article class="card spot" id="spot-ks">
-          <div class="spothead"><h4>Ellenbogen / Königshafen</h4></div>
-          <dl>
-            <div class="spotrow"><dt>School</dt><dd>Kiteschule Sylt, Ellenbogen</dd></div>
-            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Group and private lessons, plus board and sail rental for beginners, freeride and waves.</dd></div>
-            <div class="spotrow"><dt>Water</dt><dd>Flat, shallow water at Königshafen, depending on the tide; trips to wave spots on the west coast.</dd></div>
-            <div class="spotrow"><dt>Gear</dt><dd><p class="specp"><b>Advanced / pro gear: Yes.</b> Beginner boards, funboards and separate wave equipment. Wave rigs are Severne S-1 or Blade with carbon masts; wave and freewave boards are Severne Pyro or Dyno. Model years: not published.</p></dd></div>
-            <div class="spotrow"><dt>Rental prices</dt><dd><ul class="specl"><li>Rental page: board + sail €30 per hour, €60 for 3 hours; funboard €70 for 3 hours. Wetsuit €15 per day.</li><li>Windsurf page: beginner board + sail €50 for 3 hours; funboard €100 for half a day; wave rig €80 and wave board €80, each for half a day.</li><li>Full-day and multi-day rates: not published.</li></ul></dd></div>
-            <div class="spotrow"><dt>Lesson prices</dt><dd><ul class="specl"><li>Beginner course, 9 hours: €400.</li><li>Trial 2 hours: €100.</li><li>Intermediate 2 hours: €150; 4 hours over 2 days: €300.</li><li>Private 1 hour: €150.</li></ul><p class="specp muted">The two pages show different rental prices; the site footer says 2021. Confirm prices before booking.</p><p class="specp muted">Price list: year not stated; checked 30 Dec 2026.</p><p class="specp muted">Sources: <a class="extlink" href="https://kiteschule-sylt.de/unsere-kurse/kurse-windsurfen-sylt">windsurf page</a>, <a class="extlink" href="https://www.kiteschule-sylt.de/unsere-kurse/material-mieten">rental page</a></p></dd></div>
-            <div class="spotrow"><dt>Wind</dt><dd><p class="specp">April 14.2 kn (4 Bft); May 14.3 kn (4 Bft).</p><p class="specp">25 April–7 May: 13.8 kn, 4 Bft; good-wind days 77%.</p><p class="specp muted">DWD station List auf Sylt, about 3.4 km away.</p></dd></div>
-            <div class="spotrow"><dt>Season</dt><dd>Season and 2027 opening day not published.</dd></div>
-            <div class="spotrow"><dt>From Hamburg</dt><dd>About 3½ hours by car, including the car train to Sylt.</dd></div>
-            <div class="spotrow"><dt>Staying close</dt><dd>Stay in List, the nearest town to the Ellenbogen.</dd></div>
-          </dl>
-          <p class="spotlink"><a class="extlink" href="https://kiteschule-sylt.de/unsere-kurse/kurse-windsurfen-sylt">Kiteschule Sylt website</a></p>
-        </article>
-      </div>
-      <h3 id="north-germany" class="grouphead">Northern Germany</h3>
-      <div class="spots">
+<div class="sleep" id="sleep-rantum">
+  <h5>Where to sleep near Rantum harbour</h5>
+  <p class="sub">Top 10 for Thu 29 Apr – Sun 2 May 2027, 2 adults. Sorted by walking distance to the Duotone lesson spot at Rantum harbour, then value and reviews. Distances are approximate straight lines.</p>
+  <ol class="stays">
+<li class="staycard top">
+  <div class="sh"><span class="rank">1</span><h6>TUI BLUE Sylt <span class="badge">Our pick</span></h6></div>
+  <p class="stype">Apartment hotel, Hafenstraße 1a, Rantum</p>
+  <dl><dt>To spot</dt><dd>About 0.7 km to Rantum harbour, roughly 10 min walk</dd><dt>Beds</dt><dd>Apartments with kitchen. One category has 2 single beds in the bedroom plus a sofa bed; Classic apartments have a double bed plus sofa bed</dd><dt>Rating</dt><dd>8.3/10 from 2,384 reviews (Booking.com)</dd><dt>Price</dt><dd>About €723 for 3 nights, 1 apartment, 2 adults (live search)</dd><dt>Min. stay</dt><dd>Not shown</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.tui-blue.com/de/de/hotels/tui-blue-sylt/">TUI BLUE Sylt website</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">2</span><h6>Steger-Hüs</h6></div>
+  <p class="stype">Apartment house, Am Torbogen 4, Rantum</p>
+  <dl><dt>To spot</dt><dd>About 0.6 km; the house says about 650 m / 8 min walk to Rantum harbour</dd><dt>Beds</dt><dd>App. 02: 2 separate bedrooms, each with a double bed, 50 m², ground floor. Smaller units have 1 bedroom with a double bed</dd><dt>Rating</dt><dd>App. 02: 4.2/5 from 1 review</dd><dt>Price</dt><dd>App. 02: unknown. For comparison, Wohnung 37 (1 bedroom, double bed) lists €98 per night for 20 Mar–26 Jun 2027, plus €29 booking fee, €88 cleaning and €32 linen package</dd><dt>Min. stay</dt><dd>Not shown</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.sylt-travel.de/ferienwohnungen/rantum/1024921/stegerhues-app-02.php">Steger-Hüs App. 02 on Sylt Travel</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">3</span><h6>Haus Hilligenley, Whg 4</h6></div>
+  <p class="stype">Holiday apartment, Am Sandwall 42, Rantum</p>
+  <dl><dt>To spot</dt><dd>About 1.0 km, roughly 12–15 min walk</dd><dt>Beds</dt><dd>Bedroom with 2 separate beds, plus a double bed in the living/sleeping room; 45 m², up to 4 guests</dd><dt>Rating</dt><dd>4.6/5 from 12 reviews</dd><dt>Price</dt><dd>Unknown for these dates. Stays under 5 days pay a one-off €60 surcharge</dd><dt>Min. stay</dt><dd>Not shown</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.sylt-travel.de/ferienwohnungen/rantum/3063/haus-hilligenley-whg-4.php">Listing on Sylt Travel</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">4</span><h6>Haus Marina in Rantum</h6></div>
+  <p class="stype">Holiday apartment</p>
+  <dl><dt>To spot</dt><dd>About 1.1 km, roughly 15 min walk</dd><dt>Beds</dt><dd>1 bedroom with 1 double bed and 1 single bed; 28 m², up to 3 guests</dd><dt>Rating</dt><dd>8.6/10 from 15 reviews</dd><dt>Price</dt><dd>€440 for 3 nights, 29 Apr–2 May 2027, 2 adults (Holidu)</dd><dt>Min. stay</dt><dd>Not shown; offered for these 3 nights</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.holidu.de/d/52093732">Listing on Holidu</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">5</span><h6>Haus Raanwai, Whg. 3a</h6></div>
+  <p class="stype">Holiday apartment</p>
+  <dl><dt>To spot</dt><dd>About 1.0 km, roughly 12–15 min walk</dd><dt>Beds</dt><dd>2 bedrooms: 1 double bed and 2 single beds; 74 m², up to 4 guests</dd><dt>Rating</dt><dd>9.0/10 from 34 reviews</dd><dt>Price</dt><dd>€868 for 3 nights, 29 Apr–2 May 2027, 2 adults (Holidu)</dd><dt>Min. stay</dt><dd>Not shown; offered for these 3 nights</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.holidu.de/d/53115582">Listing on Holidu</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">6</span><h6>Apartment Excelsior, Landhaus Excelsior App. 01</h6></div>
+  <p class="stype">Holiday apartment</p>
+  <dl><dt>To spot</dt><dd>About 1.2 km, roughly 15 min walk</dd><dt>Beds</dt><dd>1 bedroom; bed type not shown; 35 m², 2 guests</dd><dt>Rating</dt><dd>8.0/10, review count not shown</dd><dt>Price</dt><dd>€586 for 3 nights, 29 Apr–2 May 2027, 2 adults (Holidu)</dd><dt>Min. stay</dt><dd>Not shown; offered for these 3 nights</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.holidu.de/d/55177601">Listing on Holidu</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">7</span><h6>Hotel Duene apartments</h6></div>
+  <p class="stype">Hotel apartments, Stiindeelke 1, Rantum</p>
+  <dl><dt>To spot</dt><dd>About 1.2 km, roughly 15 min walk</dd><dt>Beds</dt><dd>Alte Post II: 2 bedrooms, 1 double bed + 2 single beds, 70 m². Landhaus Dünental 2 and 3: same bed setup, 80 m²</dd><dt>Rating</dt><dd>Not shown</dd><dt>Price</dt><dd>“From” prices on the hotel site, not for these dates: Alte Post II from €160, Dünental 2 and 3 from €190 (basis not stated)</dd><dt>Min. stay</dt><dd>Not shown</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.hotel-duene.de/en/prices-booking/apartments/">Apartments on Hotel Duene website</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">8</span><h6>Söl&#x27;ring Hof</h6></div>
+  <p class="stype">5-star luxury hotel, Am Sandwall 1, Rantum</p>
+  <dl><dt>To spot</dt><dd>About 1.1 km, roughly 15 min walk</dd><dt>Beds</dt><dd>Hotel rooms and suites; bed setup depends on category</dd><dt>Rating</dt><dd>Not checked</dd><dt>Price</dt><dd>€2,385 for 3 nights, 1 room, 2 adults (live search)</dd><dt>Min. stay</dt><dd>Not shown</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.soelring-hof.de/">Söl&#x27;ring Hof website</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">9</span><h6>Haus Lazy Dolphin Nr. 10</h6></div>
+  <p class="stype">Holiday apartment, dune side of Rantum</p>
+  <dl><dt>To spot</dt><dd>About 1.4 km, roughly 17 min walk</dd><dt>Beds</dt><dd>Combined living/sleeping area with 2 single beds; 24 m², 2 guests; pool and sauna</dd><dt>Rating</dt><dd>8.9/10 from 21 reviews</dd><dt>Price</dt><dd>€681 for 3 nights, 29 Apr–2 May 2027, 2 adults, non-refundable rate (Holidu)</dd><dt>Min. stay</dt><dd>Not shown; offered for these 3 nights</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.holidu.de/d/47590038">Listing on Holidu</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">10</span><h6>Beachside 21 Rantum</h6></div>
+  <p class="stype">Holiday apartment in a thatched house by the dunes</p>
+  <dl><dt>To spot</dt><dd>About 1.3 km, roughly 17 min walk</dd><dt>Beds</dt><dd>2 bedrooms: 1 king-size bed and 2 single beds; 65 m², up to 4 guests</dd><dt>Rating</dt><dd>9.5/10 from 12 reviews</dd><dt>Price</dt><dd>€815 for 3 nights, 29 Apr–2 May 2027, 2 adults (Holidu)</dd><dt>Min. stay</dt><dd>Not shown; offered for these 3 nights</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.holidu.de/d/55681677">Listing on Holidu</a></p>
+</li>
+  </ol>
+  <p class="sleepnote">Kurabgabe (visitor's tax), Gemeinde Sylt, 2027: €2.05 per person per night until 30 April, €4.10 from 1 May. For these 3 nights that is €8.20 per person, €16.40 for two, unless it is included.</p><p class="sleepnote">Also checked: <a class="extlink" href="https://sylt-strandhotel.de/en/">Strandhotel Sylt</a> in Westerland, €451 for 3 nights (live search), 8.3/10 from 656 reviews, but it is in Westerland, not within walking distance of Rantum harbour. Campingplatz Rantum is about 1 km from the harbour, but its mobile homes have a minimum stay of 4 nights.</p><p class="sleepnote">Prices checked 30 Dec 2026. Availability can change; confirm beds, minimum stay and fees on the listing.</p>
+</div>
+
         <article class="card spot" id="spot-ch">
           <div class="spothead"><h4>Fehmarn – Südstrand, Burgtiefe</h4></div>
           <dl>
@@ -387,90 +365,78 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
             <div class="spotrow"><dt>Wind</dt><dd><p class="specp">April 12.0 kn (4 Bft); May 11.9 kn (4 Bft).</p><p class="specp">25 April–7 May: 11.6 kn, 4 Bft; good-wind days 53%.</p><p class="specp muted">DWD station Fehmarn, about 14 km away.</p></dd></div>
             <div class="spotrow"><dt>Season</dt><dd>Opens 22 March 2027.</dd></div>
             <div class="spotrow"><dt>From Hamburg</dt><dd>About 2 hours by car.</dd></div>
-            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Burgtiefe, next to Südstrand, or in nearby Burg.</dd></div>
+            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Burgtiefe, next to Südstrand and the yacht harbour. See below.</dd></div>
           </dl>
           <p class="spotlink"><a class="extlink" href="https://wassersport-charchulla.de/">Wassersport Charchulla website</a></p>
         </article>
-        <article class="card spot" id="spot-bf">
-          <div class="spothead"><h4>Fehmarn – Lemkenhafen</h4></div>
-          <dl>
-            <div class="spotrow"><dt>School</dt><dd>Boardflash</dd></div>
-            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Group lessons and private lessons for one or two people. Rental requires a VDWS licence.</dd></div>
-            <div class="spotrow"><dt>Water</dt><dd>Sheltered bay with hip-deep water; entry to the water is right next to the station.</dd></div>
-            <div class="spotrow"><dt>Gear</dt><dd><p class="specp"><b>Advanced / pro gear: No.</b> The school rents what it calls its latest school equipment. Advanced or wave rental gear and windsurf brands: not published.</p></dd></div>
-            <div class="spotrow"><dt>Rental prices</dt><dd><ul class="specl"><li>Board + rig: €30 per day; €40 per day with wetsuit.</li><li>10-rental card: €250; €350 with wetsuit.</li><li>Wetsuit or harness: €10.</li><li>Hourly rate: not published.</li></ul></dd></div>
-            <div class="spotrow"><dt>Lesson prices</dt><dd><ul class="specl"><li>Beginner 3 hours: €60; intermediate 3 hours: €60.</li><li>Private 2 hours: €160 for one person; €200 for two people.</li></ul><p class="specp muted">Price list: year not stated; checked 30 Dec 2026.</p><p class="specp muted">Sources: <a class="extlink" href="https://boardflash.de/material-mieten/">rental</a>, <a class="extlink" href="https://boardflash.de/windsurfen/">lessons</a></p></dd></div>
-            <div class="spotrow"><dt>Wind</dt><dd><p class="specp">April 11.1 kn (4 Bft); May 10.8 kn (4 Bft).</p><p class="specp">25 April–7 May: 10.3 kn, 3 Bft; good-wind days 45%.</p><p class="specp muted">DWD station Putlos, about 14 km away.</p></dd></div>
-            <div class="spotrow"><dt>Season</dt><dd>1 April to 31 October, daily 10:00–17:00.</dd></div>
-            <div class="spotrow"><dt>From Hamburg</dt><dd>About 1½ hours by car.</dd></div>
-            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Lemkenhafen or elsewhere on western Fehmarn.</dd></div>
-          </dl>
-          <p class="spotlink"><a class="extlink" href="https://boardflash.de/windsurfen/">Boardflash website</a></p>
-        </article>
-        <article class="card spot" id="spot-lab">
-          <div class="spothead"><h4>Laboe, near Kiel</h4></div>
-          <dl>
-            <div class="spotrow"><dt>School</dt><dd>Surfers Paradise Kiel</dd></div>
-            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Group lessons, private training for one or two people, and hourly or daily rental. Rental requires a licence.</dd></div>
-            <div class="spotrow"><dt>Water</dt><dd>Sheltered, shallow water on the Kiel Fjord, with sandbanks protecting against waves.</dd></div>
-            <div class="spotrow"><dt>Gear</dt><dd><p class="specp"><b>Advanced / pro gear: Not listed.</b> Rental boards are BIC, 133–225 L, with rigs from 1.0 m² to 8.4 m² light-wind sails. The centre also mentions new teaching and test gear from North, Naish, Gaastra and others, without saying which of it is available for windsurf rental.</p></dd></div>
-            <div class="spotrow"><dt>Rental prices</dt><dd><ul class="specl"><li>Full set: €20 for 1 hour; €38 for 2 hours; €54 for 3 hours; €65 for 4 hours.</li><li>10-session card: €170; 1 week: €300.</li><li>Includes wetsuit, harness and helmet.</li><li>Separate day rate: not published.</li></ul></dd></div>
-            <div class="spotrow"><dt>Lesson prices</dt><dd><ul class="specl"><li>Group, beginner and private lesson prices: not published on the school website.</li></ul><p class="specp muted">Price list: year not stated; checked 30 Dec 2026.</p><p class="specp muted">Sources: <a class="extlink" href="https://kiel.surfers-p.de/windsurfverleih">rental</a>, <a class="extlink" href="https://kiel.surfers-p.de/windsurfschule">lessons</a></p></dd></div>
-            <div class="spotrow"><dt>Wind</dt><dd><p class="specp">April 10.0 kn (3 Bft); May 9.5 kn (3 Bft).</p><p class="specp">25 April–7 May: 9.2 kn, 3 Bft; good-wind days 36%.</p><p class="specp muted">DWD station Kiel-Holtenau, about 6 km away.</p></dd></div>
-            <div class="spotrow"><dt>Season</dt><dd>Opens 20 March 2027.</dd></div>
-            <div class="spotrow"><dt>From Hamburg</dt><dd>About 1½ hours by car.</dd></div>
-            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Laboe, near the station at the submarine memorial.</dd></div>
-          </dl>
-          <p class="spotlink"><a class="extlink" href="https://kiel.surfers-p.de/windsurfschule">Surfers Paradise Laboe website</a></p>
-        </article>
-        <article class="card spot" id="spot-bu">
-          <div class="spothead"><h4>Büsum</h4></div>
-          <dl>
-            <div class="spotrow"><dt>School</dt><dd>Wassersport Büsum, at the Familienlagune</dd></div>
-            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Beginner and advanced lessons and private training. Rental requires a VDWS basic licence.</dd></div>
-            <div class="spotrow"><dt>Water</dt><dd>Smooth, shallow flat water. Tide-dependent, but usable at every tide.</dd></div>
-            <div class="spotrow"><dt>Gear</dt><dd><p class="specp"><b>Advanced / pro gear: No.</b> The school explicitly rents only school equipment, with no battened sails and no small boards. Sails are 1.0–5.7 m². It says its centre uses the newest equipment generally, but that does not change the windsurf rental limit.</p></dd></div>
-            <div class="spotrow"><dt>Rental prices</dt><dd><ul class="specl"><li>Board + rig: €20 for 1 hour; €30 for 2 hours; €60 for 1 day.</li><li>Wetsuit €15 per day; harness €10 per day; both €20 per day.</li><li>Multi-day windsurf rate: not published.</li></ul></dd></div>
-            <div class="spotrow"><dt>Lesson prices</dt><dd><ul class="specl"><li>Trial 2 hours: €30.</li><li>Beginner course, 2 days: €180.</li><li>Powersession, 2 hours plus 1 hour free riding: €75.</li><li>Private 1 hour: €70.</li></ul><p class="specp muted">Price list: year not stated; checked 30 Dec 2026.</p><p class="specp muted">Sources: <a class="extlink" href="https://www.wassersport-buesum.de/vermietung/">rental</a>, <a class="extlink" href="https://www.wassersport-buesum.de/kurse/windsurfen/">lessons</a></p></dd></div>
-            <div class="spotrow"><dt>Wind</dt><dd><p class="specp">April 15.0 kn (4 Bft); May 14.5 kn (4 Bft).</p><p class="specp">25 April–7 May: 14.0 kn, 4 Bft; good-wind days 73%.</p><p class="specp muted">DWD station Büsum, about 1 km away.</p></dd></div>
-            <div class="spotrow"><dt>Season</dt><dd>25 April to 25 September (no year stated).</dd></div>
-            <div class="spotrow"><dt>From Hamburg</dt><dd>About 1½ hours by car.</dd></div>
-            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Büsum, near Familienlagune Watt'n Insel.</dd></div>
-          </dl>
-          <p class="spotlink"><a class="extlink" href="https://www.wassersport-buesum.de/kurse/windsurfen/">Wassersport Büsum website</a></p>
-        </article>
-        <article class="card spot" id="spot-cx">
-          <div class="spothead"><h4>Cuxhaven – Sahlenburg</h4></div>
-          <dl>
-            <div class="spotrow"><dt>School</dt><dd>Surfschule Cuxhaven</dd></div>
-            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Beginner and advanced courses; hourly rental of beginner and advanced gear. Beginner rental requires a VDWS licence.</dd></div>
-            <div class="spotrow"><dt>Water</dt><dd>Mostly standing-depth water, alternating between flat and choppy. Usable about 3 hours before and after high tide.</dd></div>
-            <div class="spotrow"><dt>Gear</dt><dd><p class="specp"><b>Advanced / pro gear: Unknown.</b> Separate beginner and advanced windsurf rentals. Brands and model years: not published. The homepage advertises a 2026 sale of its teaching and rental equipment, so confirm what will be available in 2027.</p></dd></div>
-            <div class="spotrow"><dt>Rental prices</dt><dd><ul class="specl"><li>Beginner windsurf gear: €40 per hour.</li><li>Advanced windsurf gear: €50 per hour.</li><li>Day and multi-day rates: not published.</li></ul></dd></div>
-            <div class="spotrow"><dt>Lesson prices</dt><dd><ul class="specl"><li>Beginner course: €279 for 2 days; €359 for 3 days.</li><li>Intermediate course: €195 for 1 day; €279 for 2 days; €359 for 3 days.</li><li>Private lesson price: not published.</li></ul><p class="specp muted">Price list: year not stated; checked 30 Dec 2026.</p><p class="specp muted">Sources: <a class="extlink" href="https://www.surfschule-cuxhaven.de/surfkurse/materialleihen/">rental</a>, <a class="extlink" href="https://www.surfschule-cuxhaven.de/surfkurse/windsurfen/">lessons</a></p></dd></div>
-            <div class="spotrow"><dt>Wind</dt><dd><p class="specp">April 11.1 kn (4 Bft); May 11.0 kn (4 Bft).</p><p class="specp">25 April–7 May: 10.8 kn, 4 Bft; good-wind days 57%.</p><p class="specp muted">DWD station Cuxhaven, about 8 km away.</p></dd></div>
-            <div class="spotrow"><dt>Season</dt><dd>Season opening on 17 April 2027.</dd></div>
-            <div class="spotrow"><dt>From Hamburg</dt><dd>About 2½ hours by car.</dd></div>
-            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Sahlenburg or neighbouring Döse.</dd></div>
-          </dl>
-          <p class="spotlink"><a class="extlink" href="https://www.surfschule-cuxhaven.de/">Surfschule Cuxhaven website</a></p>
-        </article>
-        <article class="card spot" id="spot-sv">
-          <div class="spothead"><h4>St. Peter-Ording – Ording</h4><p class="spotwarn">Closed on Fri 30 April; open Sat 1 and Sun 2 May</p></div>
-          <dl>
-            <div class="spotrow"><dt>School</dt><dd>Surfvibes, Ordinger Strand</dd></div>
-            <div class="spotrow"><dt>Lessons &amp; rental</dt><dd>Group and private lessons; rental requires a VDWS basic licence.</dd></div>
-            <div class="spotrow"><dt>Water</dt><dd>Open North Sea, tide-dependent: calmer at low tide, more waves as the tide comes in. Limited standing-depth water.</dd></div>
-            <div class="spotrow"><dt>Gear</dt><dd><p class="specp"><b>Advanced / pro gear: No.</b> Windsurf rental is described as school equipment: board and sail. The current-season CORE gear mentioned on the site is kite equipment.</p></dd></div>
-            <div class="spotrow"><dt>Rental prices</dt><dd><ul class="specl"><li>Board + sail: €20 per hour; €60 per day (day rate from 3 hours).</li><li>Wetsuit €15 per day; harness €12 per day; both €27 per day.</li><li>Multi-day rate: not published. No reservations; rent on site.</li></ul></dd></div>
-            <div class="spotrow"><dt>Lesson prices</dt><dd><ul class="specl"><li>Trial 2 hours: €40.</li><li>Beginner course, 2 days: €180.</li><li>Powersession for experienced riders: €75.</li><li>Private 1 hour: €75.</li></ul><p class="specp muted">Price list: year not stated; checked 30 Dec 2026.</p><p class="specp muted">Sources: <a class="extlink" href="https://www.surfvibes.de/verleih">rental</a>, <a class="extlink" href="https://www.surfvibes.de/windsurfen">lessons</a></p></dd></div>
-            <div class="spotrow"><dt>Wind</dt><dd><p class="specp">April 12.8 kn (4 Bft); May 12.5 kn (4 Bft).</p><p class="specp">25 April–7 May: 12.0 kn, 4 Bft; good-wind days 62%.</p><p class="specp muted">DWD station St. Peter-Ording, about 2 km away.</p></dd></div>
-            <div class="spotrow"><dt>Season</dt><dd>Opens 1 May 2027.</dd></div>
-            <div class="spotrow"><dt>From Hamburg</dt><dd>About 1¾ hours by car.</dd></div>
-            <div class="spotrow"><dt>Staying close</dt><dd>Stay in Ording, or elsewhere in St. Peter-Ording.</dd></div>
-          </dl>
-          <p class="spotlink"><a class="extlink" href="https://www.surfvibes.de/windsurfen">Surfvibes website</a></p>
-        </article>
+<div class="sleep" id="sleep-fehmarn">
+  <h5>Where to sleep near Südstrand, Burgtiefe</h5>
+  <p class="sub">Top 10 for Thu 29 Apr – Sun 2 May 2027, 2 adults. Sorted by walking distance to Wassersport Charchulla at the Burgtiefe yacht harbour, then value and reviews. Distances are approximate straight lines.</p>
+  <ol class="stays">
+<li class="staycard top">
+  <div class="sh"><span class="rank">1</span><h6>IFA Fehmarn Hotel &amp; Ferien-Centrum <span class="badge">Our pick</span></h6></div>
+  <p class="stype">Hotel and apartment complex, Zur Strandpromenade 1, Burgtiefe</p>
+  <dl><dt>To spot</dt><dd>About 0.3 km to Wassersport Charchulla, roughly 5 min walk</dd><dt>Beds</dt><dd>Apartments with 2 single beds plus sofa bed; 2-room apartments with 2 single beds in the bedroom; double rooms with 2 single beds or 1 double bed</dd><dt>Rating</dt><dd>7.8/10 from 3,184 reviews (Booking.com)</dd><dt>Price</dt><dd>€242 for 3 nights, 1 room, 2 adults (live search). Hotel site “from” prices, not for these dates: apartments from €65–103 per night</dd><dt>Min. stay</dt><dd>Not shown</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.booking.com/hotel/de/ifaferiencentrumsudstrand.de.html">IFA Fehmarn on Booking.com</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">2</span><h6>Inselblume 50, Strandburg</h6></div>
+  <p class="stype">Holiday apartment, Südstrand</p>
+  <dl><dt>To spot</dt><dd>About 0.4 km, roughly 5 min walk; the listing says Charchulla is within walking distance</dd><dt>Beds</dt><dd>2 bedrooms; double bed and single beds; 65 m², up to 4 guests; pool</dd><dt>Rating</dt><dd>9.7/10 from 16 reviews</dd><dt>Price</dt><dd>From €231 per night on the Holidu search for these dates; total for the 3 nights not shown</dd><dt>Min. stay</dt><dd>Not shown</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.holidu.de/d/51776744">Listing on Holidu</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">3</span><h6>Ferienwohnung Mecklenburg</h6></div>
+  <p class="stype">Holiday apartment, Südstrand</p>
+  <dl><dt>To spot</dt><dd>About 0.4 km, roughly 5 min walk</dd><dt>Beds</dt><dd>1 bedroom with 2 single beds; 44 m², 2 guests</dd><dt>Rating</dt><dd>8.6/10 from 15 reviews</dd><dt>Price</dt><dd>From €145 per night on the Holidu search for these dates; total not shown</dd><dt>Min. stay</dt><dd>Not shown</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.holidu.de/d/5253900">Listing on Holidu</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">4</span><h6>Strandhotel Bene</h6></div>
+  <p class="stype">4-star hotel, Am Südstrand 17, Burgtiefe</p>
+  <dl><dt>To spot</dt><dd>About 0.5 km, roughly 6 min walk</dd><dt>Beds</dt><dd>Mostly double beds. Family room: double bed plus a single bed in a separate small room</dd><dt>Rating</dt><dd>8.9/10 from 413 reviews (Booking.com)</dd><dt>Price</dt><dd>€654 for 3 nights, 1 room, 2 adults (live search)</dd><dt>Min. stay</dt><dd>Not shown</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.bene-fehmarn.de/">Strandhotel Bene website</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">5</span><h6>Südstrand Glück</h6></div>
+  <p class="stype">Holiday apartment, Stranddistelweg 8, Südstrand</p>
+  <dl><dt>To spot</dt><dd>About 0.5 km, roughly 6 min walk</dd><dt>Beds</dt><dd>Box-spring bed 1.80 × 2.00 m with two separate mattresses, plus a sofa bed; 34 m²</dd><dt>Rating</dt><dd>Not shown</dd><dt>Price</dt><dd>Unknown</dd><dt>Min. stay</dt><dd>Not shown</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.suedstrand-glueck.de/">Südstrand Glück website</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">6</span><h6>Ostseenest Fehmarn 1</h6></div>
+  <p class="stype">Holiday apartment, directly at Südstrand</p>
+  <dl><dt>To spot</dt><dd>At Südstrand; listing says about 1 min walk to the beach. Distance to Charchulla not stated, likely under 1 km</dd><dt>Beds</dt><dd>2 bedrooms; 2 single beds and 1 double bed; 35 m², up to 4 guests</dd><dt>Rating</dt><dd>4.9/5 from 19 reviews</dd><dt>Price</dt><dd>Unknown</dd><dt>Min. stay</dt><dd>Shorter stays than the price list only by arrangement</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.travanto.de/ferienwohnungen/rpo/burgtiefe-suedstrand/1012103/ostseenest-fehmarn-1-direkt-am-suedstrand.php">Listing on Travanto</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">7</span><h6>InselRuhe Fehmarn</h6></div>
+  <p class="stype">Holiday apartment, directly at Südstrand</p>
+  <dl><dt>To spot</dt><dd>At Südstrand; listing says about 2 min walk to the beach. Distance to Charchulla not stated, likely under 1 km</dd><dt>Beds</dt><dd>2 bedrooms; 2 single beds and 1 double bed; 49 m², up to 4 guests</dd><dt>Rating</dt><dd>4.9/5 from 12 reviews</dd><dt>Price</dt><dd>Unknown</dd><dt>Min. stay</dt><dd>Not shown</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.fehmarn-travel.de/ferienwohnungen/burgtiefe-suedstrand/1028695/inselruhe-fehmarn.php">Listing on Fehmarn-Travel</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">8</span><h6>Kleine Hafenauszeit</h6></div>
+  <p class="stype">Holiday apartment, Südstrand</p>
+  <dl><dt>To spot</dt><dd>About 0.4 km, roughly 5 min walk</dd><dt>Beds</dt><dd>1 bedroom with a double bed; 25 m², 2 guests</dd><dt>Rating</dt><dd>9.8/10 from 6 reviews</dd><dt>Price</dt><dd>From €118 per night on the Holidu search for these dates; total not shown</dd><dt>Min. stay</dt><dd>Not shown</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.holidu.de/d/52375054">Listing on Holidu</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">9</span><h6>Terrassenwohnung Meerseite</h6></div>
+  <p class="stype">Holiday apartment with terrace, Südstrand (Sanner agency)</p>
+  <dl><dt>To spot</dt><dd>At Südstrand, Burgtiefe; exact distance not stated</dd><dt>Beds</dt><dd>Separate bedroom with 2 single beds, plus sofa beds in the living room; 49 m²</dd><dt>Rating</dt><dd>Not shown</dd><dt>Price</dt><dd>€85 per night in the pre-season 4 Apr–4 May 2027, so €255 for 3 nights before extras</dd><dt>Min. stay</dt><dd>Stays under 5 nights can only be booked at most 1 month before arrival</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.burgtiefe.de/objekt.php?id=1">Listing on burgtiefe.de</a></p>
+</li>
+<li class="staycard">
+  <div class="sh"><span class="rank">10</span><h6>Hafen Hotel Schützenhof</h6></div>
+  <p class="stype">Hotel in Burg, by the harbour</p>
+  <dl><dt>To spot</dt><dd>About 1.6–1.8 km, roughly 20–25 min walk</dd><dt>Beds</dt><dd>Hotel rooms; bed setup not checked</dd><dt>Rating</dt><dd>Not checked</dd><dt>Price</dt><dd>About €375 for 3 nights, 1 room, 2 adults (live search)</dd><dt>Min. stay</dt><dd>Not shown</dd></dl>
+  <p class="sl"><a class="extlink" href="https://www.hafen-hotel.de/">Hafen Hotel Schützenhof website</a></p>
+</li>
+  </ol>
+  <p class="sleepnote">Kurabgabe (visitor's tax), Fehmarn: €1.60 per adult per day from 1 Jan to 14 May 2027, usually paid on site and often not included in apartment prices.</p><p class="sleepnote">Also checked: <a class="extlink" href="https://www.golfwave.de/">Hotel Golf ´n Wave Aktivresort</a>, about 2.3–2.4 km away, €480 for 3 nights (live search), and <a class="extlink" href="https://strandhotel-fehmarn.de/">Strandhotel Fehmarn</a> in Neue Tiefe, about 0.7 km, price unknown.</p><p class="sleepnote">Prices checked 30 Dec 2026. Availability can change; confirm beds, minimum stay and fees on the listing.</p>
+</div>
+        
       </div>
       <p class="sub spotnote">Saturday 1 May is a public holiday. Check opening hours and book with the school before booking accommodation.</p>
     </div>
@@ -512,7 +478,7 @@ footer p { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: 0.015e
         <div class="stay"><p><a class="extlink" href="https://www.google.com/maps/search/?api=1&amp;query=Hafen+List%2C+List+auf+Sylt">List harbour</a></p><p class="detail">North end of Sylt · Tide-independent, floating jetties · Far from Hörnum</p></div>
       </div>
     </div>
-    <div class="para"><p>No official pump-foil spot is listed for Sylt. These two harbours keep deep water at every tide and have floating jetties, which suit a dock start. Rantum and Munkmarsch harbours dry out at low tide.</p></div>
+    <div class="para"><p>No official pump-foil spot is listed for Sylt. These two harbours keep deep water at every tide and have floating jetties, which suit a dock start. Rantum harbour dries out at low tide.</p></div>
   </section></div>
 
   <div class="sec"><section id="pack">
