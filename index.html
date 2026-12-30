@@ -15,7 +15,7 @@ main { max-width: 700px; margin: 0 auto; overflow-wrap: anywhere; }
 @media (max-width: 479px) { body { padding-right: 26px; } }
 @media (min-width: 480px) { body { padding: 24px 32px; } }
 
-a { color: #1f7a4d; font-weight: 500; text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: 1px; text-decoration-color: rgba(31, 122, 77, .4); text-underline-offset: 3px; transition: text-decoration-color 140ms ease; }
+a { color: inherit; font-weight: 500; text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: 1px; text-decoration-color: #1414141f; text-underline-offset: 3px; transition: text-decoration-color 140ms ease; }
 @media (hover: hover) { a:hover { text-decoration-color: currentColor; } }
 a:focus-visible { text-decoration-color: currentColor; }
 a .ext { display: inline-block; flex-shrink: 0; vertical-align: -2px; margin-left: 1px; }
@@ -201,7 +201,7 @@ table.compare.two { min-width: 0; table-layout: fixed; font-size: 13px; line-hei
 .days span { color: var(--ink2); }
 .vgrid { display: grid; grid-template-columns: 1fr; }
 .vgrid { gap: 8px; }
-.vcard { flex-direction: row; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; border-radius: 14px; font-size: 14px; line-height: 19px; font-weight: 500; color: #1f7a4d; }
+.vcard { flex-direction: row; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; border-radius: 14px; font-size: 14px; line-height: 19px; font-weight: 500; }
 .vcard img { width: 64px; height: 44px; object-fit: cover; border-radius: 9px; flex: none; }
 footer p { color: var(--ink2); font-size: 12px; line-height: 17px; text-align: left; }
 h3[id] { scroll-margin-top: 12px; }
